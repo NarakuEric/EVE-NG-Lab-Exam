@@ -1,0 +1,24 @@
+EVE-NG Lab Exam
+Copyright (c) 2026 Caigou
+
+原作者 / 笔名 : Caigou
+GitHub 官方账号 : nailuowu
+官方仓库       : https://github.com/nailuowu/EVE-NG-Lab-Exam
+作者主页       : https://www.emulatedlab.com/forum.php
+联系 QQ        : 1603642770
+许可协议       : MIT（见 LICENSE）
+
+本软件免费提供给所有人使用，允许复制、修改、商用与二次分发，但必须保留
+上述版权声明、本 NOTICE 与 MIT 许可文本。删除署名或声称代表原作者发布
+均不属于 MIT 授权范围。
+
+官方发布版识别方式：
+1. 安装包 / Web 包只从上述官方仓库的 Releases 页面分发；
+2. 应用内「关于」面板显示原作者、官方仓库与主页；EXE 文件属性中的
+   CompanyName 与 LegalCopyright 含原作者信息；
+3. 应用内置的官方更新源编译期固化为上述仓库，第三方 fork 无法通过改配置
+   伪装成官方源；
+4. 更新清单 latest.json / manifest.json 由原作者私钥（Ed25519）签名，
+   公钥内置于应用，验签不通过的清单不会被自动安装。私钥不随源码分发。
+
+非官方构建请明确标注其为 fork 或二次分发版本，并保留原作者署名。
