@@ -1,0 +1,55 @@
+# EVE-NG Lab Exam
+
+基于 EVE-NG Pro API 的网络实验考试工作台（单机 Web 版为主，另提供 Electron 桌面版）。免费开源，MIT 许可。
+
+> **原作者：Caigou** · QQ 1603642770 · 主页 https://www.emulatedlab.com/forum.php
+> 唯一官方仓库：https://github.com/nailuowu/EVE-NG-Lab-Exam
+> 第三方 fork 请保留署名与许可声明，不得声称为官方发布版。详见 [SECURITY.md](SECURITY.md) 与 [NOTICE](NOTICE)。
+
+## 下载与运行
+
+从本仓库 **Releases** 页面下载：
+
+- `EVE-NG Lab Exam Setup <版本>.exe`：Windows 安装版（NSIS，欢迎页会检测已装版本并提示升级）
+- `EVE-NG Lab Exam <版本>.exe`：便携版
+- `EVE-NG-Lab-Exam-Web-<构建号>.zip`：单机 Web 版，解压后双击 `start-web.bat`，浏览器打开 `http://127.0.0.1:37888`
+
+Web 版自带精简生产依赖与 EVE-NG 官方图标，无需安装 Node 或 `npm install`；数据保存在解压目录 `data/`，与桌面版完全分离。
+
+## 功能
+
+- **管理员端**：EVE 连接与 Lab/节点检测、开机/关机/Wipe、站点与设备分组、物理/逻辑拓扑图（UNL 生成物理拓扑 + 热点绑定）、题库与组卷。
+- **考生端**：选择 Lab 与启动配置集后进入考试；物理拓扑主页 + 考试内容 / 设备控制台 / 拓扑图独立窗口；Telnet / VNC / RDP 多标签控制台。
+- **判卷与归档**：答题保存、配置采集、自动判卷、PDF 报告与 ZIP 导出，按 `examKey` 隔离不同考试数据。
+
+## 自动更新
+
+顶栏构建号徽标是「更新中心」入口，启动静默检查一次，有新版显示「有更新」。桌面版可自动升级，Web 版给出下载入口与替换说明。
+
+- 在线源：本仓库最新 Release 的 `latest.json` 资产（以及可选的仓库分支清单 `updates/latest.json`）
+- 离线源：本地 `updates/manifest.json` + Setup exe，适用于内网考场
+- 清单由原作者 Ed25519 私钥签名，公钥见 `signing/public-key.json`；验签不通过只给手动下载，绝不自动安装
+- 双击新版 Setup 时，欢迎页明确显示「已安装版本 → 本次版本」
+
+发布新版本（维护者）：
+
+```bash
+npm run release          # 生成双端交付包与已签名清单
+gh auth login            # 首次授权
+npm run publish:github   # 建 tag 并上传 Setup / 便携 / Web zip / latest.json
+```
+
+## 从源码构建
+
+Node 22：
+
+```bash
+npm install
+npm run build:web      # 前端 + Fastify 服务
+npm run start:web
+# 或 npm run release 一次产出桌面版与 Web 版
+```
+
+## 许可与署名
+
+MIT License，Copyright (c) 2026 Caigou。允许复制、修改、商用与二次分发，但**必须保留版权声明、NOTICE 与许可文本**。完整工程说明见项目源码内 README。
