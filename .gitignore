@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+out/
+dist/
+dist-web/
+.web-pack-stage*/
+*.tsbuildinfo
+
+# 运行时数据：可能含 EVE 连接地址、账号等真实信息，禁止提交
+data/
+*.log
+
+# 签名私钥绝不进仓库（默认存放在用户目录 ~/eve-lab-exam-signing/）
+*.key
+private-key.json
+signing/private*
