@@ -1,0 +1,11 @@
+{
+  "githubRepo": "nailuowu/EVE-NG-Lab-Exam",
+  "githubApi": "https://api.github.com",
+  "releaseTagPrefix": "v",
+  "officialUrl": "",
+  "rawBranch": "main",
+  "manifestPath": "updates/latest.json",
+  "publicKey": "MCowBQYDK2VwAyEAVkKqYMY2emWGbVGYV0mBqla6suMUjXL5o7h/jy/ppx0=",
+  "keyId": "caigou-2026-12",
+  "rawBase": "https://raw.githubusercontent.com"
+}
