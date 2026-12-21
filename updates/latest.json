@@ -1,0 +1,16 @@
+{
+  "version": "1.0.16",
+  "buildId": "1.0.16+20261222-0711",
+  "builtAt": "2026-12-21T23:12:27.100Z",
+  "fileName": "EVE-NG Lab Exam Setup 1.0.16.exe",
+  "size": 92586905,
+  "sha512": "ed15acdfdcc118268e4f12379b1241cc3ee9b3849c2dcbcf465b22e55af133cf48afd611d9a08313c1076a2923eb1a166f546908dbb060e7161e98f359ef2bca",
+  "notes": "### 背景\n项目免费开源给所有人使用，但需保留原作者信息、避免第三方冒名分发。本轮确定署名 **Caigou**（QQ 1603642770、主页 https://www.emulatedlab.com/forum.php、官方仓库 nailuowu/EVE-NG-Lab-Exam），许可 MIT；此前仓库 LICENSE 为 GitHub 自动生成的 nailuowu 版权行，应用内也无任何作者信息，更新清单只要伪造 SHA512 即可被自动安装。\n\n### 改动\n- **身份单一来源**：新增 `author.json`，编译期注入 `__AUTHOR_INFO__`；`LICENSE` 改为 `Copyright (c) 2026 Caigou`，新增 `NOTICE`（署名、官方渠道、fork 要求、防伪方式）、`.gitignore`（排除运行时真实数据与私钥）。\n- **产品层署名**：顶栏「关于」+ 关于面板（作者 / GitHub / 主页 / QQ / 版本 / 防伪说明）、角色入口页脚、Web 启动器作者行；EXE 版本资源 `CompanyName` / `Le",
+  "web": {
+    "fileName": "EVE-NG-Lab-Exam-Web-1.0.16+20261222-0711.zip",
+    "size": 14971095,
+    "sha512": "e1ac85f12527658c71843aaf753df2aaf342e42096aef5cad1296fb209cf2cf70992ab0735dbeebc4afb03170473bcff67927b1e01519d9e7c6bf350354e2493"
+  },
+  "keyId": "caigou-2026-12",
+  "signature": "MOv8hR009JdxmT/F+unWJucsO/a6fe7uGDrGoSzHsA3E33lM4u/VquX1RAJ18xpMwMJsZ/rVKrNQ7BszXhnaCQ=="
+}
