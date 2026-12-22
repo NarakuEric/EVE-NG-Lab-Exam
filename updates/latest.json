@@ -1,16 +1,16 @@
 {
-  "version": "1.0.20",
-  "buildId": "1.0.20+20261222-0917",
-  "builtAt": "2026-12-22T01:19:05.287Z",
-  "fileName": "EVE-NG Lab Exam Setup 1.0.20.exe",
-  "size": 92589158,
-  "sha512": "94b1a339cf1a0508c312725d4d579841e14eda0a8870b674f6ff6090462290121a128cfe87ca98e232445aa43e530bcf246c00a2248ba5cd549a2867c7481543",
-  "notes": "### 改动\n- 顶栏新增语言切换器「中文 / EN」，选择结果存于 localStorage（桌面版落在 Electron userData、Web 版落在浏览器），并通过 `storage` 事件同步到所有独立窗口；默认中文。\n- 新增 `lib/i18n.ts` + `lib/i18n-dict.ts`：中文为源码唯一真值，约 590 条英文文案字典 + 120 条含插值的通配模板；`components/I18nHost.tsx` 在 DOM 层用 MutationObserver + 微任务调度翻译文本节点与 `placeholder` / `title` / `data-hint` / `aria-label` / `alt`，切回中文按缓存精确还原。\n- 不做大规模字符串替换，因此「什么情况出现什么文本」的条件文案、禁用原因提示与 TooltipHost 的逻辑完全不变；跳过 xterm 终端避免破坏逐字格对齐。React 重渲染写回中文后会自动重新翻译。\n- 独立窗口标题由主进程设置，新增 `ui:set-lang` IPC 同步中英文标题（考试内容 / 设备控制台 /",
+  "version": "2.0.0",
+  "buildId": "2.0.0+20261222-0951",
+  "builtAt": "2026-12-22T01:52:55.811Z",
+  "fileName": "EVE-NG Lab Exam Setup 2.0.0.exe",
+  "size": 92597855,
+  "sha512": "928a68cb5a4bbef6ef9eded7157d7e097e4bad80be607ea9b1bdec0b338d60b996cfb24765492ee1dc1dcb626028f60f5560e3fb9c0e990234be2f93b4c200b2",
+  "notes": "### 改动\r\n- 顶栏语言切换改为**下拉菜单**；新增 `components/ui.tsx` 的 `Dropdown` / `SuggestInput`，替换全部 8 处 HTML 原生 `<select>` 与 1 处 `<datalist>`，下拉面板由 React 自绘、可被 I18nHost 翻译与 TooltipHost 接管。\r\n- 落地**强制界面规范**：`scripts/check-ui-style.mjs` 接入 `npm run typecheck`，禁止原生 `<select>` / `<option>` / `<datalist>` / `<dialog>` / `window.confirm|alert|prompt` / Electron `dialog.*` / HTML 原生 `title` 提示，违规直接构建失败；README 增「界面规范（强制）」章节。唯一例外为隐藏的文件选择输入框。\r\n- 品牌图标改为 EVE-NG 风格深色球体 + 白色原子轨道；新增 `scripts/gen-icon.mjs` 生成 `build/icon.ico`，",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-1.0.20+20261222-0917.zip",
-    "size": 14991121,
-    "sha512": "58e373fbbd7d7a9627fb031470a07c062c7665726047b51db862b90359d20afabf84cb64642501339143d34d7bd61f2f27fa3c5c9587330ab7b950edfcc33444"
+    "fileName": "EVE-NG-Lab-Exam-Web-2.0.0+20261222-0951.zip",
+    "size": 14992209,
+    "sha512": "988f87793fcf0cddcb929dab3e5590f433d951b1a7e9b62308aa1d7c62aefa14ca05ecf622e8748b2476e51a52511e9114a5394f11e1ce7449bdbbfc76498638"
   },
   "keyId": "caigou-2026-12",
-  "signature": "80en8iH62KRVz6S/DfO2U4yMDGae6G2D+xyx07vSkZ0hUo6YAebHZmWrvyQ//2TgNcYfFkCIY7LTv3EnNqBgDQ=="
+  "signature": "Pl6UJn6GLmJfBi0D8/72X3Ny5OE5AbGEoF246ML9E4nI5JS8ggvSxdJ+wRY27dfbmII40Gg+U8pnTnaeCWLWAA=="
 }
