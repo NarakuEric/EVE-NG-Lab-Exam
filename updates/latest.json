@@ -1,16 +1,16 @@
 {
-  "version": "1.0.17",
-  "buildId": "1.0.17+20261222-0807",
-  "builtAt": "2026-12-22T00:08:55.514Z",
-  "fileName": "EVE-NG Lab Exam Setup 1.0.17.exe",
-  "size": 92587050,
-  "sha512": "a0e8f0bd122bf6f57aa08548586ebbbbdb7148353a34d418490c921ab6995131a6cc0e058c99c0ce464d7b35812afc0b882ce4dbb91536b5914df2e61ac3d34b",
-  "notes": "### 背景\n首次公开发布时官方仓库启用了 GitHub「Immutable Releases」：Release 一经发布，资产即被锁定，且被 immutable release 用过的 tag 不能复用。原发布脚本先建正式 Release 再传资产，导致 `422 Cannot upload assets to an immutable release`，`v1.0.16` 因此作废、最终发布为 `v1.0.16.1`。另外 GitHub 会把 asset 名中的空格规范化为点（`EVE-NG Lab Exam Setup 1.0.16.exe` → `EVE-NG.Lab.Exam.Setup.1.0.16.exe`），应用侧按空格匹配不到安装包。\n\n### 改动\n- `scripts/publish-with-token.mjs`：改为「建草稿 → 上传全部资产 → 发布」流程；用 Release 列表接口定位草稿（`GET by tag` 查不到草稿）；资产名预先规范化；已发布且不可变的 Release 幂等跳过上传；支持 `EVE_RELEASE_TAG` 覆盖与 Conte",
+  "version": "1.0.18",
+  "buildId": "1.0.18+20261222-0821",
+  "builtAt": "2026-12-22T00:23:04.343Z",
+  "fileName": "EVE-NG Lab Exam Setup 1.0.18.exe",
+  "size": 92586489,
+  "sha512": "6d28818fa50571be50fffb91c821220916a9c7d6b8846c157fd4a350b217de9f3f032b27cfe1df7474dfeedb3532a0efd0acd2f3625a5cd836e659fe3a9a6f9f",
+  "notes": "### 改动\n- 「关于」面板与角色入口页脚的「作者主页」改为「官方论坛 / EmulatedLab官方论坛」，链接仍指向 https://www.emulatedlab.com/forum.php；显示名由 `author.json` 的 `homepageLabel` 单一来源编译期注入，避免多处硬编码。\n- `.gitignore` 增加 `updates/*.exe`：本地离线升级用的安装包副本（约 88MB）只留在本机，防止误提交到版本库；`updates/manifest.json` 与 `updates/latest.json` 不受影响。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-1.0.17+20261222-0807.zip",
-    "size": 14971264,
-    "sha512": "046827e4096ec221d7bd1cbc88d78b2a0503ad3a9cbed7d8cb5ba8be48f4a318387d1a3e640ae4a6e8a633e55375e18ed863c89a97ff95ae598d45394f113525"
+    "fileName": "EVE-NG-Lab-Exam-Web-1.0.18+20261222-0821.zip",
+    "size": 14971283,
+    "sha512": "2f2e27150f6d2b17ec7521f69a9a971b1355990522df6eb0d92b8b9fac6120ab10aefe04b7d862918d2d165aa384ed183872d675ade11cecfad909dcd22db385"
   },
   "keyId": "caigou-2026-12",
-  "signature": "DtcoXgSv5mXMzbXxNrHdmFbChEmA7+oRLB74BAvRwTb2fx3vVh4BmCRzSXWpoP4N97z+f4w/9CVG9kUm5prDCQ=="
+  "signature": "yme3HhWWInXzEFgcp4TW529WLJxn2tWOqyYS0XFTAAEmA29LcICQDES6iSsVA/znT+HNTZWnNeq2XyKQlqxvCw=="
 }
