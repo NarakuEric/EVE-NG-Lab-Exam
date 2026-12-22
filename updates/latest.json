@@ -1,16 +1,16 @@
 {
-  "version": "2.1.4",
-  "buildId": "2.1.4+20261223-0643",
-  "builtAt": "2026-12-22T22:44:49.056Z",
-  "fileName": "EVE-NG Lab Exam Setup 2.1.4.exe",
-  "size": 92709172,
-  "sha512": "a2da9cd907fb74b06d59cf38ff8497a9fa0936d1b08e1d4936623be6e8aae9ea96c6ec40eee7daf50f6402ea735318ada9aba98777cde646b82ae236e66a2ecd",
-  "notes": "### 背景\r\n用户否定 2.1.3 的「设备卡片」方案（超宽画布、节点排成表格、观感差），附三张截图提出：① 换个方案；② 拓扑图放大后会糊；③ 拓扑图窗口应自动适应窗口、不要「重置视图」、放大缩小改用滑块。\r\n\r\n### 改动\r\n- **拓扑换方案：紧凑原生布局 + 端口标签轨道**。回到 EVE 原生风格：官方图标 + 原始 UNL 坐标等比放大间距（`SCALE_X=1.5 / SCALE_Y=1.35`），不再重排成卡片网格；每条链路两端按对端方向分到节点四侧的标签轨道，同侧按固定 14px 间距排开，端口圆点 + 短桩线 + 白描边接口名一一对应，**全部绘制绝不省略**。线缆从端口点沿法向贝塞尔连到对端，画布由 `PAD=80` 收紧。`topologyLayout()` 恢复 `px/py` 语义，热点仍由同一布局算出并落在图标中心；解析 / 统计 / 链路构建 / EVE 选项逻辑不变。\r\n- **修复放大发糊**：`ZoomableImage` 旧版把 `<img>` 按容器宽度栅格化后用 CSS `transform: scale()` 放大，SVG 也被当位图放",
+  "version": "2.2.0",
+  "buildId": "2.2.0+20261223-0704",
+  "builtAt": "2026-12-22T23:05:37.684Z",
+  "fileName": "EVE-NG Lab Exam Setup 2.2.0.exe",
+  "size": 92728014,
+  "sha512": "ffbfba5ca59a368fff29761cfcd43a01c64eff981210417da6ad9256e7f1a3eadf426b2b60d8bfbc357798350b34159879cb54c4d72d75a11831844ec28348a4",
+  "notes": "### 背景\r\n用户提出：让物理拓扑「动态」，鼠标停在 node 上显示卡片，卡片内容从 EVE-NG 官方 API 提取，接口也动态；并给出官方 API 文档（JSend、登录 / 单点会话、`/labs/.../nodes`、`/nodes/{id}`、`/nodes/{id}/interfaces`、`/topology`、`/networks`、`/status`、`/list/templates/` 等）。经确认口径：**卡片与拓扑都跟 API**，刷新采用**悬停按需 + 低频轮询**。\r\n\r\n### 改动\r\n- **EVE 客户端扩展**：`EveClient` 新增 `getNode`（单节点详情，含 `config`）、`nodeInterfaces`（ethernet / serial + `network_id`）、`templateInfo`（模板描述），沿用现有的单一 cookie 会话、`ensureAuth` 与 400/401 重登逻辑。\r\n- **动态聚合层** `src/main/server/topology-live.ts`：`fetchLive",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-2.1.4+20261223-0643.zip",
-    "size": 15019015,
-    "sha512": "dcbe1eb6a4507ef6c946d9f0fef34f98925701faeeb58ce2dce6df6914d09d57dda47db64f2efd46f1bccbc9811dcaaf8af30b915710c8d5888cafe8d57ef232"
+    "fileName": "EVE-NG-Lab-Exam-Web-2.2.0+20261223-0704.zip",
+    "size": 15022823,
+    "sha512": "3f7479eb50fbf229fa0fb0287af1f171413ebd1464b918813b93ada84d0539127fc51ae124d6f5cfc785b3e6478f45ca103ead88ca53a4cebf8d07de5e37b663"
   },
   "keyId": "caigou-2026-12",
-  "signature": "iWzF68TRQKEyRSkF0okew7odm9veIyW+oZhvsx4zvtzuWZ3PiWLUrNLts41Iv2phoqNs10pohlzg8lXiBPrcDA=="
+  "signature": "r0rbsczRrBLKaMf/g6qDE02iSxiqJmHWpg2xZsrpJAdTJPvjNHH97eKhZHdX6JBUNiPh84/UR9+dwgbwDM+BBg=="
 }
