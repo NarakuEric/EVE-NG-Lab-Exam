@@ -1,16 +1,16 @@
 {
-  "version": "2.1.3",
-  "buildId": "2.1.3+20261223-0627",
-  "builtAt": "2026-12-22T22:29:08.466Z",
-  "fileName": "EVE-NG Lab Exam Setup 2.1.3.exe",
-  "size": 92709522,
-  "sha512": "35d5b2d153121bcfdf73ab343a410d57bd02d5a34b935037c933908d9899f6f0093453856510bd730c167e28f83e1c86882a07c9b1c35bdba5cf34c4ec751fb8",
-  "notes": "### 背景\r\n用户截图反馈密集拓扑**缺少部分接口标签**，要求「重构生成物理拓扑这个功能」。2.1.2 的端口锚点方案虽解决了线缆叠在中心，但接口名仍塞在画布空白里，槽位不够就「实在放不下才省略」：23 节点 / 37 链路样本实测只画出 **20/74** 个接口名，用户截图正是这一情况。\r\n\r\n### 改动\r\n- **重构 `topologyLayout()` 为网格布局器**：每条链路的两端各生成一条端口记录，按对端相对位置分到节点左 / 右端口列；每个节点是一张白色圆角**设备卡片**（左端口列 / 中间官方图标与设备名 / 右端口列），卡片宽高由两侧端口行数自适应；节点按 UNL 原始坐标的行 / 列相对顺序聚类成网格，行列间距固定。\r\n- **接口名放进卡内端口表**：每行 = 类型色圆点 + 接口名 + 对端名小字，按行固定排布，**零重叠、零省略**；标题栏显示「接口标签 N/N 全部显示」。端口行外缘即线缆锚点，线—端口—接口名一一对应。\r\n- **线缆两段式出线**：从端口行外缘先沿端口侧向外出卡片 24px，再按实际方向用贝塞尔连到对端，避免「两端同侧」控制点",
+  "version": "2.1.4",
+  "buildId": "2.1.4+20261223-0643",
+  "builtAt": "2026-12-22T22:44:49.056Z",
+  "fileName": "EVE-NG Lab Exam Setup 2.1.4.exe",
+  "size": 92709172,
+  "sha512": "a2da9cd907fb74b06d59cf38ff8497a9fa0936d1b08e1d4936623be6e8aae9ea96c6ec40eee7daf50f6402ea735318ada9aba98777cde646b82ae236e66a2ecd",
+  "notes": "### 背景\r\n用户否定 2.1.3 的「设备卡片」方案（超宽画布、节点排成表格、观感差），附三张截图提出：① 换个方案；② 拓扑图放大后会糊；③ 拓扑图窗口应自动适应窗口、不要「重置视图」、放大缩小改用滑块。\r\n\r\n### 改动\r\n- **拓扑换方案：紧凑原生布局 + 端口标签轨道**。回到 EVE 原生风格：官方图标 + 原始 UNL 坐标等比放大间距（`SCALE_X=1.5 / SCALE_Y=1.35`），不再重排成卡片网格；每条链路两端按对端方向分到节点四侧的标签轨道，同侧按固定 14px 间距排开，端口圆点 + 短桩线 + 白描边接口名一一对应，**全部绘制绝不省略**。线缆从端口点沿法向贝塞尔连到对端，画布由 `PAD=80` 收紧。`topologyLayout()` 恢复 `px/py` 语义，热点仍由同一布局算出并落在图标中心；解析 / 统计 / 链路构建 / EVE 选项逻辑不变。\r\n- **修复放大发糊**：`ZoomableImage` 旧版把 `<img>` 按容器宽度栅格化后用 CSS `transform: scale()` 放大，SVG 也被当位图放",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-2.1.3+20261223-0627.zip",
-    "size": 15019368,
-    "sha512": "5ad3d3729f706bd3b7a5fe9ad7b90b335d5e6fdda8a22845950d01424ed500c3b0dc23196560928b1ec8312e12fab611fef1c26552aa794d751bfd38d053a04e"
+    "fileName": "EVE-NG-Lab-Exam-Web-2.1.4+20261223-0643.zip",
+    "size": 15019015,
+    "sha512": "dcbe1eb6a4507ef6c946d9f0fef34f98925701faeeb58ce2dce6df6914d09d57dda47db64f2efd46f1bccbc9811dcaaf8af30b915710c8d5888cafe8d57ef232"
   },
   "keyId": "caigou-2026-12",
-  "signature": "JF3ubtPmdus7JAIYTtUrhhDqKGSPJbz4cwZvhTsDaX55u5i2XE/P6p3OGK+w4Snv+8N2ZoF6GyjCw8aeDQabDw=="
+  "signature": "iWzF68TRQKEyRSkF0okew7odm9veIyW+oZhvsx4zvtzuWZ3PiWLUrNLts41Iv2phoqNs10pohlzg8lXiBPrcDA=="
 }
