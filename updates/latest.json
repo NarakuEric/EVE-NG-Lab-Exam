@@ -1,16 +1,16 @@
 {
-  "version": "2.2.1",
-  "buildId": "2.2.1+20261223-0715",
-  "builtAt": "2026-12-22T23:16:47.432Z",
-  "fileName": "EVE-NG Lab Exam Setup 2.2.1.exe",
-  "size": 92730003,
-  "sha512": "77fd140c87eeb484cc609ec28a91f2cfaab4aa63f504375c1273dc19dd3f75efc9b7f9652ec5241f1ad949c46657b4858a0c71ab8a139f2330344e4dd624b682",
-  "notes": "### 背景\r\n用户截图反馈卡片需要再优化：卡片顶部被视口/标题栏裁切，字段冗长重复（UUID 两行、NVRAM、完整 telnet URL、\"接口数\"与接口列表重复、`启动配置 2` 不易懂、接口名 `GE 0/0/0` 带空格），9 个接口单列铺开导致卡片过高，且卡片与热点的黑色 `data-hint` 提示气泡重叠。\r\n\r\n### 改动\r\n- **定位自适应**：`useNodeCard` 记录容器尺寸与热点矩形，卡片优先放热点上方、上方不够改下方，水平/垂直都做边界钳制，并限制最大高度；卡片出现时临时移除热点的 `data-hint`、移开后恢复，消除与 TooltipHost 气泡的叠压。\r\n- **内容精简分组**：头部改为名称 + 状态徽标（运行中 / 启动中 / 已停止）+ 节点 ID；基本信息改两列紧凑网格（模板·厂商、CPU/内存、控制台类型、启动配置、镜像、模板描述），去掉 UUID、NVRAM、完整 URL、\"接口数\"重复项；`config` 的 `0/Unconfigured/1/Saved/数字` 映射为「未配置 / 已保存 / 启动配置集 #N」。\r\n- ",
+  "version": "2.2.2",
+  "buildId": "2.2.2+20261223-0731",
+  "builtAt": "2026-12-22T23:33:17.077Z",
+  "fileName": "EVE-NG Lab Exam Setup 2.2.2.exe",
+  "size": 92730915,
+  "sha512": "d2162b4c7b949c99e01803601f4fb3bc8cac1c2f6de85387a63adef30a200092391c6d87ea275f2a295bb5f6f0f790f113f93d944e6f998eceb90bc7c484f8ba",
+  "notes": "### 背景\r\n用户提出三点：卡片不要透明；不要显示未连接的端口；启动配置集要明确显示是哪一个（截图里的下拉为「默认（Default）/ HCIE R&S_Lab1 / HCIE R&S_Lab2」，而卡片只显示 `启动配置集 #2` 这类编号）。\r\n\r\n### 改动\r\n- **不透明卡片**：`bg-white/98` → `bg-white`，边框加深到 `border-slate-300` 并改 `shadow-xl`，彻底消除底图/线条透出。\r\n- **只显示已连接端口**：接口列表过滤 `networkId > 0`，标题改为「已连接接口 · N」，去掉「未连接」行与重复的「已连接 M」副标题，空态改为「暂无已连接接口」。\r\n- **配置集名称**：`fetchNodeCard` 并发调用 `EveClient.listConfigSets(lab)`（`/labs/{lab}/configsets`），把节点 `config` 的编号解析成真实名称 —— `0/Unconfigured` → 未配置、`1/Saved` → 默认（Default）、其余按 id 匹配配置集名",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-2.2.1+20261223-0715.zip",
-    "size": 15023118,
-    "sha512": "ae69dee86cdc3c632195ff6ff92e792734b372e07429d107e5fca10747f354d07e8d782f9d04cae57551108a267425d2c964a30a05726ae532438446c55378d3"
+    "fileName": "EVE-NG-Lab-Exam-Web-2.2.2+20261223-0731.zip",
+    "size": 15023259,
+    "sha512": "effa07dd9b5b079e009577a13a2ea05ca4fc83e0e960f26239d9a29ad78822234da12b9d2e40f90e1719ea5df88122ae1f5debb3f5cce20abb8d783ba11b506d"
   },
   "keyId": "caigou-2026-12",
-  "signature": "4GrktKxQOxwKr4S5y0IdshK7VgmMm+T9dr4YCTkrZh2Bt4SFQgNvB9hmcOcmy8e9E00Qy3qe9z4abkkDybt1Dw=="
+  "signature": "5+GzvTb356eJLDnCBIJdSMvGHECpcNf2zDeOvKv9kjkACyF8rnQcjqPlix7hTCuitpaJN64XT7/Ulf4K/HHEDA=="
 }
