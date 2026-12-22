@@ -1,16 +1,16 @@
 {
-  "version": "1.0.19",
-  "buildId": "1.0.19+20261222-0838",
-  "builtAt": "2026-12-22T00:39:34.017Z",
-  "fileName": "EVE-NG Lab Exam Setup 1.0.19.exe",
-  "size": 92587033,
-  "sha512": "a4d062a880564ced98c210753ed6d48d55cf607987e8fe4045b88e9598fcec23ec29f7aba87e52223e0717524f637319dea5fb8d3f48905ac61ddd77cb0c68f2",
-  "notes": "### 改动\n- 修复桌面版在线更新后弹出「Windows 找不到 '\\\\' 文件」：安装器原先经 `cmd.exe /c start \"\" \"<下载路径>\" /S` 启动，Node 把命令串里的引号转义成 `\\\"`，cmd 会将 `\\\"\\\"` 解析成路径 `\\\\` 交给 ShellExecute。改为直接 `spawn` 已校验的 NSIS 安装包并传 `/S`（detached、隐藏控制台），启动前检查绝对路径与文件存在。\n- 移除本地离线更新渠道：本平台是模拟考试平台，不存在离线考场/内网升级场景。删除 `manifest.json` 生成、Setup exe 副本与 `local` 渠道的全部代码与 UI 文案；`updates/` 只保留发布用的在线清单 `latest.json`。\n- 两端更新检查统一为官方在线双入口（Release `latest.json` 资产 + 仓库分支清单），取版本更高且验签通过者；签名脚本只签 `latest.json`。",
+  "version": "1.0.20",
+  "buildId": "1.0.20+20261222-0917",
+  "builtAt": "2026-12-22T01:19:05.287Z",
+  "fileName": "EVE-NG Lab Exam Setup 1.0.20.exe",
+  "size": 92589158,
+  "sha512": "94b1a339cf1a0508c312725d4d579841e14eda0a8870b674f6ff6090462290121a128cfe87ca98e232445aa43e530bcf246c00a2248ba5cd549a2867c7481543",
+  "notes": "### 改动\n- 顶栏新增语言切换器「中文 / EN」，选择结果存于 localStorage（桌面版落在 Electron userData、Web 版落在浏览器），并通过 `storage` 事件同步到所有独立窗口；默认中文。\n- 新增 `lib/i18n.ts` + `lib/i18n-dict.ts`：中文为源码唯一真值，约 590 条英文文案字典 + 120 条含插值的通配模板；`components/I18nHost.tsx` 在 DOM 层用 MutationObserver + 微任务调度翻译文本节点与 `placeholder` / `title` / `data-hint` / `aria-label` / `alt`，切回中文按缓存精确还原。\n- 不做大规模字符串替换，因此「什么情况出现什么文本」的条件文案、禁用原因提示与 TooltipHost 的逻辑完全不变；跳过 xterm 终端避免破坏逐字格对齐。React 重渲染写回中文后会自动重新翻译。\n- 独立窗口标题由主进程设置，新增 `ui:set-lang` IPC 同步中英文标题（考试内容 / 设备控制台 /",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-1.0.19+20261222-0838.zip",
-    "size": 14971020,
-    "sha512": "e9be72b7d01b5c1348df938c886a5f722a4ed1f475da4516e9e91881e27d5375c9bbf6c58ca031dadcd369e867438e6529d063b91ecabf6e839714f53cf696b1"
+    "fileName": "EVE-NG-Lab-Exam-Web-1.0.20+20261222-0917.zip",
+    "size": 14991121,
+    "sha512": "58e373fbbd7d7a9627fb031470a07c062c7665726047b51db862b90359d20afabf84cb64642501339143d34d7bd61f2f27fa3c5c9587330ab7b950edfcc33444"
   },
   "keyId": "caigou-2026-12",
-  "signature": "DRRiPbrXSuQV9obpAByrXzMrxzq9+aTIoVErraNxQBUGzGMftUkBHWXIePmLADD6rpcfHDf7xrK2htwKJX2cBw=="
+  "signature": "80en8iH62KRVz6S/DfO2U4yMDGae6G2D+xyx07vSkZ0hUo6YAebHZmWrvyQ//2TgNcYfFkCIY7LTv3EnNqBgDQ=="
 }
