@@ -2,7 +2,7 @@
 
 基于 EVE-NG Pro API 的网络实验考试工作台（单机 Web 版为主，另提供 Electron 桌面版）。免费开源，MIT 许可。
 
-> **原作者：Caigou** · QQ 1603642770 · 论坛地址 https://www.emulatedlab.com/forum.php
+> **原作者：Caigou** · QQ 1603642770 · 论坛地址：https://www.emulatedlab.com/forum.php
 > 唯一官方仓库：https://github.com/nailuowu/EVE-NG-Lab-Exam
 > 第三方 fork 请保留署名与许可声明，不得声称为官方发布版。详见 [SECURITY.md](SECURITY.md) 与 [NOTICE](NOTICE)。
 
