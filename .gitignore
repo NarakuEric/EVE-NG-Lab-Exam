@@ -6,6 +6,9 @@ dist-web/
 .web-pack-stage*/
 *.tsbuildinfo
 
+# 本地离线升级用的安装包副本（约 88MB）只留在本机，不进版本库
+updates/*.exe
+
 # 运行时数据：可能含 EVE 连接地址、账号等真实信息，禁止提交
 data/
 *.log
