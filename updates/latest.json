@@ -1,16 +1,16 @@
 {
-  "version": "2.1.1",
-  "buildId": "2.1.1+20261223-0544",
-  "builtAt": "2026-12-22T21:45:35.491Z",
-  "fileName": "EVE-NG Lab Exam Setup 2.1.1.exe",
-  "size": 92709369,
-  "sha512": "2d59a89c3a35317fd8bea84297aef1d307cd9efbdbb6ff9ea5133c11ed73316e72ed08fa1c5923c0caeae09d5d67e86ca97170521e3c89ce5c09f585568a116a",
-  "notes": "### 背景\r\n用户反馈：连线匹配题用下拉选择达不到「真连线」的效果；穿梭题希望能把条目拖到右侧；「拖图排序题」与「排序题」语义重复；题型顺序需要重新整理。\r\n\r\n### 改动\r\n- **真连线**：`components/ui.tsx` 新增 `MatchingLinks` —— 左右两列 + SVG 贝塞尔曲线（`ResizeObserver` 重算端点），点击左项再点右项、或把左项拖到右项建立连线，点击线本身删除；管理端「正确连线」与考试端作答共用同一控件，答案仍是 `\"左|右\"` 数组，`grading.ts` 集合相等判定不变。\r\n- **拖拽穿梭**：左右栏支持拖入 / 拖回 / 右栏拖动排序，保留点击加入与上下按钮作辅助，拖拽时放置区高亮；答案格式与判卷不变。\r\n- **下线重复题型**：保留语义更清晰的 `ordering`（初始顺序按题目 ID 确定性洗牌、答案显式），移除 `drag` 拖图排序题；`db.normalizeQuestion` 把旧 `drag` 题自动迁移为 `ordering` 并补上下标顺序答案，老题库不丢题。`TYPE_LABEL`、题库编辑",
+  "version": "2.1.2",
+  "buildId": "2.1.2+20261223-0613",
+  "builtAt": "2026-12-22T22:14:38.777Z",
+  "fileName": "EVE-NG Lab Exam Setup 2.1.2.exe",
+  "size": 92710243,
+  "sha512": "74845545343be200372b159fa07f7fb535b160083698f345c731b8036ddbd977314fda33f76477f4ca1b2229f37c77202459644b17a970f38de2996ca3dae1de",
+  "notes": "### 背景\r\n用户反馈「生成的物理拓扑接口很不舒服，线缆也很重叠」。根因是旧渲染把每条链路都从**节点中心**直连（`connectorPath(center(a), center(b))`），平行链路完全叠在一起并穿过图标；接口名只能靠「固定 15%/85% + 多档法向候选 + 矩形冲突检测」猜位置，密集拓扑里到处飘、压节点名、互相压叠，还有左上角 196×138 的大图例卡片占画布。\r\n\r\n### 改动\r\n- **端口锚点**：`renderTopologySvg` 先收集全部链路端点，按「节点 + 对端方向」分组到上/右/下/左四侧，同侧按对端位置排序后沿节点边缘（比图标大 18px 的虚拟框）均匀分配槽位；每个槽位生成 `pt`（端口圆点）、`out`（pt + 法向 14px 短桩末端）与接口名。\r\n- **法向出线**：线缆从两端 `out` 沿各自法向以贝塞尔平滑连接（`smoothPath`，曲率受 `beziercurviness` 调节），不再穿过节点图标；保留 EVE 链路颜色 / 虚线 / 宽度选项，并先画一层半透明深色底描边，让亮黄色 Serial/POS",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-2.1.1+20261223-0544.zip",
-    "size": 15019375,
-    "sha512": "01a60e68589743536a7823775e3f69859b3c8b71afa096e49b1c910ce33e08da210f73fd42784a74d2927c5d2727f4c3535eae428b38b7841d48f09017ee97ee"
+    "fileName": "EVE-NG-Lab-Exam-Web-2.1.2+20261223-0613.zip",
+    "size": 15019391,
+    "sha512": "0d56347a3267160574cd06200beff1d587cb26bc7f47eafea8f3e37c4a7722e3b599fc465c1428983ac58eb599e9182c1a00702ff5abb4cae0fc5ccf310ebe7c"
   },
   "keyId": "caigou-2026-12",
-  "signature": "guBSNvPZUTgk89HC0l8I5V/Xpo9b0HSmklcxxTgtVUDwMlrr7AdzKAENdgYtJh19Qjk0iZhRRKc2VsfGvXwSDg=="
+  "signature": "qkX4XADxoubzvIqeGl5fe+efHTIGQRVzbYxRoBqdNL0vbfoC3fvi0Ks73/I0SUP6OyW/ZKDlpohsLwgZ07laDQ=="
 }
