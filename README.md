@@ -2,7 +2,7 @@
 
 基于 EVE-NG Pro API 的网络实验考试工作台（单机 Web 版为主，另提供 Electron 桌面版）。免费开源，MIT 许可。
 
-> **原作者：Caigou** · QQ 1603642770 · 论坛地址：https://www.emulatedlab.com/forum.php
+> **原作者：Caigou** · QQ 1603642770 · 主页 https://www.emulatedlab.com/forum.php
 > 唯一官方仓库：https://github.com/nailuowu/EVE-NG-Lab-Exam
 > 第三方 fork 请保留署名与许可声明，不得声称为官方发布版。详见 [SECURITY.md](SECURITY.md) 与 [NOTICE](NOTICE)。
 
@@ -18,7 +18,7 @@ Web 版自带精简生产依赖与 EVE-NG 官方图标，无需安装 Node 或 `
 
 ## 功能
 
-- **管理员端**：EVE 连接与 Lab/节点检测、开机/关机/Wipe、站点与设备分组、物理/逻辑拓扑图（UNL 生成物理拓扑 + 热点绑定）、题库与组卷（可设分值）、考试历史与选择性配置比对。
+- **管理员端**：EVE 连接与 Lab/节点检测、开机/关机/Wipe、站点与设备分组、物理/逻辑拓扑图（UNL 生成物理拓扑 + 热点绑定）、题库与组卷（11 种题型、可设分值）、考试历史与选择性配置比对。
 - **考试端**：选择 Lab 与启动配置集后进入考试；物理拓扑主页 + 考试内容 / 设备控制台 / 拓扑图独立窗口（支持缩放与平移）；Telnet / VNC / RDP 多标签控制台。
 - **判卷与归档**：答题保存、配置采集、自动判卷（含设备操作题按配置比对折算得分）、考试历史冻结快照、PDF 报告与 ZIP 导出，按 `examKey` 隔离不同考试数据。
 
