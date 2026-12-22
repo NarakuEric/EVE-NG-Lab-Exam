@@ -31,13 +31,14 @@ Web 版自带精简生产依赖与 EVE-NG 官方图标，无需安装 Node 或 `
 - 清单由原作者 Ed25519 私钥签名，公钥见 `signing/public-key.json`；验签不通过只给手动下载，绝不自动安装
 - 双击新版 Setup 时，欢迎页明确显示「已安装版本 → 本次版本」
 
-发布新版本（维护者）：
+发布新版本（维护者；需 fine-grained PAT，权限 `Contents: Read and write`）：
 
 ```bash
-npm run release          # 生成双端交付包与已签名清单
-gh auth login            # 首次授权
-npm run publish:github   # 建 tag 并上传 Setup / 便携 / Web zip / latest.json
+npm run release          # 递增版本、构建双端、生成并签名清单
+npm run publish:token    # 推仓库文件 + 建草稿 Release + 上传资产 + 发布
 ```
+
+仓库启用 **Immutable Releases**（发布后资产不可篡改），发布脚本会先建草稿、传齐资产再发布；token 存于项目外 `~/eve-lab-exam-signing/github-token.txt`，不进仓库。
 
 ## 从源码构建
 
