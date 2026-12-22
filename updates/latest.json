@@ -1,16 +1,16 @@
 {
-  "version": "1.0.18",
-  "buildId": "1.0.18+20261222-0821",
-  "builtAt": "2026-12-22T00:23:04.343Z",
-  "fileName": "EVE-NG Lab Exam Setup 1.0.18.exe",
-  "size": 92586489,
-  "sha512": "6d28818fa50571be50fffb91c821220916a9c7d6b8846c157fd4a350b217de9f3f032b27cfe1df7474dfeedb3532a0efd0acd2f3625a5cd836e659fe3a9a6f9f",
-  "notes": "### 改动\n- 「关于」面板与角色入口页脚的「作者主页」改为「官方论坛 / EmulatedLab官方论坛」，链接仍指向 https://www.emulatedlab.com/forum.php；显示名由 `author.json` 的 `homepageLabel` 单一来源编译期注入，避免多处硬编码。\n- `.gitignore` 增加 `updates/*.exe`：本地离线升级用的安装包副本（约 88MB）只留在本机，防止误提交到版本库；`updates/manifest.json` 与 `updates/latest.json` 不受影响。",
+  "version": "1.0.19",
+  "buildId": "1.0.19+20261222-0838",
+  "builtAt": "2026-12-22T00:39:34.017Z",
+  "fileName": "EVE-NG Lab Exam Setup 1.0.19.exe",
+  "size": 92587033,
+  "sha512": "a4d062a880564ced98c210753ed6d48d55cf607987e8fe4045b88e9598fcec23ec29f7aba87e52223e0717524f637319dea5fb8d3f48905ac61ddd77cb0c68f2",
+  "notes": "### 改动\n- 修复桌面版在线更新后弹出「Windows 找不到 '\\\\' 文件」：安装器原先经 `cmd.exe /c start \"\" \"<下载路径>\" /S` 启动，Node 把命令串里的引号转义成 `\\\"`，cmd 会将 `\\\"\\\"` 解析成路径 `\\\\` 交给 ShellExecute。改为直接 `spawn` 已校验的 NSIS 安装包并传 `/S`（detached、隐藏控制台），启动前检查绝对路径与文件存在。\n- 移除本地离线更新渠道：本平台是模拟考试平台，不存在离线考场/内网升级场景。删除 `manifest.json` 生成、Setup exe 副本与 `local` 渠道的全部代码与 UI 文案；`updates/` 只保留发布用的在线清单 `latest.json`。\n- 两端更新检查统一为官方在线双入口（Release `latest.json` 资产 + 仓库分支清单），取版本更高且验签通过者；签名脚本只签 `latest.json`。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-1.0.18+20261222-0821.zip",
-    "size": 14971283,
-    "sha512": "2f2e27150f6d2b17ec7521f69a9a971b1355990522df6eb0d92b8b9fac6120ab10aefe04b7d862918d2d165aa384ed183872d675ade11cecfad909dcd22db385"
+    "fileName": "EVE-NG-Lab-Exam-Web-1.0.19+20261222-0838.zip",
+    "size": 14971020,
+    "sha512": "e9be72b7d01b5c1348df938c886a5f722a4ed1f475da4516e9e91881e27d5375c9bbf6c58ca031dadcd369e867438e6529d063b91ecabf6e839714f53cf696b1"
   },
   "keyId": "caigou-2026-12",
-  "signature": "yme3HhWWInXzEFgcp4TW529WLJxn2tWOqyYS0XFTAAEmA29LcICQDES6iSsVA/znT+HNTZWnNeq2XyKQlqxvCw=="
+  "signature": "DRRiPbrXSuQV9obpAByrXzMrxzq9+aTIoVErraNxQBUGzGMftUkBHWXIePmLADD6rpcfHDf7xrK2htwKJX2cBw=="
 }
