@@ -4,6 +4,7 @@
   "githubRepo": "nailuowu/EVE-NG-Lab-Exam",
   "qq": "1603642770",
   "homepage": "https://www.emulatedlab.com/forum.php",
+  "homepageLabel": "EmulatedLab官方论坛",
   "license": "MIT",
   "since": 2026,
   "statement": "EVE-NG Lab Exam 由 Caigou 原创并免费开源，唯一官方仓库为 nailuowu/EVE-NG-Lab-Exam。任何第三方 fork、二次分发或改名版本均须保留本署名与 MIT 许可声明，且不得声称为官方发布版。"
