@@ -1,16 +1,16 @@
 {
-  "version": "2.0.0",
-  "buildId": "2.0.0+20261222-0951",
-  "builtAt": "2026-12-22T01:52:55.811Z",
-  "fileName": "EVE-NG Lab Exam Setup 2.0.0.exe",
-  "size": 92597855,
-  "sha512": "928a68cb5a4bbef6ef9eded7157d7e097e4bad80be607ea9b1bdec0b338d60b996cfb24765492ee1dc1dcb626028f60f5560e3fb9c0e990234be2f93b4c200b2",
-  "notes": "### 改动\r\n- 顶栏语言切换改为**下拉菜单**；新增 `components/ui.tsx` 的 `Dropdown` / `SuggestInput`，替换全部 8 处 HTML 原生 `<select>` 与 1 处 `<datalist>`，下拉面板由 React 自绘、可被 I18nHost 翻译与 TooltipHost 接管。\r\n- 落地**强制界面规范**：`scripts/check-ui-style.mjs` 接入 `npm run typecheck`，禁止原生 `<select>` / `<option>` / `<datalist>` / `<dialog>` / `window.confirm|alert|prompt` / Electron `dialog.*` / HTML 原生 `title` 提示，违规直接构建失败；README 增「界面规范（强制）」章节。唯一例外为隐藏的文件选择输入框。\r\n- 品牌图标改为 EVE-NG 风格深色球体 + 白色原子轨道；新增 `scripts/gen-icon.mjs` 生成 `build/icon.ico`，",
+  "version": "2.0.2",
+  "buildId": "2.0.2+20261223-0409",
+  "builtAt": "2026-12-22T20:11:14.431Z",
+  "fileName": "EVE-NG Lab Exam Setup 2.0.2.exe",
+  "size": 92664308,
+  "sha512": "cc683013866bdc43ce322a270ced9d2caf27790b72b56f2512e2dca053280d1eb61db09472411bdb47e655f6662e13e24455105f206c6dc691217bde744c70ab",
+  "notes": "### 背景\r\n用户提出四类问题：① EVE 站点从不可达恢复后，左侧文件夹列表回到根目录，但「Lab 节点快照与多厂商识别」还显示上次 Lab 的节点信息，逻辑不合理；② 考试端拓扑图独立窗口需要放大缩小能力；③ 需要真正的评分功能与管理员工作台的考试历史；④ 设备操作题虽无法直接判分，但可做**选择性**配置比对（时间、加密密码等会造成误判，需管理员自主决定哪些必须一样、哪些允许不同、哪些可忽略）。\r\n\r\n### 改动\r\n- **Lab 上下文一致性**：新增 `lib/labPath.ts`（`labKeyOf` / `resolveLabFromList` / `labLabel` / `labParentFolder`），考试端准备页改用同一套路径工具；`useStore` 增加 `clearSnapshot()` 使进行中的快照请求失效。`LabPage.verifyLabContext()` 在 EVE 恢复访问后用 `api.labs(true)` 真实列表校验缓存 path：有效则保存真实 path、定位父目录并显式传 path 拉快照；不可达 / 缓存失效 / 同名",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-2.0.0+20261222-0951.zip",
-    "size": 14992209,
-    "sha512": "988f87793fcf0cddcb929dab3e5590f433d951b1a7e9b62308aa1d7c62aefa14ca05ecf622e8748b2476e51a52511e9114a5394f11e1ce7449bdbbfc76498638"
+    "fileName": "EVE-NG-Lab-Exam-Web-2.0.2+20261223-0409.zip",
+    "size": 15011603,
+    "sha512": "40773d85e2e8cb0258b528c517f1af66f893a54a935735ef59d755d3dddb23cc69bc841a0cf3f6597f32d3244ad4baf1b84f3bdd26312046645aeae56cbe815f"
   },
   "keyId": "caigou-2026-12",
-  "signature": "Pl6UJn6GLmJfBi0D8/72X3Ny5OE5AbGEoF246ML9E4nI5JS8ggvSxdJ+wRY27dfbmII40Gg+U8pnTnaeCWLWAA=="
+  "signature": "Axcf8myL/8PO8fENYSON/U1VhMcrowPQbdZYhAcJWlZ2VolE4tdWIrTPNjo0+l3ftcY8ZMFGu4cIMUtK9ZzUBw=="
 }
