@@ -1,16 +1,16 @@
 {
-  "version": "3.0.1",
-  "buildId": "3.0.1+20261223-0838",
-  "builtAt": "2026-12-23T00:40:18.277Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.1.exe",
-  "size": 92738307,
-  "sha512": "1ba62763fabd97671343a2c31158c0a079e87bade9d5b2fcb42374fd36205cb9b5e2d96b4ee64858450122686b2577ef2d26994d2650bef161103cbc1baef606",
-  "notes": "### 根因\r\n用户通过 WireGuard 连接 EVE 站点；未连接时更新中心能检出 v3.0.0（清单来自 `api.github.com`），但点更新提示「下载失败（HTTP 404）」，浏览器却能正常打开 Release 页面；连接 EVE 站点后就更新成功。原因是**应用里存在两套网络栈**：`updater.ts` 用 Node `fetch`（不读系统代理，直连 `github.com/.../releases/download/` 被网络/代理拦截返回 404），而浏览器走 Chromium 栈（遵循系统代理 / WPAD / PAC）可正常访问。连上 WireGuard 改变路由后，Node 直连也通，现象随之消失。\r\n\r\n### 修复\r\n- 新增 `update-source.ts` 的 `setNetworkFetch()` 注入点；`src/main/index.ts` 在桌面主进程注入 Electron `net.fetch`（Chromium 网络栈），使「检查更新」与「下载安装包」都和浏览器使用同一套系统代理配置。Web 服务端不注入时仍回退 Node ",
+  "version": "3.0.3",
+  "buildId": "3.0.3+20261224-0233",
+  "builtAt": "2026-12-23T18:34:43.367Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.3.exe",
+  "size": 92747252,
+  "sha512": "043c954271b4ff5f7dc6930f192aea53f6d9b214c7a36d3b0e5c21a38825270c0ef4ecacc3844e03e54c90501d5ca3057567c6d786bde5aad29693f8b3acd224",
+  "notes": "### 根因\n`connected` 只是运行时布尔值，未连接时没有统一的清空与重载机制；`config.labPath` / `config.configSet`、站点、节点快照与拓扑底图都持久化在 `data/store.json`，`SitesPage`、`TopologyPage`、`QuestionsPage` 等页面挂载时直接读取本机缓存，不检查连接状态；`App` 也没有连接心跳，停在非「连接与实验室」页面时 EVE 掉线/恢复无法感知。\n\n### 修复\n- `store/useStore.ts`：统一 `setConnected` / `checkConnection` / `eveEpoch` / `connectionChecked` / `connectionError`；断连时废止在途快照请求并清空 `nodes`、`sites`；`loadSites` / `saveSites` 在未连接时拒绝读取与写入；重连时递增 `eveEpoch` 通知所有页面重载。\n- `App.tsx`：挂载时与每 15 秒统一探测连接；侧边栏「当前实验环境」未连接时显示「EVE ",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.1+20261223-0838.zip",
-    "size": 15025734,
-    "sha512": "12c2a707bf88b0273d72b5c5a981a5e3049548da34ed402164c3379fb1b79df326de17484758f1b773857a3b4449e57e5e5d68f23570a059c083bbc0d6198eb0"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.3+20261224-0233.zip",
+    "size": 15027303,
+    "sha512": "b6c4adb61b0914c60aa7815a7b61200b1ec607a9f8178136c9e3764aa8707c228182032adce13fc8cc7cae4405d0c7043ce32e96d1723c8c5f7dfbd53ac530d0"
   },
   "keyId": "caigou-2026-12",
-  "signature": "VEslTcd0n8MRWTNsjMUHgJfDYmFtCuNcDP8cA9FM2JX7UNlBS10lYgKklM6XvzPLF1Qb8kU6/OhiOXQyoXuyDQ=="
+  "signature": "CBPM7wrEa4izMzaXCcMHFtddm8yAHtLbtU++vHJ+i4HrqIOU7oZ6N8fmA4boVF68qGKMneTxAK3U4TWa5NqwCQ=="
 }
