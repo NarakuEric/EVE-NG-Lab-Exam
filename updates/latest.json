@@ -1,16 +1,16 @@
 {
-  "version": "2.2.3",
-  "buildId": "2.2.3+20261223-0801",
-  "builtAt": "2026-12-23T00:03:03.152Z",
-  "fileName": "EVE-NG Lab Exam Setup 2.2.3.exe",
-  "size": 92732793,
-  "sha512": "e6f4f3496fda147cbbf5ac0ab38d8a66648371b41f1b26a321cb2a2834df3e48d9f79e4792e37dae473750730929475ac19e1fdabec275ebc77e54ae74c0b0c2",
-  "notes": "### 背景\r\n用户希望拓扑图不再显示接口标签（接口名已由悬停节点信息卡片承载），线缆退回最初版的简洁形态；补充要求「最好都是直线」，同时明确「不要重合线缆」；随后进一步指定车道规则：一根居中、两根一上一下、三根中间一根 + 上下各一根、以此类推。\r\n\r\n### 改动\r\n- `renderTopologySvg()` 移除全部接口标签、端口圆点、短桩线与标签轨道相关常量/接口（`TRACK_SLOT` / `TRACK_OUT` / `LABEL_OUT` / `Anchor` / `Pt2`）；图例改称「链路类型 / EVE 主题色」，标题栏改为「平行链路展开 N · 接口信息悬停查看」。\r\n- 线缆回到**中心直连的直线**形态：`connectorPath()` 尊重 EVE `linkstyle`，默认为 `Straight`；先画线后画白色节点衬底，遮住穿入图标的部分。\r\n- 新增「车道分配」：**先按同一对节点**把平行链路分组，N 条按 `off=(k-(N-1)/2)*gap` 中心对称分布（1 根居中 / 2 根上下 / 3 根中间+上下 / 以此类推，`LANE_G",
+  "version": "3.0.0",
+  "buildId": "3.0.0+20261223-0819",
+  "builtAt": "2026-12-23T00:20:40.140Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.0.exe",
+  "size": 92734525,
+  "sha512": "a920c09419bafccc041fad5265903e7320c236d692771c9c5020e67f551d7d07b680054a7c5e82a9aafb5c78d7733c812b0b3e9579f25baa4f4e148b9e12657e",
+  "notes": "### 背景\r\n用户不希望允许商用。经确认改用 **CC BY-NC-SA 4.0**（署名 / 非商业性使用 / 相同方式共享），并把全项目措辞统一为「**免费公开源码 · 禁止商用**」。\r\n\r\n### 法律说明\r\n- **已按 MIT 发布的 v2.2.3 及之前版本，其 MIT 授权不可追溯撤销**；本许可仅适用于 v3.0.0 及之后的版本。LICENSE 与 NOTICE 均写明过渡条款，避免误导。\r\n- 非商用许可不符合 OSI 的开源定义，故全文去掉「免费开源」表述，改为「免费公开源码 · 禁止商用」。\r\n- 禁止的商业用途包括：销售本软件或副本、收费培训 / 商业考试服务、作为商用产品或服务的一部分分发、收取相关服务 / 维护 / 支持费用等；商用须另行联系原作者取得书面许可（LICENSE 留有联系方式，形成双许可可能）。\r\n- 派生作品须以同一许可共享；第三方 fork 不得声称为官方发布版，官方防伪机制不变。\r\n\r\n### 改动\r\n- `LICENSE` 与镜像全量重写为 CC BY-NC-SA 4.0 声明：法律文本链接、中文要点（BY / NC / SA /",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-2.2.3+20261223-0801.zip",
-    "size": 15023847,
-    "sha512": "1c60d7c181dd3d5448903a809e6096fac5c91a62ac3d62d36c0ce4e1c9c49cc53390445fbf1eb0c78dd77621470faf9b5bba43cba08c71d94d11985cea4dae04"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.0+20261223-0819.zip",
+    "size": 15025395,
+    "sha512": "435108997f3a63c285cdc543fb658cf5c4779234328125c59a54b2d85c680cad8e9e9457fc3bb826e0941cb9b64d3b2b245163b9657588967ac6f061bc25da80"
   },
   "keyId": "caigou-2026-12",
-  "signature": "nc9tTDSn6/xaaSCSlvubglAy1vYgHkYBdwjiXrayHzHCxeSxzn/GB2a3ka/p0R41rz8f5vgyAcPDALces1ltBA=="
+  "signature": "Dd+KcfulfHR1Dmwf1TS5wNWX7MzlA2fGu7jyxWHTahjNK+0xPzoly43AWMc992PpK1Vr+Scxo2+J4kD6KsF/Cg=="
 }
