@@ -1,6 +1,6 @@
 # EVE-NG Lab Exam
 
-基于 EVE-NG Pro API 的网络实验考试工作台（单机 Web 版为主，另提供 Electron 桌面版）。免费开源，MIT 许可。
+基于 EVE-NG Pro API 的网络实验考试工作台（单机 Web 版为主，另提供 Electron 桌面版）。免费公开源码，CC BY-NC-SA 4.0 许可，**禁止商用**。
 
 > **原作者：Caigou** · QQ 1603642770 · 主页 https://www.emulatedlab.com/forum.php
 > 唯一官方仓库：https://github.com/nailuowu/EVE-NG-Lab-Exam
@@ -61,4 +61,4 @@ npm run start:web
 
 ## 许可与署名
 
-MIT License，Copyright (c) 2026 Caigou。允许复制、修改、商用与二次分发，但**必须保留版权声明、NOTICE 与许可文本**。完整工程说明见项目源码内 README。
+CC BY-NC-SA 4.0，Copyright (c) 2026 Caigou。仅限非商业性使用：允许为学习、教学、研究等目的复制、修改与分发，但**必须保留版权声明、NOTICE 与许可文本**，注明改动，并以相同许可共享派生作品；任何商业用途均须另行取得原作者书面许可。v3.0.0 之前已发布版本沿用其发布时的 MIT 许可。完整工程说明见项目源码内 README。
