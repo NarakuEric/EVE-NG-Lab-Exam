@@ -1,16 +1,16 @@
 {
-  "version": "2.2.2",
-  "buildId": "2.2.2+20261223-0731",
-  "builtAt": "2026-12-22T23:33:17.077Z",
-  "fileName": "EVE-NG Lab Exam Setup 2.2.2.exe",
-  "size": 92730915,
-  "sha512": "d2162b4c7b949c99e01803601f4fb3bc8cac1c2f6de85387a63adef30a200092391c6d87ea275f2a295bb5f6f0f790f113f93d944e6f998eceb90bc7c484f8ba",
-  "notes": "### 背景\r\n用户提出三点：卡片不要透明；不要显示未连接的端口；启动配置集要明确显示是哪一个（截图里的下拉为「默认（Default）/ HCIE R&S_Lab1 / HCIE R&S_Lab2」，而卡片只显示 `启动配置集 #2` 这类编号）。\r\n\r\n### 改动\r\n- **不透明卡片**：`bg-white/98` → `bg-white`，边框加深到 `border-slate-300` 并改 `shadow-xl`，彻底消除底图/线条透出。\r\n- **只显示已连接端口**：接口列表过滤 `networkId > 0`，标题改为「已连接接口 · N」，去掉「未连接」行与重复的「已连接 M」副标题，空态改为「暂无已连接接口」。\r\n- **配置集名称**：`fetchNodeCard` 并发调用 `EveClient.listConfigSets(lab)`（`/labs/{lab}/configsets`），把节点 `config` 的编号解析成真实名称 —— `0/Unconfigured` → 未配置、`1/Saved` → 默认（Default）、其余按 id 匹配配置集名",
+  "version": "2.2.3",
+  "buildId": "2.2.3+20261223-0801",
+  "builtAt": "2026-12-23T00:03:03.152Z",
+  "fileName": "EVE-NG Lab Exam Setup 2.2.3.exe",
+  "size": 92732793,
+  "sha512": "e6f4f3496fda147cbbf5ac0ab38d8a66648371b41f1b26a321cb2a2834df3e48d9f79e4792e37dae473750730929475ac19e1fdabec275ebc77e54ae74c0b0c2",
+  "notes": "### 背景\r\n用户希望拓扑图不再显示接口标签（接口名已由悬停节点信息卡片承载），线缆退回最初版的简洁形态；补充要求「最好都是直线」，同时明确「不要重合线缆」；随后进一步指定车道规则：一根居中、两根一上一下、三根中间一根 + 上下各一根、以此类推。\r\n\r\n### 改动\r\n- `renderTopologySvg()` 移除全部接口标签、端口圆点、短桩线与标签轨道相关常量/接口（`TRACK_SLOT` / `TRACK_OUT` / `LABEL_OUT` / `Anchor` / `Pt2`）；图例改称「链路类型 / EVE 主题色」，标题栏改为「平行链路展开 N · 接口信息悬停查看」。\r\n- 线缆回到**中心直连的直线**形态：`connectorPath()` 尊重 EVE `linkstyle`，默认为 `Straight`；先画线后画白色节点衬底，遮住穿入图标的部分。\r\n- 新增「车道分配」：**先按同一对节点**把平行链路分组，N 条按 `off=(k-(N-1)/2)*gap` 中心对称分布（1 根居中 / 2 根上下 / 3 根中间+上下 / 以此类推，`LANE_G",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-2.2.2+20261223-0731.zip",
-    "size": 15023259,
-    "sha512": "effa07dd9b5b079e009577a13a2ea05ca4fc83e0e960f26239d9a29ad78822234da12b9d2e40f90e1719ea5df88122ae1f5debb3f5cce20abb8d783ba11b506d"
+    "fileName": "EVE-NG-Lab-Exam-Web-2.2.3+20261223-0801.zip",
+    "size": 15023847,
+    "sha512": "1c60d7c181dd3d5448903a809e6096fac5c91a62ac3d62d36c0ce4e1c9c49cc53390445fbf1eb0c78dd77621470faf9b5bba43cba08c71d94d11985cea4dae04"
   },
   "keyId": "caigou-2026-12",
-  "signature": "5+GzvTb356eJLDnCBIJdSMvGHECpcNf2zDeOvKv9kjkACyF8rnQcjqPlix7hTCuitpaJN64XT7/Ulf4K/HHEDA=="
+  "signature": "nc9tTDSn6/xaaSCSlvubglAy1vYgHkYBdwjiXrayHzHCxeSxzn/GB2a3ka/p0R41rz8f5vgyAcPDALces1ltBA=="
 }
