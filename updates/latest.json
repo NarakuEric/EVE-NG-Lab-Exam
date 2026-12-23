@@ -1,16 +1,16 @@
 {
-  "version": "3.0.4",
-  "buildId": "3.0.4+20261224-0330",
-  "builtAt": "2026-12-23T19:32:04.682Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.4.exe",
-  "size": 92749776,
-  "sha512": "92565a753434f7556f9e2d83a66ba27ca443e46e0d11c7a70ab146687c66217ecfcd719a6aca74c0a82d0e9cb33415d6e303ac435d16bca1006a757212148a0f",
-  "notes": "> 版本说明：`v3.0.3` 标签此前被误发的不可变 Release 用过，GitHub 规则禁止同名标签再次发布，故本次按远端版本顺延到 `v3.0.4`，并非功能跳版。\n\n### 根因\n`ReportPage` 挂载时调用 `/api/export/latest` 把本机 `data/exports/` 里**上一场考试留下的归档**（同一 Lab + 配置集）直接回填成「按节点采集结果」，并据此把 `archived` 置为 true、放开「仅重试清理」与 ZIP 下载；归档只按 `examKey` 隔离，没有会话维度，也没有校验设备是否开机，所以设备未开机也会看到 21 台「已采集并保存 · 1273B」。同类旧归档还会进入判卷 PDF、配置比对与考试历史。\n\n### 修复\n- 归档绑定考试会话：`/api/export/save` 写入 `sessionStartedAt`（无会话 / 存在失败项 / 空配置一律拒绝归档）；`/api/export/latest`、`compare.readLatestExport` 只认当前会话的归档，上一场或无会话标记的旧归档一律忽略；",
+  "version": "3.0.5",
+  "buildId": "3.0.5+20261224-0434",
+  "builtAt": "2026-12-23T20:35:43.465Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.5.exe",
+  "size": 92752537,
+  "sha512": "5f760b902cc09462493b58ae9f07872491acc525570592b479e216d55cada2771b4a41d573fa9e9f023299baacb98ca6f21fedb050e0ffee44489315432c04d7",
+  "notes": "> 修复类改动，按约定走 patch（在远端 `v3.0.4` 基础上递增）。\n\n### 检测到的问题\n1. **RDP / VNC 镜像会阻断交卷**：`/api/export/configs` 只收 `{id,name,vendor,url}`，`console-export.ts` 一律按 telnet 连 `resolveConsoleEndpoint(...)`；图形节点的 `/rdp/?target=…&port=…` 端口是 Guacamole/RFB 端口，拿不到设备提示符，最终以「命令等待提示符超时」失败。`ReportPage` 只要有失败项就「为避免丢失现场配置，已中止交卷：不会执行 Wipe」，归档与 ZIP 下载也随之无法进行。\n2. **Cisco / 华为型号差异未细分**：`guessVendor` 把 `csr1000v/titanium/nxos/xrv/asa/asav` 合并成 `Cisco NX-OS/ASA`，`ciscoFamily` 又把全部 Cisco 走同一套 `configure terminal → line console 0 ",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.4+20261224-0330.zip",
-    "size": 15028345,
-    "sha512": "a4130883e5aa131d2a94dd4a972917215fec5d7ac2a235da43fda62b61dc7c125dd0b7bb3b4fc9e987a83a759f7b7a1f55398dc717b4550452edec2dd6142ac6"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.5+20261224-0434.zip",
+    "size": 15029513,
+    "sha512": "6ed060e037a97fdfe9520917594ce4eb17cf6dfbe32aedb63c859e031770dc8b806f979089abc86a738c248af3db7397b16c7bb9794187b52a927aa30032d079"
   },
   "keyId": "caigou-2026-12",
-  "signature": "3nm2ScBAVYxaKvf97IGbBbI/GB3dHPVF3pJa+UehCBMNTUtdaQTH7AZS0EZXDmML781qLG2Fxh8CUgUaaSayAg=="
+  "signature": "Nit+RrVM6pxytd0jft7XoHVdLHQpt/df6fiVUQqE4cIctTaQGJpO1rPspDIu8emB3oDAZ+aUPkLc2u/gWVITCA=="
 }
