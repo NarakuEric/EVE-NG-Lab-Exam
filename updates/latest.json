@@ -1,16 +1,16 @@
 {
-  "version": "3.0.0",
-  "buildId": "3.0.0+20261223-0819",
-  "builtAt": "2026-12-23T00:20:40.140Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.0.exe",
-  "size": 92734525,
-  "sha512": "a920c09419bafccc041fad5265903e7320c236d692771c9c5020e67f551d7d07b680054a7c5e82a9aafb5c78d7733c812b0b3e9579f25baa4f4e148b9e12657e",
-  "notes": "### 背景\r\n用户不希望允许商用。经确认改用 **CC BY-NC-SA 4.0**（署名 / 非商业性使用 / 相同方式共享），并把全项目措辞统一为「**免费公开源码 · 禁止商用**」。\r\n\r\n### 法律说明\r\n- **已按 MIT 发布的 v2.2.3 及之前版本，其 MIT 授权不可追溯撤销**；本许可仅适用于 v3.0.0 及之后的版本。LICENSE 与 NOTICE 均写明过渡条款，避免误导。\r\n- 非商用许可不符合 OSI 的开源定义，故全文去掉「免费开源」表述，改为「免费公开源码 · 禁止商用」。\r\n- 禁止的商业用途包括：销售本软件或副本、收费培训 / 商业考试服务、作为商用产品或服务的一部分分发、收取相关服务 / 维护 / 支持费用等；商用须另行联系原作者取得书面许可（LICENSE 留有联系方式，形成双许可可能）。\r\n- 派生作品须以同一许可共享；第三方 fork 不得声称为官方发布版，官方防伪机制不变。\r\n\r\n### 改动\r\n- `LICENSE` 与镜像全量重写为 CC BY-NC-SA 4.0 声明：法律文本链接、中文要点（BY / NC / SA /",
+  "version": "3.0.1",
+  "buildId": "3.0.1+20261223-0838",
+  "builtAt": "2026-12-23T00:40:18.277Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.1.exe",
+  "size": 92738307,
+  "sha512": "1ba62763fabd97671343a2c31158c0a079e87bade9d5b2fcb42374fd36205cb9b5e2d96b4ee64858450122686b2577ef2d26994d2650bef161103cbc1baef606",
+  "notes": "### 根因\r\n用户通过 WireGuard 连接 EVE 站点；未连接时更新中心能检出 v3.0.0（清单来自 `api.github.com`），但点更新提示「下载失败（HTTP 404）」，浏览器却能正常打开 Release 页面；连接 EVE 站点后就更新成功。原因是**应用里存在两套网络栈**：`updater.ts` 用 Node `fetch`（不读系统代理，直连 `github.com/.../releases/download/` 被网络/代理拦截返回 404），而浏览器走 Chromium 栈（遵循系统代理 / WPAD / PAC）可正常访问。连上 WireGuard 改变路由后，Node 直连也通，现象随之消失。\r\n\r\n### 修复\r\n- 新增 `update-source.ts` 的 `setNetworkFetch()` 注入点；`src/main/index.ts` 在桌面主进程注入 Electron `net.fetch`（Chromium 网络栈），使「检查更新」与「下载安装包」都和浏览器使用同一套系统代理配置。Web 服务端不注入时仍回退 Node ",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.0+20261223-0819.zip",
-    "size": 15025395,
-    "sha512": "435108997f3a63c285cdc543fb658cf5c4779234328125c59a54b2d85c680cad8e9e9457fc3bb826e0941cb9b64d3b2b245163b9657588967ac6f061bc25da80"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.1+20261223-0838.zip",
+    "size": 15025734,
+    "sha512": "12c2a707bf88b0273d72b5c5a981a5e3049548da34ed402164c3379fb1b79df326de17484758f1b773857a3b4449e57e5e5d68f23570a059c083bbc0d6198eb0"
   },
   "keyId": "caigou-2026-12",
-  "signature": "Dd+KcfulfHR1Dmwf1TS5wNWX7MzlA2fGu7jyxWHTahjNK+0xPzoly43AWMc992PpK1Vr+Scxo2+J4kD6KsF/Cg=="
+  "signature": "VEslTcd0n8MRWTNsjMUHgJfDYmFtCuNcDP8cA9FM2JX7UNlBS10lYgKklM6XvzPLF1Qb8kU6/OhiOXQyoXuyDQ=="
 }
