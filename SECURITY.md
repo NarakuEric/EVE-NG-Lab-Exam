@@ -9,7 +9,7 @@
 | 官方仓库 | https://github.com/nailuowu/EVE-NG-Lab-Exam |
 | 作者主页 | https://www.emulatedlab.com/forum.php |
 | 联系 QQ | 1603642770 |
-| 许可协议 | MIT（见 LICENSE） |
+| 许可协议 | CC BY-NC-SA 4.0（见 LICENSE）· 禁止商用 |
 
 安装包（Setup / 便携 exe）与 Web 版 zip **只从上述仓库的 Releases 页面发布**。任何网盘、镜像站、QQ 群文件或第三方仓库提供的同名程序，请按下面的方法核验。
 
@@ -22,7 +22,7 @@
 
 ## 发现冒名或篡改
 
-请通过主页 https://www.emulatedlab.com/forum.php 或 QQ 1603642770 联系原作者，并附上来源链接与截图。非官方 fork 只要保留署名与 MIT 许可声明、不冒称官方版本，属于正常开源使用。
+请通过主页 https://www.emulatedlab.com/forum.php 或 QQ 1603642770 联系原作者，并附上来源链接与截图。非官方 fork 只要保留署名与 CC BY-NC-SA 4.0 许可声明、以相同许可共享、不冒称官方版本且不作商业用途，属于许可范围内的正常使用。
 
 ## 报告安全问题
 
