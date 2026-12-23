@@ -2,7 +2,7 @@
 
 > 适用版本：v2.0.0 及以上 · 桌面版与单机 Web 版通用
 > 原作者：Caigou · QQ 1603642770 · EmulatedLab官方论坛 https://www.emulatedlab.com/forum.php
-> 官方仓库：https://github.com/nailuowu/EVE-NG-Lab-Exam · MIT 许可 · 免费开源
+> 官方仓库：https://github.com/nailuowu/EVE-NG-Lab-Exam · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
 > 本软件是**单机单用户**的模拟考试平台：管理员与考试端在同一台机器上使用，不做账号鉴权，请勿把 Web 服务开放给局域网多人共用。
 
 ---
