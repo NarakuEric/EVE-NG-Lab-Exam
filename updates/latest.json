@@ -1,16 +1,16 @@
 {
-  "version": "3.0.5",
-  "buildId": "3.0.5+20261224-0434",
-  "builtAt": "2026-12-23T20:35:43.465Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.5.exe",
-  "size": 92752537,
-  "sha512": "5f760b902cc09462493b58ae9f07872491acc525570592b479e216d55cada2771b4a41d573fa9e9f023299baacb98ca6f21fedb050e0ffee44489315432c04d7",
-  "notes": "> 修复类改动，按约定走 patch（在远端 `v3.0.4` 基础上递增）。\n\n### 检测到的问题\n1. **RDP / VNC 镜像会阻断交卷**：`/api/export/configs` 只收 `{id,name,vendor,url}`，`console-export.ts` 一律按 telnet 连 `resolveConsoleEndpoint(...)`；图形节点的 `/rdp/?target=…&port=…` 端口是 Guacamole/RFB 端口，拿不到设备提示符，最终以「命令等待提示符超时」失败。`ReportPage` 只要有失败项就「为避免丢失现场配置，已中止交卷：不会执行 Wipe」，归档与 ZIP 下载也随之无法进行。\n2. **Cisco / 华为型号差异未细分**：`guessVendor` 把 `csr1000v/titanium/nxos/xrv/asa/asav` 合并成 `Cisco NX-OS/ASA`，`ciscoFamily` 又把全部 Cisco 走同一套 `configure terminal → line console 0 ",
+  "version": "3.0.6",
+  "buildId": "3.0.6+20261224-0459",
+  "builtAt": "2026-12-23T21:00:48.908Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.6.exe",
+  "size": 92753402,
+  "sha512": "97cf9dda9ba61f338dab1e583aed5d30dfda68927f13d5d4506a08593676eb2048c49f5bd1991ca03e0c26ce496c0da976aba0d738c7674d8ad84a75eddd2e82",
+  "notes": "> 修复类改动，按约定走 patch。后续版本规划以 3.0.0 及之后版本为统一基准，不再单独讨论 2.0.0 系列各版本。\n\n### 修复\n- 管理员工作台「拓扑图管理」预览不再展示节点悬停信息卡片：移除 `useNodeCard` / `NodeInfoCard` 与热点 `onMouseEnter` / `onMouseLeave`，管理端不再请求 `/api/topology/live/node/:id`；节点热点只保留统一的 `data-hint` 名称提示与原有的圆形标记。\n- 「EVE-NG 连接设置」弹窗删除灰底说明块。弹窗副标题「只需服务器地址与登录凭据即可连接；保存在本机」已完整表达该处无需填写 Lab 路径与启动配置集，遗留文字反而容易让人误以为仍需在此处理考试级设置。\n- 卡片展示范围收敛为：仅考试端主页的物理拓扑显示悬停卡片；独立「拓扑图」窗口（`ZoomableImage` 的 `enableNodeCard` 默认关闭）与管理员工作台均不显示。\n- POS 线缆改为紫色：管理端 POS 徽标与说明文字一直是紫色（violet），底图里 POS 却沿用 S",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.5+20261224-0434.zip",
-    "size": 15029513,
-    "sha512": "6ed060e037a97fdfe9520917594ce4eb17cf6dfbe32aedb63c859e031770dc8b806f979089abc86a738c248af3db7397b16c7bb9794187b52a927aa30032d079"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.6+20261224-0459.zip",
+    "size": 15029545,
+    "sha512": "3fbc7946778f634667c40c038464f9dc70713593168ae27151f3090c4ebb84132eaf839d42188e4d9b0c6bfb27661387261264f1a05e45d203affbf23fb04800"
   },
   "keyId": "caigou-2026-12",
-  "signature": "Nit+RrVM6pxytd0jft7XoHVdLHQpt/df6fiVUQqE4cIctTaQGJpO1rPspDIu8emB3oDAZ+aUPkLc2u/gWVITCA=="
+  "signature": "6pAE7FsQpjr7vHAafjZH4+8WYJ6ja7hsTOIzwo2wNhbrtTxjQWY15MUcY37snV234TJlcUp1X9RVD7lXy59SCA=="
 }
