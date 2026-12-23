@@ -1,16 +1,16 @@
 {
-  "version": "3.0.2",
-  "buildId": "3.0.2+20261224-0251",
-  "builtAt": "2026-12-23T18:52:29.035Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.2.exe",
-  "size": 92747208,
-  "sha512": "6bf04e6af3a56c230c8f42d42cf599804b13efb98cd94069e1a2bce66fd78c14365ad4687698597895de33318e6234d2d3844a32e197de304ad7359b99209e36",
-  "notes": "> 本次为修复类改动，按约定走 patch；本地曾构建过 `v3.0.2` 但未对外发布，远端由 `v3.0.1` 直接升至 `v3.0.3`。\n\n### 根因\n`connected` 只是运行时布尔值，未连接时没有统一的清空与重载机制；`config.labPath` / `config.configSet`、站点、节点快照与拓扑底图都持久化在 `data/store.json`，`SitesPage`、`TopologyPage`、`QuestionsPage` 等页面挂载时直接读取本机缓存，不检查连接状态；`App` 也没有连接心跳，停在非「连接与实验室」页面时 EVE 掉线/恢复无法感知。\n\n### 修复\n- `store/useStore.ts`：统一 `setConnected` / `checkConnection` / `eveEpoch` / `connectionChecked` / `connectionError`；断连时废止在途快照请求并清空 `nodes`、`sites`；`loadSites` / `saveSites` 在未连接时拒绝读取与写入；重连时递",
+  "version": "3.0.3",
+  "buildId": "3.0.3+20261224-0325",
+  "builtAt": "2026-12-23T19:26:38.690Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.3.exe",
+  "size": 92749888,
+  "sha512": "6d0d5d9b1144c27c75d3716c8748bfceadcaccc6952778f6ce9db68ece9e70e995bf526a4ae8855640d01e76e0613e6b2e8d4feb8644b5b6e873929eb4a76552",
+  "notes": "### 根因\n`ReportPage` 挂载时调用 `/api/export/latest` 把本机 `data/exports/` 里**上一场考试留下的归档**（同一 Lab + 配置集）直接回填成「按节点采集结果」，并据此把 `archived` 置为 true、放开「仅重试清理」与 ZIP 下载；归档只按 `examKey` 隔离，没有会话维度，也没有校验设备是否开机，所以设备未开机也会看到 21 台「已采集并保存 · 1273B」。同类旧归档还会进入判卷 PDF、配置比对与考试历史。\n\n### 修复\n- 归档绑定考试会话：`/api/export/save` 写入 `sessionStartedAt`（无会话 / 存在失败项 / 空配置一律拒绝归档）；`/api/export/latest`、`compare.readLatestExport` 只认当前会话的归档，上一场或无会话标记的旧归档一律忽略；判卷 PDF、比对、历史快照统一走同一入口。\n- 采集前校验开机状态：`/api/export/configs` 先向 EVE 读取实时节点 status（2 运行中 / 3 启",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.2+20261224-0251.zip",
-    "size": 15027302,
-    "sha512": "472c117b521fbb356017fd646012513bf8c1537bb935443644673c5f2f3b8d1183b629b833e5103ef24a6c99cbab3284df3302a0bbda30a06a99f21a253082d8"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.3+20261224-0325.zip",
+    "size": 15028345,
+    "sha512": "ea5a9d78c6feaa1f7db974b836a5d4fd899d9f51adc4de0c595917f53fcce7085c9a4e59c96e3a67aa842424da873b176df79860b35b1bfbe41b13835713bdb1"
   },
   "keyId": "caigou-2026-12",
-  "signature": "qmDXqIjEGv9Qa6YzVlp/0UvVJTuLJ7acWpKqnN8icSwMab4i92Hc8tDKSiiIkf0okit6iCO2+9oEhhsk+wsbBQ=="
+  "signature": "eYolGO/NryCGpjZ8StY3h0kn1K5kqHE/SgeCxeRzFA2i2P6SVE83Ldq5wDE9vHGojvFT7yjGFPCUv1nglrEsBw=="
 }
