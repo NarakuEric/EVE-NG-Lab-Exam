@@ -1,16 +1,16 @@
 {
-  "version": "3.0.3",
-  "buildId": "3.0.3+20261224-0233",
-  "builtAt": "2026-12-23T18:34:43.367Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.3.exe",
-  "size": 92747252,
-  "sha512": "043c954271b4ff5f7dc6930f192aea53f6d9b214c7a36d3b0e5c21a38825270c0ef4ecacc3844e03e54c90501d5ca3057567c6d786bde5aad29693f8b3acd224",
-  "notes": "### 根因\n`connected` 只是运行时布尔值，未连接时没有统一的清空与重载机制；`config.labPath` / `config.configSet`、站点、节点快照与拓扑底图都持久化在 `data/store.json`，`SitesPage`、`TopologyPage`、`QuestionsPage` 等页面挂载时直接读取本机缓存，不检查连接状态；`App` 也没有连接心跳，停在非「连接与实验室」页面时 EVE 掉线/恢复无法感知。\n\n### 修复\n- `store/useStore.ts`：统一 `setConnected` / `checkConnection` / `eveEpoch` / `connectionChecked` / `connectionError`；断连时废止在途快照请求并清空 `nodes`、`sites`；`loadSites` / `saveSites` 在未连接时拒绝读取与写入；重连时递增 `eveEpoch` 通知所有页面重载。\n- `App.tsx`：挂载时与每 15 秒统一探测连接；侧边栏「当前实验环境」未连接时显示「EVE ",
+  "version": "3.0.2",
+  "buildId": "3.0.2+20261224-0251",
+  "builtAt": "2026-12-23T18:52:29.035Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.2.exe",
+  "size": 92747208,
+  "sha512": "6bf04e6af3a56c230c8f42d42cf599804b13efb98cd94069e1a2bce66fd78c14365ad4687698597895de33318e6234d2d3844a32e197de304ad7359b99209e36",
+  "notes": "> 本次为修复类改动，按约定走 patch；本地曾构建过 `v3.0.2` 但未对外发布，远端由 `v3.0.1` 直接升至 `v3.0.3`。\n\n### 根因\n`connected` 只是运行时布尔值，未连接时没有统一的清空与重载机制；`config.labPath` / `config.configSet`、站点、节点快照与拓扑底图都持久化在 `data/store.json`，`SitesPage`、`TopologyPage`、`QuestionsPage` 等页面挂载时直接读取本机缓存，不检查连接状态；`App` 也没有连接心跳，停在非「连接与实验室」页面时 EVE 掉线/恢复无法感知。\n\n### 修复\n- `store/useStore.ts`：统一 `setConnected` / `checkConnection` / `eveEpoch` / `connectionChecked` / `connectionError`；断连时废止在途快照请求并清空 `nodes`、`sites`；`loadSites` / `saveSites` 在未连接时拒绝读取与写入；重连时递",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.3+20261224-0233.zip",
-    "size": 15027303,
-    "sha512": "b6c4adb61b0914c60aa7815a7b61200b1ec607a9f8178136c9e3764aa8707c228182032adce13fc8cc7cae4405d0c7043ce32e96d1723c8c5f7dfbd53ac530d0"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.2+20261224-0251.zip",
+    "size": 15027302,
+    "sha512": "472c117b521fbb356017fd646012513bf8c1537bb935443644673c5f2f3b8d1183b629b833e5103ef24a6c99cbab3284df3302a0bbda30a06a99f21a253082d8"
   },
   "keyId": "caigou-2026-12",
-  "signature": "CBPM7wrEa4izMzaXCcMHFtddm8yAHtLbtU++vHJ+i4HrqIOU7oZ6N8fmA4boVF68qGKMneTxAK3U4TWa5NqwCQ=="
+  "signature": "qmDXqIjEGv9Qa6YzVlp/0UvVJTuLJ7acWpKqnN8icSwMab4i92Hc8tDKSiiIkf0okit6iCO2+9oEhhsk+wsbBQ=="
 }
