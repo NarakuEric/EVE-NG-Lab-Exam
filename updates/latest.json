@@ -1,16 +1,16 @@
 {
-  "version": "3.2.1",
-  "buildId": "3.2.1+20261224-2032",
-  "builtAt": "2026-12-24T12:33:42.131Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.2.1.exe",
-  "size": 92790860,
-  "sha512": "c92464621dc3f88bdc0dce73fb86c3955334a7f6473fe1c62212403c882653d9ed13b3b1fb42fc366b17e89da5d828fe96646cc497bd920cbccedafc8f629469",
-  "notes": "**变更**\n- 记事本草稿按考试会话隔离，结束考试后重新进入同一 Lab 时自动清空，不再残留上次输入。\n\n**兼容性**\n- 同一场考试进行中重开记事本或刷新页面仍保留已暂存草稿；旧版本机暂存会自动迁移，已导出的 .txt 文件不受影响。",
+  "version": "3.2.2",
+  "buildId": "3.2.2+20261225-0155",
+  "builtAt": "2026-12-24T17:56:50.206Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.2.2.exe",
+  "size": 92791533,
+  "sha512": "1737f9493876560cfc94154277a05febf0453963f7d706707f21714c5d29788c1e3634d0d4efdc6d20950463b596d4b48f1acd3f7d706ec0ea1c87c7ed5f826d",
+  "notes": "**变更**\n- RDP 会话的远端鼠标指针限制在控制台画面内，移到标签栏时自动隐藏并释放远端按键，可直接切换其它会话。\n\n**兼容性**\n- 仅影响 RDP 标签的指针显示与事件范围，RDP 画面内操作以及 Telnet / VNC 标签不受影响。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.2.1+20261224-2032.zip",
-    "size": 15038280,
-    "sha512": "07f70c9da77f461fe8b9fa8444125560b5b8332190e30af43ae4d978f68f6639d7d54be3ac6437595d1a2f7d187b2a16c09dc3fc623167b18e96cc03aa6e8ffb"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.2.2+20261225-0155.zip",
+    "size": 15038435,
+    "sha512": "88e7c07c753d96078555aa045ebbbfbc6af0983cd17a6fee35d0cbf7137dd4d17103331be9962c11c393a6ae7bed58bc4ab0c5c231c94742efdf767f81a92787"
   },
   "keyId": "caigou-2026-12",
-  "signature": "fIlRtFRt6IveD/VAOnW+zjJYzpAFnbwDW4t3IHLijGHKoude6hVQpYlw8YtMZn1zFFFpE42/YxeCpnMAZ/K0DA=="
+  "signature": "2GIlLFlcQiJBetR/pjSpU/8y3VKCfIJWazVoHpIjHWWB6ebx0HkYCQqCiZ5LMyqpN/c2MesGCTYnoaq0olJWCQ=="
 }
