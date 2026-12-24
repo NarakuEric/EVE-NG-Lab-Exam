@@ -1,16 +1,16 @@
 {
-  "version": "3.0.10",
-  "buildId": "3.0.10+20261224-1803",
-  "builtAt": "2026-12-24T10:04:46.082Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.10.exe",
-  "size": 92752285,
-  "sha512": "ea29b63562bd454ffc991727f24bf81d67eec575fae87765716c4c780d097884abb0dd2dbeaab69089333cb152b246cb7d517f9ee9ba254965c052da2e0ef270",
-  "notes": "**变更**\n- 考试端改读不含参考答案的题目接口；标记题只下发需要标记的点数，不下发标准坐标。\n- 判卷报告与导出的 PDF 在考试端只显示得分与判定，不再显示参考答案；管理端仍可查看全文与标准答案。\n- 题库编辑、考试历史明细与配置比对规则改为仅管理员端可访问。\n\n**兼容性**\n- 已保存的题库、试卷、答题与考试历史不受影响，判卷仍由服务端完成。",
+  "version": "3.1.0",
+  "buildId": "3.1.0+20261224-1850",
+  "builtAt": "2026-12-24T10:52:57.446Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.1.0.exe",
+  "size": 92780053,
+  "sha512": "8d95737daf5ff7d21f58d513ff73094b950b353ff61fd2882737767ed3e6d80e39b692b38c2f10e307d27af5c7e33fe0593f4e6317ddae07b2ab60b971c6e73b",
+  "notes": "**变更**\n- 进入考试后自动锁定跨屏全屏：窗口覆盖所有显示器，双屏时按左右屏安排功能窗口；考试进行中无法通过 ESC / F11 退出，结束考试后自动恢复。\n- 考试端新增内置记事本（.txt 打开 / 保存 / 自动暂存）与计算器（四则、括号、百分比、平方根与内存），全屏环境下无需切出桌面。\n- 进入考试前实时校验全部节点状态，只有全部处于「运行中」才允许进入，否则列出未开机节点名称与原因。\n- 统一管理端与考试端的节点控制文案：批量与单机操作的进度、结果、确认弹窗均明确动作结果与影响（Wipe 恢复预配并关机）；批量结果附带实际处理台数。\n\n**兼容性**\n- 单屏环境与 Web 版仍可正常使用；Web 版全屏受浏览器策略限制。\n- 考试记事本内容按本机浏览器/应用数据保存，重新打开仍保留草稿，需手动保存为 .txt 文件导出。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.10+20261224-1803.zip",
-    "size": 15029463,
-    "sha512": "a09514b1ad8517d2167a7503530788f325f2078580db7099c9284c7527988a9b5982598089ef8423f1d5a43c0e28230f2e52ab21aeea829640555f72d8caa8a5"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.1.0+20261224-1850.zip",
+    "size": 15035371,
+    "sha512": "9a3f41a9f166ec73b5fed9c5ac7c57c93e36422fc7d8cb54f888fcfca06b6454d0711988e0de00dc5e07a2032b7f42da1281f85f157302467d5d7bc67dea5076"
   },
   "keyId": "caigou-2026-12",
-  "signature": "o227b0wXR50R3hv7uB+yRDCyzu0tpaJoE3qO7H5s4om6/enVCf1Un02VzoJj2k6jZi/VMZaXVnrBz0NnphcoDg=="
+  "signature": "b4jtVrX4p61z1hLd1JrouJz61KkKvkBAr3j6rB62GZx+NQPmlM0SP1tqgmKBhW8aYA2Dj1CRnqhPyb991ZBEAQ=="
 }
