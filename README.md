@@ -226,11 +226,12 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 | 途径 | 适用 | 做法 |
 |---|---|---|
 | 在线更新（官方源） | 桌面版 / Web 版 | 检查官方 Release 的 `latest.json` 与仓库分支清单，验签 + 校验 SHA512 后桌面版静默安装；Web 版给下载入口 |
+| 选择本地安装包 | 桌面版受限网络 | 浏览器从官方 Release 页面下载 Setup 后在更新中心选用，按已验签清单的 SHA512 校验再静默安装 |
 | 双击新版 Setup | 手动升级 | NSIS 欢迎页先读注册表 `DisplayVersion`，明确显示「已安装 v1.0.1 → 升级到 v1.0.16」，同版本/降级也各有提示 |
 
 本平台是**模拟考试平台**，不存在离线考场/内网升级场景，因此**不保留本地离线更新渠道**；`updates/` 目录只放发布用的在线清单 `latest.json`。
 
-**网络栈与代理（修复「能发现新版但下载 HTTP 404」）**：桌面端「检查更新」与「下载安装包」统一注入 Electron `net.fetch`（Chromium 网络栈，**自动遵循系统代理 / WPAD / PAC**），与浏览器访问 Release 页面走同一套网络配置；旧实现用 Node `fetch`，不读系统代理，于是浏览器能打开 Release、应用内却下载失败，接上 WireGuard / VPN 改变路由后又恢复正常。`update-source.ts` 提供 `setNetworkFetch()` 注入点（Web 服务端不注入时仍用 Node fetch），`updater.ts` 通过 `officialInstallerUrls()` 从官方 API 现取资产地址，按「清单直链 → `api.github.com` 资产端点 → API 返回的直链」组成候选；`update-download.ts` 逐通道重试、失败自动切换，每个通道下载完立即按官方清单校验 SHA512，全部失败才提示「官方下载源不可达，请检查系统代理或网络（如 WireGuard / VPN）后重试」。任何情况下都不接受未验签清单或 SHA512 不符的安装包。
+**网络栈与代理（能发现新版但安装包下载失败）**：桌面端「检查更新」与「下载安装包」统一注入 Electron `net.fetch`（Chromium 网络栈，遵循系统代理 / WPAD / PAC）。`updater.ts` 通过 `officialInstallerUrls()` 从官方 API 现取资产地址，并解析 302 得到 `release-assets.githubusercontent.com` 直链，按「清单直链 → `api.github.com` 资产端点 → CDN 直链 → API 返回的直链」逐通道重试；`update-download.ts` 下载后立即按官方清单校验 SHA512，全部失败才提示改用「选择本地安装包」。浏览器能打开官方 Release 页面但应用内下载不了时，用浏览器下载 Setup 后在更新中心选用，主进程会用已验签清单的 SHA512 校验再安装——不接受未验签清单或 SHA512 不符的安装包。EVE-NG Pro 的局域网 / WireGuard 访问与 GitHub 的直连 / VPN 访问是两条独立链路，四种组合均可使用。
 
 **官方在线更新源已配置为 `nailuowu/EVE-NG-Lab-Exam`**：编辑根目录 `update-source.json` 可换仓库 / API 基址（`githubApi` 可换国内可用的反代，`officialUrl` 可自定义）。该配置在**编译期固化进两端产物**，运行时可用 `EVE_LAB_GITHUB_REPO` / `EVE_LAB_GITHUB_API` 覆盖；不写入用户数据目录，避免被改成第三方源。在线渠道有两个入口：Release 的 `latest.json` asset，以及官方仓库 `main` 分支上的 `updates/latest.json`（Release 尚未上传时也能检测更新），两者取版本更高者。
 
