@@ -2,7 +2,7 @@
 
 基于 EVE-NG Pro API 的网络实验考试工作台（Electron 桌面版为主，另提供单机 Web 版）。
 
-> **当前版本：v3.4.0**（构建号 `3.4.0+20261225-0348`）· [下载最新版](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v3.4.0.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v3.4.0.md)
+> **当前版本：v3.4.1**（构建号 `3.4.1+20261225-0415`）· [下载最新版](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v3.4.1.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v3.4.1.md)
 >
 > **原作者：Caigou** · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库 https://github.com/nailuowu/EVE-NG-Lab-Exam · CC BY-NC-SA 4.0 · 免费公开源码 · **禁止商用**
@@ -33,7 +33,7 @@ npm run start:web
 
 > 当前为单机单用户版本，未做多用户账号隔离（EVE 同一用户单点登录，勿共享给局域网多人使用）。
 >
-> **使用者请看 [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v3.4.0.pdf) 或 [Markdown 版](EVE-NG-Lab-Exam-使用手册-v3.4.0.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题，含当前版本界面配图；手册源见 [USER-GUIDE.md](USER-GUIDE.md)，可由 `npm run guide:pdf` 重新生成。
+> **使用者请看 [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v3.4.1.pdf) 或 [Markdown 版](EVE-NG-Lab-Exam-使用手册-v3.4.1.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题，含当前版本界面配图；手册源见 [USER-GUIDE.md](USER-GUIDE.md)，可由 `npm run guide:pdf` 重新生成。
 
 ## 功能概览
 
@@ -43,7 +43,6 @@ npm run start:web
 - **站点管理**：按「Lab + 启动配置」隔离维护设备分组（站点），考试端拓扑与设备列表从站点读取。**一台设备只能属于一个站点**：分配下拉只列出未分配设备，改投其它站点需先在原站点取消分配；服务端读写两端都会做唯一性归一化，并清掉指向其它站点设备的采集勾选
 - **拓扑图管理**：按「Lab + 启动配置」隔离。拓扑分两类：物理拓扑（`kind=physical`，由 .unl / 当前 Lab 生成）**恒为默认第一张**、考试端默认显示，不允许手工导入/更换/移除图片、改名或删除；逻辑拓扑（`kind=logical`，「+ 新增拓扑」创建）可新增多张，每张独立导入/更换/移除底图与改名，**只有逻辑拓扑允许导入图片**。分类由服务端 `db.ts` 与 HTTP 接口强制校验，前端禁用只是第一层；旧数据按 `kind` 自动归一化迁移（已有「物理拓扑（UNL）」识别为物理并置首，其余保留为逻辑，不丢用户导入的底图）
 - **题库与组卷**：支持「考试类型」（理论与设备实操综合考核 / 纯理论考核 / 纯设备实操考核），按类型过滤可入卷题目并在切换时剔除不兼容项；纯理论试卷为全局通用，不绑定 Lab（.unl）与启动配置版本，组卷页自动隐藏启动配置版本选择。全局共享题库（**10 种题型**，按「基础客观题 → 表格/连线 → 交互操作 → 设备实操」排列：单选 / 多选 / 判断 / 填空 / MCMA 矩阵 / 连线匹配 / 排序 / 穿梭 / 标记 / 设备操作），每题可设**分值**（默认 1 分）、卷面显示总分；组卷按「Lab + 配置集」独立保存。数据约定：填空题 `options` 为空格标签、`answer` 为逐空标准答案文本（忽略大小写与首尾空白）；排序题 `options` 按正确顺序填写、`answer` 自动生成下标序列，作答页按题目 ID 确定性洗牌初始顺序；穿梭题 `answer` 为应移到右栏的条目下标（顺序敏感），左右栏支持拖拽加入 / 拖回 / 拖动排序；连线匹配题复用 `matrixRows/matrixCols` 与 `"左|右"` 答案格式，**左右两列 + SVG 贝塞尔曲线真连线**（点击两点或拖拽建线、点线删除），按集合相等判定；标记题用 `markImage`（data URL，1.5 MB 内）、`markPoints`（百分比坐标）、`markTolerance`（默认 5%），作答为 `"x,y"` 数组并按容差半径一一匹配
-- **题目标记**：内置「纯理论考核」「疑问 / 答案待确认」，支持新增 / 编辑 / 删除自定义标记；题目可多选标记，题库与试卷列表展示徽标并按标记筛选；随机抽题可按包含 / 排除标记筛选候选池
 - **理论题批量导入**：CSV 模板覆盖全部 9 种理论题型，支持追加 / 覆盖、重复跳过与逐行错误提示，支持导出当前理论题；一次可导入数千题，仅在服务端持久化一次
 - **随机抽题组卷**：按设定数量（1–5000）与题型 / 章节 / 包含标记 / 排除标记从大题库随机抽题，打乱题目顺序与各题选项顺序；试卷 `optionOrders` 保存「显示位置 → 原始位置」，展示与判卷统一 `reorderOptions`，乱序后答案对应不变
 - **百分制评分规则**：满分 100 分，A 档 90–100、B 档 80–89、C 档 60–79、D 档 60 以下；管理端自由设定及格档位，判卷报告、考试历史与成绩 PDF 同步显示百分制得分、档位与及格状态
@@ -170,7 +169,6 @@ EVE-NG API 不提供读取 running-config 的接口；采集通过节点 console
 - 节点操作：`GET /api/eve/nodes/{start|stop|wipe}?path=&id=`
 - 站点：`GET/POST /api/sites?lab=&cs=`
 - 题库：`GET/POST /api/questions`、`PUT/DELETE /api/questions/:id`、`GET /api/questions/template`、`GET /api/questions/export`、`POST /api/questions/import`
-- 题目标记：`GET/POST /api/tags`、`PUT/DELETE /api/tags/:id`
 - 评分规则：`GET/POST /api/grade-rule`（满分 100，及格档位 A/B/C/D 可配置）
 - 试卷 / 答题：`GET/POST /api/paper?lab=&cs=`、`POST /api/paper/random`（随机抽题与题目 / 选项乱序）、`GET/POST /api/answers?lab=&cs=`
 - 拓扑图管理：`GET/POST /api/topology/maps?lab=&cs=`、`PUT/DELETE /api/topology/maps/:id`、`POST/DELETE/GET /api/topology/maps/:id/image`
@@ -214,9 +212,9 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 
 ## 构建与版本
 
-`package.json` 版本号**每次 `npm run release` 按远端最新 Release 自动递增 patch 位**（如 3.4.0 → 3.4.1 → …；大版本里程碑可用 `EVE_LAB_VERSION` 指定），确保 NSIS 覆盖安装时识别为升级而不是"已安装相同版本"。构建号格式 `3.4.0+YYYYMMDD-HHMM`（UTC+8，精确到分钟），用于进一步区分同版本内的多次打包。排查问题前先确认顶栏构建号，避免装到旧包。
+`package.json` 版本号**每次 `npm run release` 按远端最新 Release 自动递增 patch 位**（如 3.4.0 → 3.4.1 → …；大版本里程碑可用 `EVE_LAB_VERSION` 指定），确保 NSIS 覆盖安装时识别为升级而不是"已安装相同版本"。构建号格式 `3.4.1+YYYYMMDD-HHMM`（UTC+8，精确到分钟），用于进一步区分同版本内的多次打包。排查问题前先确认顶栏构建号，避免装到旧包。
 
-- 构建号由根目录 `build-meta.cjs` 生成，两个 Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`（Web 版与桌面壳共用）。顶栏右下角显示 `v3.4.0 · 20261225-0348` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，**桌面版与 Web 版点击都会打开更新中心**；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
+- 构建号由根目录 `build-meta.cjs` 生成，两个 Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`（Web 版与桌面壳共用）。顶栏右下角显示 `v3.4.1 · 20261225-0415` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，**桌面版与 Web 版点击都会打开更新中心**；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
 - 打包脚本 `dist` / `dist:win` 串联 `build:info` 写出 `dist/build-info.json`；Web 版 `build:web` 写到 `dist-web/build-info.json`。
 - 需要复现或人为指定构建号时设环境变量 `EVE_LAB_BUILD_ID`（注意：手动递增版本仍需走 release，因为它负责 bump version）。
 - 每次交付前在 `CHANGELOG.md` 追加「构建号 + 变更摘要」条目，历史修复链路以 CHANGELOG 为准。
@@ -236,7 +234,7 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 |---|---|---|
 | 在线更新（官方源） | 桌面版 / Web 版 | 检查官方 Release 的 `latest.json` 与仓库分支清单，验签 + 校验 SHA512 后桌面版静默安装；Web 版给下载入口 |
 | 选择本地安装包 | 桌面版受限网络 | 浏览器从官方 Release 页面下载 Setup 后在更新中心选用，按已验签清单的 SHA512 校验再静默安装 |
-| 双击新版 Setup | 手动升级 | NSIS 欢迎页先读注册表 `DisplayVersion`，明确显示「已安装 v3.4.0 → 升级到 v3.5.0」，同版本/降级也各有提示 |
+| 双击新版 Setup | 手动升级 | NSIS 欢迎页先读注册表 `DisplayVersion`，明确显示「已安装 v3.4.1 → 升级到 v3.5.0」，同版本/降级也各有提示 |
 
 本平台是**模拟考试平台**，不存在离线考场/内网升级场景，因此**不保留本地离线更新渠道**；`updates/` 目录只放发布用的在线清单 `latest.json`。
 
@@ -279,7 +277,7 @@ npm run publish:token
 
 ```bash
 npm run release
-# 或固定构建号复现：EVE_LAB_BUILD_ID=3.4.0+20261225-0348 npm run release
+# 或固定构建号复现：EVE_LAB_BUILD_ID=3.4.1+20261225-0415 npm run release
 # 或指定精确版本（大版本里程碑）：EVE_LAB_VERSION=3.5.0 npm run release
 ```
 
