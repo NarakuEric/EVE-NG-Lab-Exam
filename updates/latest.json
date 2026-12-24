@@ -1,16 +1,16 @@
 {
-  "version": "3.0.7",
-  "buildId": "3.0.7+20261224-1617",
-  "builtAt": "2026-12-24T08:18:51.549Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.7.exe",
-  "size": 92750091,
-  "sha512": "4e5f283dd30d0ce1a3b1ce92901f83928a87444b14b7458b8d51619c0986bd23b7948cf11e210cf6f321289d2d16efd4b4eeba4f81f5dcd7280dd78a1710dc1d",
-  "notes": "> 修复 / 文案调整，按约定走 patch。\n\n### 调整\n- 连接改为手动：启动时不自动登录 EVE-NG Pro，移除 15 秒后台心跳；在「连接与实验室」点「连接 EVE-NG Pro」建立会话，保存连接配置只保存不自动连接。断连门控保留，连接失败或断开时清空 EVE 派生数据并禁用相关操作。\n- 删除冗余离线提醒：侧栏「当前实验环境」未连接时不显示卡片；「Lab 节点」区不再显示「EVE 未连接，不显示缓存配置集」；考试端主页与题库页删除同类提示。\n- 统一命名：「启动配置集」→「启动配置」，「Lab 节点快照与多厂商识别」→「Lab 节点」；同步 i18n 字典、README、使用手册与论坛物料。\n\n### 验证\ntypecheck（含 UI 规范守卫）与 Web 构建通过；真实 Chrome UI 冒烟 **14/14 PASS**（启动不请求 `/api/eve/login`、无侧栏当前实验环境卡片、无「不显示缓存 / 自动重新加载 / 启动配置集 / Lab 节点快照与多厂商识别」、点「连接 EVE-NG Pro」后才发起登录）。",
+  "version": "3.0.8",
+  "buildId": "3.0.8+20261224-1646",
+  "builtAt": "2026-12-24T08:47:32.055Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.8.exe",
+  "size": 92751471,
+  "sha512": "fa3588a7bc060444aacf2705aedac8e17cbf96055a5e13dc40d34d899beaee279df9aed63a065b7af0b50a343f3ab1ab901fb132e3e4da625af2b5a8d44fdc3e",
+  "notes": "- 考试准备页不再自己偷偷登录 EVE：未连接时 Lab 下拉和节点表都是空的，不读本机缓存，顶部给个「连接 EVE-NG Pro」按钮自己点；连上后才按实时 Lab 列表校验上次选择，并绕开服务端 15 秒的 Lab 列表缓存。\n- 物理拓扑生成不再把 EVE 原点 (0,0) 算进画布，改成按实际节点范围左右上下对称留白，热点坐标跟着一起算；旧版生成的图在考试端读到实时拓扑时会自动重绘一次。\n- 更新日志改成这种直白写法，不再堆「检测到的问题 / 根因」套话。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.7+20261224-1617.zip",
-    "size": 15028681,
-    "sha512": "512ae483842210394963f2645a138bf6b8eec12eea619d45236f1d4b81572e6321fe0700dfe4dad24568bd7c4fa79e6c1c16bcc98ca4ee87f82eb55aadcfd597"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.8+20261224-1646.zip",
+    "size": 15028959,
+    "sha512": "39b77f6927e9b3c1beceb944ca7300e05524dcbb039b2d729d7e240b53f79e9f9d877a069977900264b4e488a422027b9a517ed05b7fb76749c3f89cc8bd78c1"
   },
   "keyId": "caigou-2026-12",
-  "signature": "2khvuHW4CN74XKlG3ZorQ9ANx0qPmpcHIeYjgbWeelf3l+3eSLX5z2PTQ63KoVKctqkkGP+OEEvHZVGEvwmuAA=="
+  "signature": "XPJAwMSfgqdLTqs7VluRoT+91pdqRc85nna+s0kb9nqxVB45mpwGWjOVYpUtsbsdvrZGD3Yx/z/suNDttqvcCg=="
 }
