@@ -1,16 +1,16 @@
 {
-  "version": "3.0.9",
-  "buildId": "3.0.9+20261224-1703",
-  "builtAt": "2026-12-24T09:04:30.667Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.9.exe",
-  "size": 92751172,
-  "sha512": "1415eccacc1f6b52dc3f863c6960052101b507a8c79f97efa89872eda7b68a91cc02a87475155b0cdcda22cf43acf3647df13473fa21885b25e6bab94bb2da6b",
-  "notes": "**变更**\n- 「连接与实验室」在连接成功后自动刷新文件夹与 Lab 列表；从其他页面连上后切回本页也会同步刷新。\n- 文件夹浏览位置由使用者决定，不再随连接动作跳回当前 Lab 所在目录；进入子文件夹、返回上级和选用 Lab 均保持当前位置。\n\n**兼容性**\n- 仍保持打开应用后手动连接 EVE-NG Pro；未连接时不读取本机缓存。",
+  "version": "3.0.10",
+  "buildId": "3.0.10+20261224-1803",
+  "builtAt": "2026-12-24T10:04:46.082Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.10.exe",
+  "size": 92752285,
+  "sha512": "ea29b63562bd454ffc991727f24bf81d67eec575fae87765716c4c780d097884abb0dd2dbeaab69089333cb152b246cb7d517f9ee9ba254965c052da2e0ef270",
+  "notes": "**变更**\n- 考试端改读不含参考答案的题目接口；标记题只下发需要标记的点数，不下发标准坐标。\n- 判卷报告与导出的 PDF 在考试端只显示得分与判定，不再显示参考答案；管理端仍可查看全文与标准答案。\n- 题库编辑、考试历史明细与配置比对规则改为仅管理员端可访问。\n\n**兼容性**\n- 已保存的题库、试卷、答题与考试历史不受影响，判卷仍由服务端完成。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.9+20261224-1703.zip",
-    "size": 15029015,
-    "sha512": "f353069bfd6d2b56d24811c742c25489e61904bf59e858bddb6a76109a119bfdfae5883ef1f53d25f734df3b9d3e45655a9a4b05695f2d1ce94887d9344130ac"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.10+20261224-1803.zip",
+    "size": 15029463,
+    "sha512": "a09514b1ad8517d2167a7503530788f325f2078580db7099c9284c7527988a9b5982598089ef8423f1d5a43c0e28230f2e52ab21aeea829640555f72d8caa8a5"
   },
   "keyId": "caigou-2026-12",
-  "signature": "JiuOCpflboEKiFy8lQ/phlKhvtvsZ8BeUf5cfMZAyotCeRq/Ojsoax32IXrTJf7RCRFWbG7MIinclfWMYcUJDg=="
+  "signature": "o227b0wXR50R3hv7uB+yRDCyzu0tpaJoE3qO7H5s4om6/enVCf1Un02VzoJj2k6jZi/VMZaXVnrBz0NnphcoDg=="
 }
