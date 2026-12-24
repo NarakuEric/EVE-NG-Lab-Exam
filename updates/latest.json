@@ -1,16 +1,16 @@
 {
-  "version": "3.1.3",
-  "buildId": "3.1.3+20261224-1950",
-  "builtAt": "2026-12-24T11:51:42.044Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.1.3.exe",
-  "size": 92787846,
-  "sha512": "50c13dcf26b871643a3d52b4d30b4c0092f7a3087dc0b4367698a248baa296a388ba4232f8adcee6c29ff153499b8cf40785c5ee204729aea61186b9a8a7d207",
-  "notes": "**变更**\n- 结束考试确认弹窗固定显示在主屏物理拓扑页中央，不再落在两块屏幕之间。\n- 进入考试全屏后立即读取 EVE-NG Pro 连接状态，无需先打开考试内容或设备控制台窗口。\n- 考试内容、设备控制台、拓扑图、记事本和计算器改用适中的初始尺寸，设置最小 / 最大尺寸，并限制在所属屏幕内拖动与缩放，右下角缩放手柄始终可操作。\n- 拓扑图窗口底部缩放提示改为悬停显示，避免窄窗口下文字竖排挤压缩放条。\n\n**兼容性**\n- 单屏与双屏环境均适用；各窗口仍可按需手动放大或缩小，题库、答题与考试历史不受影响。",
+  "version": "3.2.0",
+  "buildId": "3.2.0+20261224-2006",
+  "builtAt": "2026-12-24T12:07:57.429Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.2.0.exe",
+  "size": 92790845,
+  "sha512": "7531ab14784d3a0614d9d2a41561066fb4dede6a7baa8aef0fbef7b71f64b4f723fff2e204cdaec3a5fe14656b132a7759d6a02825bf37b50ee2daaca2ccb329",
+  "notes": "**变更**\n- 考试端浮动窗口默认仍在副屏打开，可在主屏与副屏之间自由拖动与缩放，不再限制在单一屏幕内。\n- 记事本支持多标签：可新建、切换、关闭标签，多个 .txt 草稿同时保留并各自自动暂存。\n\n**兼容性**\n- 单屏环境行为不变；旧版记事本草稿会自动迁移为首个标签，答题、判卷与考试历史不受影响。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.1.3+20261224-1950.zip",
-    "size": 15037039,
-    "sha512": "dd5bc1a7bed3e29ffc69ccc4b630c1ab888a77a7a8af80b811dbc0afdcae8c510dbcc1eea2fb7f0dc37b65c8b815122dc851d8278ad9c721eb2f5381f13c5ab4"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.2.0+20261224-2006.zip",
+    "size": 15038034,
+    "sha512": "1b2b5f94380b8bbb46a2ee2e3a2f88f01a75a07a0b29a1a1296ff7188613191fa85f3ed768e78e59b34c0036611fe6955b16925f4b9e53a123ccede105fe7e38"
   },
   "keyId": "caigou-2026-12",
-  "signature": "w4FnFAYdlufAKQaPrmUDRvDbLGG5TMlvwTOAP+pRWyaX3oxWopHVDW8VvQ0OulJtGRu4IvaRyFVMsL5fYcFNCw=="
+  "signature": "l/QJiYgEK9w3oG7DCztGvkJmi711jR9T57IDMGMAPEyQhV2GY3StoZqbDwbJKmfxJlwb/91IvxbuVKiJNL70CQ=="
 }
