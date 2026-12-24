@@ -1,16 +1,16 @@
 {
-  "version": "3.1.2",
-  "buildId": "3.1.2+20261224-1930",
-  "builtAt": "2026-12-24T11:31:25.466Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.1.2.exe",
-  "size": 92786661,
-  "sha512": "4dbc45f2ea13f2bdd50fd303e3001144f1e4fe54733f15fe8bfc66949a9d9f71075e8051d3c5f60222f5c63e0b00ca3afde240b9fb1673b13099fe7ff473fdf3",
-  "notes": "**变更**\n- 考试主页（物理拓扑与顶栏）固定在一块屏幕内，不再拉伸横跨显示器拼接缝；双屏时「考试内容」「设备控制台」「拓扑图」默认在另一块屏幕打开，仍可自由拖动到任意屏幕。\n- 移除浮动窗口之间互相打开的关联按钮，统一从顶栏右上角打开；记事本与计算器收进右上角「辅助工具」下拉菜单，作为独立窗口使用。\n- 只有一块屏幕时，考试主页铺满该屏，功能窗口按单屏位置打开。\n\n**兼容性**\n- 结束考试前仍保持全屏锁定，结束后自动恢复；单屏与双屏环境均适用，题库与考试记录不受影响。",
+  "version": "3.1.3",
+  "buildId": "3.1.3+20261224-1950",
+  "builtAt": "2026-12-24T11:51:42.044Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.1.3.exe",
+  "size": 92787846,
+  "sha512": "50c13dcf26b871643a3d52b4d30b4c0092f7a3087dc0b4367698a248baa296a388ba4232f8adcee6c29ff153499b8cf40785c5ee204729aea61186b9a8a7d207",
+  "notes": "**变更**\n- 结束考试确认弹窗固定显示在主屏物理拓扑页中央，不再落在两块屏幕之间。\n- 进入考试全屏后立即读取 EVE-NG Pro 连接状态，无需先打开考试内容或设备控制台窗口。\n- 考试内容、设备控制台、拓扑图、记事本和计算器改用适中的初始尺寸，设置最小 / 最大尺寸，并限制在所属屏幕内拖动与缩放，右下角缩放手柄始终可操作。\n- 拓扑图窗口底部缩放提示改为悬停显示，避免窄窗口下文字竖排挤压缩放条。\n\n**兼容性**\n- 单屏与双屏环境均适用；各窗口仍可按需手动放大或缩小，题库、答题与考试历史不受影响。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.1.2+20261224-1930.zip",
-    "size": 15036458,
-    "sha512": "9f9c2d11922d39f971ea13280057b399b60cce43e89c7488f240797f59cf11058ad1bdbcc61485880abedea94f79cbb3e6eacc66f11b670e216ba3dd1e497bcc"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.1.3+20261224-1950.zip",
+    "size": 15037039,
+    "sha512": "dd5bc1a7bed3e29ffc69ccc4b630c1ab888a77a7a8af80b811dbc0afdcae8c510dbcc1eea2fb7f0dc37b65c8b815122dc851d8278ad9c721eb2f5381f13c5ab4"
   },
   "keyId": "caigou-2026-12",
-  "signature": "si5o3W3ZxW9t80SIEqGEIqlpq9uFpneQ0e6rHFW8sUZ0nVFaINul9/PJI0pImRRTa3krRhWyY394vt/UWL2/Aw=="
+  "signature": "w4FnFAYdlufAKQaPrmUDRvDbLGG5TMlvwTOAP+pRWyaX3oxWopHVDW8VvQ0OulJtGRu4IvaRyFVMsL5fYcFNCw=="
 }
