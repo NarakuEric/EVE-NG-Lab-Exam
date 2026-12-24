@@ -1,16 +1,16 @@
 {
-  "version": "3.2.0",
-  "buildId": "3.2.0+20261224-2006",
-  "builtAt": "2026-12-24T12:07:57.429Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.2.0.exe",
-  "size": 92790845,
-  "sha512": "7531ab14784d3a0614d9d2a41561066fb4dede6a7baa8aef0fbef7b71f64b4f723fff2e204cdaec3a5fe14656b132a7759d6a02825bf37b50ee2daaca2ccb329",
-  "notes": "**变更**\n- 考试端浮动窗口默认仍在副屏打开，可在主屏与副屏之间自由拖动与缩放，不再限制在单一屏幕内。\n- 记事本支持多标签：可新建、切换、关闭标签，多个 .txt 草稿同时保留并各自自动暂存。\n\n**兼容性**\n- 单屏环境行为不变；旧版记事本草稿会自动迁移为首个标签，答题、判卷与考试历史不受影响。",
+  "version": "3.2.1",
+  "buildId": "3.2.1+20261224-2032",
+  "builtAt": "2026-12-24T12:33:42.131Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.2.1.exe",
+  "size": 92790860,
+  "sha512": "c92464621dc3f88bdc0dce73fb86c3955334a7f6473fe1c62212403c882653d9ed13b3b1fb42fc366b17e89da5d828fe96646cc497bd920cbccedafc8f629469",
+  "notes": "**变更**\n- 记事本草稿按考试会话隔离，结束考试后重新进入同一 Lab 时自动清空，不再残留上次输入。\n\n**兼容性**\n- 同一场考试进行中重开记事本或刷新页面仍保留已暂存草稿；旧版本机暂存会自动迁移，已导出的 .txt 文件不受影响。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.2.0+20261224-2006.zip",
-    "size": 15038034,
-    "sha512": "1b2b5f94380b8bbb46a2ee2e3a2f88f01a75a07a0b29a1a1296ff7188613191fa85f3ed768e78e59b34c0036611fe6955b16925f4b9e53a123ccede105fe7e38"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.2.1+20261224-2032.zip",
+    "size": 15038280,
+    "sha512": "07f70c9da77f461fe8b9fa8444125560b5b8332190e30af43ae4d978f68f6639d7d54be3ac6437595d1a2f7d187b2a16c09dc3fc623167b18e96cc03aa6e8ffb"
   },
   "keyId": "caigou-2026-12",
-  "signature": "l/QJiYgEK9w3oG7DCztGvkJmi711jR9T57IDMGMAPEyQhV2GY3StoZqbDwbJKmfxJlwb/91IvxbuVKiJNL70CQ=="
+  "signature": "fIlRtFRt6IveD/VAOnW+zjJYzpAFnbwDW4t3IHLijGHKoude6hVQpYlw8YtMZn1zFFFpE42/YxeCpnMAZ/K0DA=="
 }
