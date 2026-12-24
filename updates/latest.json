@@ -1,16 +1,16 @@
 {
-  "version": "3.3.0",
-  "buildId": "3.3.0+20261225-0241",
-  "builtAt": "2026-12-24T18:42:43.746Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.3.0.exe",
-  "size": 92812735,
-  "sha512": "5bce99f429012aa8e53038c0dddc54785ce5be3e385cf3c78682c5bb5e3b4a530413aa5a6d3854ea4498a7cf378019b235c9409b5993eeff8af41fd346a5a548",
-  "notes": "**变更**\n- 试卷组卷新增「考试类型」选项：理论与设备实操综合考核、纯理论考核、纯设备实操考核；切换类型时自动剔除不兼容的题目，题库列表只显示当前类型可用题目。\n- 考试端准备页可选择「理论与设备实操综合考核」或「纯理论考核」；纯理论考核只需试卷含理论题，不要求连接 EVE-NG Pro 或启动设备。\n- 纯理论考核的考试主页只保留考试内容与辅助工具，隐藏设备控制台、拓扑图和 EVE 连接状态；结束考试与判卷报告省略设备配置采集、Wipe 与配置章节。\n- 考试历史记录并展示每场考试的类型标识，支持按考试类型筛选；旧记录按判卷题目自动标注类型。\n\n**兼容性**\n- 已有试卷默认按「理论与设备实操综合考核」处理，原题库、答题记录与历史记录保持可用。",
+  "version": "3.3.1",
+  "buildId": "3.3.1+20261225-0308",
+  "builtAt": "2026-12-24T19:09:40.920Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.3.1.exe",
+  "size": 92814821,
+  "sha512": "bba07cdcb2a84e8cc4b4049256ad035cc2226b1eb1ef76fce96710f1302ec86fce785fa26ba488d5904510c82e498347f8c8c9beceac006950d8214a8752f0e5",
+  "notes": "**变更**\n- 修复再次进入考试时新答案被上一场提交标记冻结、判卷显示「未作答」的问题，作答结果按当前考试会话保存并判卷。\n- 纯理论考核改用全局试卷，不绑定 Lab（.unl）与启动配置版本；管理端组卷切换为纯理论后不再显示启动配置版本。\n- 考试端准备页始终提供「理论与设备实操综合考核」与「纯理论考核」两种选项，纯理论读取全局理论试卷。\n- 纯理论考核只锁定主屏单屏全屏，考试内容窗口与辅助工具均在单屏内使用；其它考核类型仍可跨屏。\n\n**兼容性**\n- 已有按 Lab 与启动配置保存的试卷、答题记录与考试历史保持不变；此前在 Lab 下创建的纯理论试卷可在组卷页切换后重新保存为全局理论试卷。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.3.0+20261225-0241.zip",
-    "size": 15043567,
-    "sha512": "1acd39ed04e9d902fc67f48f8503ca616ba93da083741402c5a6f28dfb720640069975b01ba4c5530e0f4bbc36a1a0d48c1f20dd2eabd130207a46ef0e0e10b4"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.3.1+20261225-0308.zip",
+    "size": 15044219,
+    "sha512": "7772245811949a9aaf94a252b40c6ae5ee1a6db418b21e41224b003771029ca34d9d1cfbc4bf275eca661ff3fe35d3092b5d1083658202764b8fca9df48a2ea3"
   },
   "keyId": "caigou-2026-12",
-  "signature": "qIl4YsakKfqfJ3JpIWpKwNfm9HK/A3Uqwp9gYMNXa56qsqiPuRE+loY6fXxOmp6GlER+PYoUYKyoUwhYJlIDCw=="
+  "signature": "hBuaGefq2ZQNFtKTFjirzKZlA/nB6sf3aHLH29iK76yTbpeJXhzFim9S7o6d+rqVQxCsixW0Rw3h3ygVWgcsAQ=="
 }
