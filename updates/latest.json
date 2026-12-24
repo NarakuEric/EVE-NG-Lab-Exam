@@ -1,16 +1,16 @@
 {
-  "version": "3.0.8",
-  "buildId": "3.0.8+20261224-1646",
-  "builtAt": "2026-12-24T08:47:32.055Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.0.8.exe",
-  "size": 92751471,
-  "sha512": "fa3588a7bc060444aacf2705aedac8e17cbf96055a5e13dc40d34d899beaee279df9aed63a065b7af0b50a343f3ab1ab901fb132e3e4da625af2b5a8d44fdc3e",
-  "notes": "- 考试准备页不再自己偷偷登录 EVE：未连接时 Lab 下拉和节点表都是空的，不读本机缓存，顶部给个「连接 EVE-NG Pro」按钮自己点；连上后才按实时 Lab 列表校验上次选择，并绕开服务端 15 秒的 Lab 列表缓存。\n- 物理拓扑生成不再把 EVE 原点 (0,0) 算进画布，改成按实际节点范围左右上下对称留白，热点坐标跟着一起算；旧版生成的图在考试端读到实时拓扑时会自动重绘一次。\n- 更新日志改成这种直白写法，不再堆「检测到的问题 / 根因」套话。",
+  "version": "3.0.9",
+  "buildId": "3.0.9+20261224-1703",
+  "builtAt": "2026-12-24T09:04:30.667Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.0.9.exe",
+  "size": 92751172,
+  "sha512": "1415eccacc1f6b52dc3f863c6960052101b507a8c79f97efa89872eda7b68a91cc02a87475155b0cdcda22cf43acf3647df13473fa21885b25e6bab94bb2da6b",
+  "notes": "**变更**\n- 「连接与实验室」在连接成功后自动刷新文件夹与 Lab 列表；从其他页面连上后切回本页也会同步刷新。\n- 文件夹浏览位置由使用者决定，不再随连接动作跳回当前 Lab 所在目录；进入子文件夹、返回上级和选用 Lab 均保持当前位置。\n\n**兼容性**\n- 仍保持打开应用后手动连接 EVE-NG Pro；未连接时不读取本机缓存。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.0.8+20261224-1646.zip",
-    "size": 15028959,
-    "sha512": "39b77f6927e9b3c1beceb944ca7300e05524dcbb039b2d729d7e240b53f79e9f9d877a069977900264b4e488a422027b9a517ed05b7fb76749c3f89cc8bd78c1"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.0.9+20261224-1703.zip",
+    "size": 15029015,
+    "sha512": "f353069bfd6d2b56d24811c742c25489e61904bf59e858bddb6a76109a119bfdfae5883ef1f53d25f734df3b9d3e45655a9a4b05695f2d1ce94887d9344130ac"
   },
   "keyId": "caigou-2026-12",
-  "signature": "XPJAwMSfgqdLTqs7VluRoT+91pdqRc85nna+s0kb9nqxVB45mpwGWjOVYpUtsbsdvrZGD3Yx/z/suNDttqvcCg=="
+  "signature": "JiuOCpflboEKiFy8lQ/phlKhvtvsZ8BeUf5cfMZAyotCeRq/Ojsoax32IXrTJf7RCRFWbG7MIinclfWMYcUJDg=="
 }
