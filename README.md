@@ -1,7 +1,9 @@
 # EVE-NG Lab Exam
 
-基于 EVE-NG Pro API 的网络实验考试工作台（**单机 Web 版**为主，另保留 Electron 桌面壳）。
+基于 EVE-NG Pro API 的网络实验考试工作台（Electron 桌面版为主，另提供单机 Web 版）。
 
+> **当前版本：v3.4.0**（构建号 `3.4.0+20261225-0348`）· [下载最新版](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v3.4.0.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v3.4.0.md)
+>
 > **原作者：Caigou** · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库 https://github.com/nailuowu/EVE-NG-Lab-Exam · CC BY-NC-SA 4.0 · 免费公开源码 · **禁止商用**
 > 本项目仅在上述仓库的 Releases 发布；第三方 fork 必须保留署名与许可声明、以相同许可共享，不得声称为官方发布版，也不得用于商业用途。详见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 与 [SECURITY.md](SECURITY.md)。
@@ -31,7 +33,7 @@ npm run start:web
 
 > 当前为单机单用户版本，未做多用户账号隔离（EVE 同一用户单点登录，勿共享给局域网多人使用）。
 >
-> **使用者请看 [使用手册](USER-GUIDE.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题；带配图的 Markdown 与 PDF 手册由 `npm run guide:pdf` 生成，文件名与当前版本一致。
+> **使用者请看 [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v3.4.0.pdf) 或 [Markdown 版](EVE-NG-Lab-Exam-使用手册-v3.4.0.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题，含当前版本界面配图；手册源见 [USER-GUIDE.md](USER-GUIDE.md)，可由 `npm run guide:pdf` 重新生成。
 
 ## 功能概览
 
@@ -72,14 +74,14 @@ npm run start:web
 ### 考试端
 
 - **考试类型与纯理论考核**：准备页始终提供「理论与设备实操综合考核」与「纯理论考核」选项；纯理论考核使用全局试卷（不绑定 Lab / .unl / 启动配置），只需试卷含理论题，不要求连接 EVE-NG Pro 或启动设备；全屏只锁定主屏单屏，答题区直接内联展示在主页面，不打开「考试内容」浮动窗口，隐藏物理拓扑、EVE 连接状态、设备控制台与拓扑图，判卷报告省略配置采集与 Wipe 流程，历史记录标注并筛选考试类型
-- 进入后先选择考试 Lab 与启动配置（记住上次选择；缓存里的配置集若不属于当前 Lab 会自动回退默认），可按需 Wipe/开机全部节点；准备页节点表与管理端一致，镜像列只显示镜像名
+- 涉及设备操作时，进入后先选择考试 Lab 与启动配置（记住上次选择；缓存里的配置集若不属于当前 Lab 会自动回退默认），可按需 Wipe/开机全部节点；准备页节点表与管理端一致，镜像列只显示镜像名
 - **考试 Lab 选择**：启动时**先读取 EVE 的 Lab 列表并校验缓存值，再拿校验通过的路径请求配置集与节点快照**，避免用失效路径打到 EVE。缓存值按路径/文件名唯一匹配到列表中的真实 path（忽略前导斜杠、反斜杠与大小写）；匹配不到或存在同名多义时清空并提示重新选择。下拉只渲染列表中的真实 Lab，不再插入重复的「缓存兜底项」；默认只显示文件名、不显示路径，仅当存在同名 Lab 时才附目录加以区分。「↻ 刷新列表」可随时强制重新拉取（`?refresh=1`），连接 EVE 或新建 Lab 后无需重启应用
 - **环境就绪门禁**：只有「Lab 属于已加载的可用列表 + 配置集合法 + 节点快照成功且确实有节点 + 当前无节点操作进行中 + 全部节点均为运行中」才允许点「进入考试」；点击时再读一次 EVE 实时节点状态，列出未开机 / 启动中节点名称与状态并阻止进入。未就绪时底部直接显示具体原因，按钮与美化提示浮层同步禁用/提示。所有节点操作按钮（按所选启动配置重置并开机、全部开机/关机/Wipe、单节点开机/关机/Wipe、配置集下拉、刷新节点状态）共用同一套门禁，并按节点实际状态细化：全部已运行时「全部开机」禁用、全部已停止时「全部关机」禁用。进度、结果与确认文案两端统一，Wipe 明确说明恢复预配并关机
 - **单屏主页 + 双屏工作区全屏锁定**：进入考试后桌面端建立无边框窗口覆盖所有显示器并集（让浮动窗口可跨屏幕拖动），但考试主页（物理拓扑与顶栏）只占主屏矩形，不横跨拼接缝；双屏时「考试内容」「设备控制台」「拓扑图」默认排在副屏，只有一块屏时主页铺满该屏、窗口按单屏位置打开。禁用移动、缩放、最小化与关闭，拦截 ESC / F11 / Alt+F4，隐藏任务栏入口；显示器热插拔自动重算覆盖范围。只有点「结束考试」才解除并恢复主窗口；Web 版降级为浏览器全屏
 - **内置记事本与计算器**：仅考试端提供，全屏环境下无需切出桌面。记事本支持新建 / 打开 .txt / 保存为 .txt / 字号调节与本机自动暂存；计算器支持四则、括号、百分比、平方根、内存与键盘输入，均为自绘 UI
 - **服务端权威倒计时**：进入考试时服务端按 `examKey` 建立 `startedAt/deadlineAt`，所有窗口（主页/答题/控制台）只读同一个截止时间每秒重算；刷新页面、重开答题窗口、关闭考试窗口、临时退出应用、甚至倒计时已归零都继续按绝对时间倒数，**只有点「结束考试」才终结会话**（`endExamSession` 标记 `endedAt`），之后再次进入才新建计时。超时后服务端拒绝修改答案（仍允许提交交卷）
 - **主页显示物理拓扑**：拓扑图管理的第一张（「考试端默认显示」），恒为物理拓扑；尚未生成时按「未生成 / 未读取到拓扑图 / 逻辑图未导入」显示对应引导，生成后自动带出节点热点
-- **独立窗口**：顶栏右上角直接打开「考试内容」「设备控制台」「拓扑图」，「记事本」「计算器」收进「辅助工具」下拉菜单；五个窗口各自独立、不互相绑定，可拖动、缩放、多窗并存、点击置顶，窗口内不再出现关联其它窗口的按钮。层级用真实 z-order 栈管理：点击窗口只把目标提到最上，其它窗口相对顺序不变
+- **独立窗口**：顶栏右上角直接打开「考试内容」「设备控制台」「拓扑图」，「记事本」「计算器」收进「辅助工具」下拉菜单；五个窗口各自独立、不互相绑定，可拖动、缩放、多窗并存、点击置顶，窗口内不再出现关联其它窗口的按钮。层级用真实 z-order 栈管理：点击窗口只把目标提到最上，其它窗口相对顺序不变。纯理论考核不打开「考试内容」浮动窗口，答题区直接内联在主页面
 - **设备控制台多标签**：点击左侧设备（或从考试内容/拓扑点击节点）新建标签，每个标签一条独立会话，切换保留连接，标签可单独关闭。终端区只有一个 xterm（未打开标签时为中性空态），`ResizeObserver` 在窗口拖动/缩放时自动 fit；节点停止时 `url` 端口为 0，按 EVE 规则 `32768 + 节点 ID` 推算 console 端口。拖动/拉伸独立窗口时不会向终端注入鼠标乱码，采用多层防护：
 - **治本 1（键盘门禁，与厂商/编码无关）**：`ConsolePage` 维护 `keyQuotaRef`，`attachCustomKeyEventHandler` 在真实 `keydown`（以及输入法 `compositionend`）时发放一次配额（上限 2、时效 500ms）；`term.onData` 只在有配额时才把数据发往设备。鼠标报告、窗口拉伸产生的内部序列都不伴随 keydown，因此无论 X10/SGR/URXVT 哪种编码、走哪个通道都会被丢弃。相比「鼠标移动后 N 毫秒静默」，这不会误伤边打字边动鼠标的正常输入。
 - **治本 2（onBinary 通道整体丢弃）**：查证 xterm 5.5 源码，`CoreMouseService.triggerMouseEvent` 在 `DEFAULT === _activeEncoding` 时走 `coreService.triggerBinaryEvent`，且全库 `triggerBinaryEvent` 唯一调用点就是鼠标报告——即 `onBinary` **只承载** DEFAULT/X10 编码（纯 3 字节、无 ESC 前缀）的鼠标报告，正常键盘输入全部走 `onData`。所以 `term.onBinary` 直接整体丢弃（诊断记录标记 `sent=false`）；`sanitizeOutbound()` 负责 `onData` 通道带 ESC 头的 SGR/URXVT/X10 序列。此前用要求 `ESC[M` 头的正则去「过滤后发送」，永远匹配不到无前缀的 3 字节报告，是反复修不好拉伸乱码的重要原因。
@@ -107,7 +109,7 @@ npm run start:web
 
 ## 数据隔离模型
 
-除题库全局共享外，其余考试数据均按 `examKey = Lab 路径 || 配置集名称` 隔离，互不影响：
+除题库全局共享外，其余考试数据均按 `examKey = Lab 路径 || 配置集名称` 隔离，互不影响；纯理论考核使用全局理论上下文，不绑定 Lab 与启动配置：
 
 | 数据 | 隔离方式 |
 | --- | --- |
@@ -167,13 +169,15 @@ EVE-NG API 不提供读取 running-config 的接口；采集通过节点 console
 - EVE：`POST /api/eve/login`、`GET /api/eve/status`、`POST /api/eve/console/ticket`、`GET /api/eve/folders`、`GET /api/eve/labs`、`GET /api/eve/configsets`、`POST /api/eve/apply-configset`、`GET /api/eve/snapshot`
 - 节点操作：`GET /api/eve/nodes/{start|stop|wipe}?path=&id=`
 - 站点：`GET/POST /api/sites?lab=&cs=`
-- 题库：`GET/POST /api/questions`、`PUT/DELETE /api/questions/:id`
-- 试卷 / 答题：`GET/POST /api/paper?lab=&cs=`、`GET/POST /api/answers?lab=&cs=`
+- 题库：`GET/POST /api/questions`、`PUT/DELETE /api/questions/:id`、`GET /api/questions/template`、`GET /api/questions/export`、`POST /api/questions/import`
+- 题目标记：`GET/POST /api/tags`、`PUT/DELETE /api/tags/:id`
+- 评分规则：`GET/POST /api/grade-rule`（满分 100，及格档位 A/B/C/D 可配置）
+- 试卷 / 答题：`GET/POST /api/paper?lab=&cs=`、`POST /api/paper/random`（随机抽题与题目 / 选项乱序）、`GET/POST /api/answers?lab=&cs=`
 - 拓扑图管理：`GET/POST /api/topology/maps?lab=&cs=`、`PUT/DELETE /api/topology/maps/:id`、`POST/DELETE/GET /api/topology/maps/:id/image`
 - 物理拓扑：`POST /api/topology/unl?lab=&cs=`（body 传 `xml` 为上传 .unl，否则从当前 Lab 的 EVE API 读取）
 - 动态物理拓扑：`GET /api/topology/live?lab=&cs=`（聚合 + 签名变化自动重绘）、`GET /api/topology/live/node/:id?lab=&cs=`（悬停卡片详情）
 - 采集 / 导出：`POST /api/export/configs`、`POST /api/export/save`、`GET /api/export/latest`、`POST /api/export/pdf`
-- 判卷：`GET /api/grade?lab=&cs=`（返回 `score / maxScore`，含设备操作题按比对折算的得分）
+- 判卷：`GET /api/grade?lab=&cs=`（返回卷面 `score / maxScore`、百分制得分、A/B/C/D 档位与及格状态，含设备操作题按比对折算的得分）
 - 考试历史：`GET /api/history`、`POST /api/history/capture`、`GET/DELETE /api/history/:id`、`GET /api/history/:id/pdf`、`POST /api/history/:id/reference`
 - 配置比对：`GET /api/compare`、`GET /api/compare/report`、`POST /api/compare/rules`、`POST /api/compare/reference`
 - 控制台 WebSocket：`/ws/telnet`（Telnet<->WebSocket，过滤 IAC）、`/ws/vnc`（VNC/RFB 二进制透传）、`/ws/console`（EVE 7.4 统一控制台，RDP 用，Guacamole 文本帧双向透传 + 就绪前缓冲）
@@ -210,9 +214,9 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 
 ## 构建与版本
 
-`package.json` 版本号**每次 `npm run release` 自动递增 patch 位**（1.0.0 → 1.0.1 → …），确保 NSIS 覆盖安装时识别为升级而不是"已安装相同版本"。构建号格式 `1.0.1+YYYYMMDD-HHMM`（UTC+8，精确到分钟），用于进一步区分同版本内的多次打包。排查问题前先确认顶栏构建号，避免装到旧包。
+`package.json` 版本号**每次 `npm run release` 按远端最新 Release 自动递增 patch 位**（如 3.4.0 → 3.4.1 → …；大版本里程碑可用 `EVE_LAB_VERSION` 指定），确保 NSIS 覆盖安装时识别为升级而不是"已安装相同版本"。构建号格式 `3.4.0+YYYYMMDD-HHMM`（UTC+8，精确到分钟），用于进一步区分同版本内的多次打包。排查问题前先确认顶栏构建号，避免装到旧包。
 
-- 构建号由根目录 `build-meta.cjs` 生成，两个 Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`（Web 版与桌面壳共用）。顶栏右下角显示 `v1.0.16 · 20261222-0711` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，**桌面版与 Web 版点击都会打开更新中心**；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
+- 构建号由根目录 `build-meta.cjs` 生成，两个 Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`（Web 版与桌面壳共用）。顶栏右下角显示 `v3.4.0 · 20261225-0348` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，**桌面版与 Web 版点击都会打开更新中心**；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
 - 打包脚本 `dist` / `dist:win` 串联 `build:info` 写出 `dist/build-info.json`；Web 版 `build:web` 写到 `dist-web/build-info.json`。
 - 需要复现或人为指定构建号时设环境变量 `EVE_LAB_BUILD_ID`（注意：手动递增版本仍需走 release，因为它负责 bump version）。
 - 每次交付前在 `CHANGELOG.md` 追加「构建号 + 变更摘要」条目，历史修复链路以 CHANGELOG 为准。
@@ -232,7 +236,7 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 |---|---|---|
 | 在线更新（官方源） | 桌面版 / Web 版 | 检查官方 Release 的 `latest.json` 与仓库分支清单，验签 + 校验 SHA512 后桌面版静默安装；Web 版给下载入口 |
 | 选择本地安装包 | 桌面版受限网络 | 浏览器从官方 Release 页面下载 Setup 后在更新中心选用，按已验签清单的 SHA512 校验再静默安装 |
-| 双击新版 Setup | 手动升级 | NSIS 欢迎页先读注册表 `DisplayVersion`，明确显示「已安装 v1.0.1 → 升级到 v1.0.16」，同版本/降级也各有提示 |
+| 双击新版 Setup | 手动升级 | NSIS 欢迎页先读注册表 `DisplayVersion`，明确显示「已安装 v3.4.0 → 升级到 v3.5.0」，同版本/降级也各有提示 |
 
 本平台是**模拟考试平台**，不存在离线考场/内网升级场景，因此**不保留本地离线更新渠道**；`updates/` 目录只放发布用的在线清单 `latest.json`。
 
@@ -275,8 +279,8 @@ npm run publish:token
 
 ```bash
 npm run release
-# 或固定构建号复现：EVE_LAB_BUILD_ID=1.0.0+20261221-0633 npm run release
-# 或指定精确版本（大版本里程碑）：EVE_LAB_VERSION=2.0.0 npm run release
+# 或固定构建号复现：EVE_LAB_BUILD_ID=3.4.0+20261225-0348 npm run release
+# 或指定精确版本（大版本里程碑）：EVE_LAB_VERSION=3.5.0 npm run release
 ```
 
 一次执行依次完成：类型检查 → Web 前端/服务端构建 → 桌面端 `electron-vite build` → `electron-builder --win` → Web 交付包打包。**构建号只在流程开头生成一次**并通过环境变量传给所有子步骤，因此两端 `build-info.json`、顶栏徽标、交付包文件名完全一致，功能始终同步更新。
@@ -289,7 +293,7 @@ npm run release
 
 > **覆盖安装说明**：NSIS 安装包走覆盖升级（版本号递增触发），直接双击新版 Setup 即可；欢迎页由 `build/installer.nsh` 自定义，先读注册表 `DisplayVersion` 显示已装版本，再区分全新安装 / 升级 / 同版本重装 / 降级四种文案。便携版每次是独立文件，替换旧 exe 即可。两种安装方式都不会删除 `%APPDATA%\eve-ng-lab-exam` 下的数据。
 
-**两端数据完全分离**：`start-web.bat` 把 `EVE_LAB_DATA_DIR` 指向解压目录下的 `data/`，不读桌面版 `userData`；换版本、换形态不会串数据。Web zip 自带 186 个精简生产依赖包（`node_modules/`，不含 devDependencies），解压后约 12 MB 压缩包即可独立运行，无需项目源码、`npm install` 或全局依赖。`npm run pack:web` 可单独重打 Web 包。
+**两端数据完全分离**：`start-web.bat` 把 `EVE_LAB_DATA_DIR` 指向解压目录下的 `data/`，不读桌面版 `userData`；换版本、换形态不会串数据。Web zip 自带精简生产依赖（`node_modules/`，不含 devDependencies），解压后约 12 MB 压缩包即可独立运行，无需项目源码、`npm install` 或全局依赖。`npm run pack:web` 可单独重打 Web 包。
 
 ## 界面规范（强制）
 
@@ -326,7 +330,7 @@ src/main/           Electron 主进程入口
 src/preload/        Electron 预加载脚本（含 ui:set-lang 窗口标题同步）
 src/renderer/src/   React 前端（pages/admin 管理端、pages/exam 考试端）
   lib/i18n.ts       语言状态与翻译入口（localStorage + storage 事件 + useLang）
-  lib/i18n-dict.ts  中→英文案字典与动态模板（590+ 条）
+  lib/i18n-dict.ts  中→英文案字典与动态模板（1300+ 条）
   components/I18nHost.tsx  DOM 层翻译宿主；LanguageSwitch.tsx 顶栏语言下拉
   components/ui.tsx    统一 UI 组件：Card / Badge / Dropdown / SuggestInput / FloatingWindow / DialogHost
 src/shared/         主进程 / 渲染进程共享类型
