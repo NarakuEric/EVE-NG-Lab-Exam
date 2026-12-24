@@ -1,16 +1,16 @@
 {
-  "version": "3.4.1",
-  "buildId": "3.4.1+20261225-0415",
-  "builtAt": "2026-12-24T20:16:54.787Z",
-  "fileName": "EVE-NG Lab Exam Setup 3.4.1.exe",
-  "size": 92855127,
-  "sha512": "7dff2200b49e0333397404ed421adc8d930bc5f827d6406d9c17c6e6a035f615cc53fbc99d8c67d56e88cc09bf5091dddb46b701e93ecc4508bd79ff387c161a",
-  "notes": "**变更**\n- 移除管理员端「题目标记管理」及题库 / 试卷列表的标记徽标与标记筛选；随机抽题不再提供包含 / 排除标记条件。\n- 理论题 CSV 模板与导出同步去掉「标记」列，其余题型字段与导入规则不变。\n\n**兼容性**\n- 已有题目中保存的标记数据在加载时自动忽略，不影响题库、试卷、答题记录与考试历史。\n- 理论题批量导入、随机抽题与题目 / 选项乱序、百分制评分规则与及格档位保持不变。",
+  "version": "3.5.0",
+  "buildId": "3.5.0+20261225-0441",
+  "builtAt": "2026-12-24T20:42:41.377Z",
+  "fileName": "EVE-NG Lab Exam Setup 3.5.0.exe",
+  "size": 92870753,
+  "sha512": "53be90f24dbb78381575cc10ab45a79e4b32f8e7b255a30c25df43c11ec60e823e77d59a707710c021593af4c1e12ba398f5f95bd23b368485290b47263fe17f",
+  "notes": "**变更**\n- 纯理论考核支持多份独立试卷：管理端可新建、复制、重命名、切换与删除，考试端准备页按试卷选择进入。\n- 每份理论试卷的题目、时长、答卷、倒计时会话与考试历史相互隔离；题库与评分规则仍为全局共享。\n\n**兼容性**\n- 原有单一全局理论卷自动迁移为默认理论试卷，已有考试历史与答题记录继续可用。\n- 综合考核与纯设备实操考核的试卷、窗口与双屏行为保持不变。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-3.4.1+20261225-0415.zip",
-    "size": 15054572,
-    "sha512": "479f79010c097b7b515f08720b17ab7bdf041634fcb3ff41534312a5656631f7ea166e3be61e3d6c11cfdf33313b4db74566ebf94f384a6d297ebd8771b68f6c"
+    "fileName": "EVE-NG-Lab-Exam-Web-3.5.0+20261225-0441.zip",
+    "size": 15057660,
+    "sha512": "8313c9280acd63e0d2788ba4839dbeb64182411fb40f34e56e1c3f12391930c209d09e82c2562071d0bae10a3a5498b97fdb4b9aeeaba06ca7d87942d6614301"
   },
   "keyId": "caigou-2026-12",
-  "signature": "RiTZWNew147NoobmdgShhy4cK17mGmO1jMRTEON9h+qTa3FHb+zOKyfvrLLnY9F5oVsXPQZtWl/g8RGhct5NCg=="
+  "signature": "tHHOYKqYpo0VdaWd3qyDH9pt/+SXngufmDliJ/tW1yLU8+X/FTqfo8G6zplgepYfMtr41FIUXohp++jIfZoZDQ=="
 }
