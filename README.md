@@ -2,10 +2,10 @@
 
 基于 EVE-NG Pro API 的网络实验考试工作台（Electron 桌面版为主，另提供单机 Web 版）。
 
-> **当前版本：v4.0.0**（构建号 `4.0.0+20261225-0541`）· [下载最新版](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.0.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v4.0.0.md)
+> **当前版本：v4.0.0**（构建号 `4.0.0+20261225-0541`）· [下载最新版](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.0.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v4.0.0.md)
 >
 > **原作者：Caigou** · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
-> 官方仓库 https://github.com/nailuowu/EVE-NG-Lab-Exam · CC BY-NC-SA 4.0 · 免费公开源码 · **禁止商用**
+> 官方仓库 https://github.com/NarakuEric/EVE-NG-Lab-Exam · CC BY-NC-SA 4.0 · 免费公开源码 · **禁止商用**
 > 本项目仅在上述仓库的 Releases 发布；第三方 fork 必须保留署名与许可声明、以相同许可共享，不得声称为官方发布版，也不得用于商业用途。详见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 与 [SECURITY.md](SECURITY.md)。
 
 ## 快速开始（Web 版）
@@ -240,7 +240,7 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 
 **网络栈与代理（能发现新版但安装包下载失败）**：桌面端「检查更新」与「下载安装包」统一注入 Electron `net.fetch`（Chromium 网络栈，遵循系统代理 / WPAD / PAC）。`updater.ts` 通过 `officialInstallerUrls()` 从官方 API 现取资产地址，并解析 302 得到 `release-assets.githubusercontent.com` 直链，按「清单直链 → `api.github.com` 资产端点 → CDN 直链 → API 返回的直链」逐通道重试；`update-download.ts` 下载后立即按官方清单校验 SHA512，全部失败才提示改用「选择本地安装包」。浏览器能打开官方 Release 页面但应用内下载不了时，用浏览器下载 Setup 后在更新中心选用，主进程会用已验签清单的 SHA512 校验再安装——不接受未验签清单或 SHA512 不符的安装包。EVE-NG Pro 的局域网 / WireGuard 访问与 GitHub 的直连 / VPN 访问是两条独立链路，四种组合均可使用。
 
-**官方在线更新源已配置为 `nailuowu/EVE-NG-Lab-Exam`**：编辑根目录 `update-source.json` 可换仓库 / API 基址（`githubApi` 可换国内可用的反代，`officialUrl` 可自定义）。该配置在**编译期固化进两端产物**，运行时可用 `EVE_LAB_GITHUB_REPO` / `EVE_LAB_GITHUB_API` 覆盖；不写入用户数据目录，避免被改成第三方源。在线渠道有两个入口：Release 的 `latest.json` asset，以及官方仓库 `main` 分支上的 `updates/latest.json`（Release 尚未上传时也能检测更新），两者取版本更高者。
+**官方在线更新源已配置为 `NarakuEric/EVE-NG-Lab-Exam`**：编辑根目录 `update-source.json` 可换仓库 / API 基址（`githubApi` 可换国内可用的反代，`officialUrl` 可自定义）。该配置在**编译期固化进两端产物**，运行时可用 `EVE_LAB_GITHUB_REPO` / `EVE_LAB_GITHUB_API` 覆盖；不写入用户数据目录，避免被改成第三方源。在线渠道有两个入口：Release 的 `latest.json` asset，以及官方仓库 `main` 分支上的 `updates/latest.json`（Release 尚未上传时也能检测更新），两者取版本更高者。
 
 ```bash
 npm run release          # 生成 updates/latest.json（在线清单）并自动签名
