@@ -2,7 +2,7 @@
 
 基于 EVE-NG Pro API 的网络实验考试工作台（Electron 桌面版为主，另提供单机 Web 版）。
 
-> **当前版本：v4.0.0**（构建号 `4.0.0+20261225-0541`）· [下载最新版](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.0.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v4.0.0.md)
+> **当前版本：v4.0.1**（构建号 `4.0.1+20261225-1730`）· [下载最新版](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.1.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v4.0.1.md)
 >
 > **原作者：Caigou** · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库 https://github.com/NarakuEric/EVE-NG-Lab-Exam · CC BY-NC-SA 4.0 · 免费公开源码 · **禁止商用**
@@ -33,7 +33,7 @@ npm run start:web
 
 > 当前为单机单用户版本，未做多用户账号隔离（EVE 同一用户单点登录，勿共享给局域网多人使用）。
 >
-> **使用者请看 [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.0.pdf) 或 [Markdown 版](EVE-NG-Lab-Exam-使用手册-v4.0.0.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题，含当前版本界面配图；手册源见 [USER-GUIDE.md](USER-GUIDE.md)，可由 `npm run guide:pdf` 重新生成。
+> **使用者请看 [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.1.pdf) 或 [Markdown 版](EVE-NG-Lab-Exam-使用手册-v4.0.1.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题，含当前版本界面配图；手册源见 [USER-GUIDE.md](USER-GUIDE.md)，可由 `npm run guide:pdf` 重新生成。
 
 ## 功能概览
 
@@ -214,7 +214,7 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 
 `package.json` 版本号**每次 `npm run release` 按远端最新 Release 自动递增 patch 位**（如 3.4.0 → 3.4.1 → …；大版本里程碑可用 `EVE_LAB_VERSION` 指定），确保 NSIS 覆盖安装时识别为升级而不是"已安装相同版本"。构建号格式 `4.0.0+YYYYMMDD-HHMM`（UTC+8，精确到分钟），用于进一步区分同版本内的多次打包。排查问题前先确认顶栏构建号，避免装到旧包。
 
-- 构建号由根目录 `build-meta.cjs` 生成，两个 Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`（Web 版与桌面壳共用）。顶栏右下角显示 `v4.0.0 · 20261225-0541` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，**桌面版与 Web 版点击都会打开更新中心**；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
+- 构建号由根目录 `build-meta.cjs` 生成，两个 Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`（Web 版与桌面壳共用）。顶栏右下角显示 `v4.0.1 · 20261225-1730` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，**桌面版与 Web 版点击都会打开更新中心**；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
 - 打包脚本 `dist` / `dist:win` 串联 `build:info` 写出 `dist/build-info.json`；Web 版 `build:web` 写到 `dist-web/build-info.json`。
 - 需要复现或人为指定构建号时设环境变量 `EVE_LAB_BUILD_ID`（注意：手动递增版本仍需走 release，因为它负责 bump version）。
 - 每次交付前在 `CHANGELOG.md` 追加「构建号 + 变更摘要」条目，历史修复链路以 CHANGELOG 为准。
