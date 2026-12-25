@@ -5,8 +5,8 @@
 | 项目 | 内容 |
 |---|---|
 | 原作者 / 笔名 | Caigou |
-| GitHub 官方账号 | nailuowu |
-| 官方仓库 | https://github.com/nailuowu/EVE-NG-Lab-Exam |
+| GitHub 官方账号 | NarakuEric |
+| 官方仓库 | https://github.com/NarakuEric/EVE-NG-Lab-Exam |
 | 作者主页 | https://www.emulatedlab.com/forum.php |
 | 联系 QQ | 1603642770 |
 | 许可协议 | CC BY-NC-SA 4.0（见 LICENSE）· 禁止商用 |
@@ -17,7 +17,7 @@
 
 1. **应用内「关于」面板**（顶栏「关于」）：显示原作者、官方仓库、主页、QQ 与版本信息；角色入口页脚与 Web 启动器同样带署名。
 2. **EXE 文件属性**：在 Windows 中右键安装包 → 属性 → 详细信息，`CompanyName` 与 `LegalCopyright` 含 `Caigou`，`LegalTrademarks` 含作者主页；安装目录携带 `LICENSE` / `NOTICE`。
-3. **官方更新源编译期固化**：应用只认 `nailuowu/EVE-NG-Lab-Exam`，第三方 fork 改配置也无法伪装成官方源（更新中心会显示当前源）。
+3. **官方更新源编译期固化**：应用只认 `NarakuEric/EVE-NG-Lab-Exam`，第三方 fork 改配置也无法伪装成官方源（更新中心会显示当前源）。
 4. **更新清单 Ed25519 签名**：`latest.json` 由原作者私钥签名，公钥 `signing/public-key.json` 内置于应用；验签不通过的清单只给手动下载，**不会自动安装**。私钥不随源码分发。
 
 ## 发现冒名或篡改
