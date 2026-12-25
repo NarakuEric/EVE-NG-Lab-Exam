@@ -1,16 +1,16 @@
 {
-  "version": "4.0.0",
-  "buildId": "4.0.0+20261225-0541",
-  "builtAt": "2026-12-24T21:42:31.619Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.0.exe",
-  "size": 92886803,
-  "sha512": "d15775d53c49c822ee4fcefe7e66212c5e875242e8b1624b2d4772762b673ddc78e038df4dfabc1dae17348543fb3e96e53bd6116a33463e6a1ee48af15a5671",
+  "version": "4.0.1",
+  "buildId": "4.0.1+20261225-1730",
+  "builtAt": "2026-12-25T09:32:18.507Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.1.exe",
+  "size": 92884915,
+  "sha512": "6f1588a2e165166a482f6b53a53a1c1e59e1ab714147f2a0d58a94b20e7d38a99a1c4d8f1d350c32ff3acb9f6a797b2cd9d7143747dcbdc265c9e51a29f36829",
   "notes": "**变更**\n- 题库管理拆分为「纯理论题库」与「实操 / 综合题库」两个独立标签，各自使用对应编辑器、CSV 模板与组卷候选池，并支持题目在两库间移动。\n- 全部题目等权，移除单题分值字段与 CSV 分值列；纯理论按可自动判分题数等比折算到 100 分，综合考核按理论与设备分类权重折算。\n- 纯理论考核改用答题卡布局（题号矩阵 + 当前题作答区 + 作答进度条），不再显示章节目录与「未分组」。\n- 全项目文案肃查：统一「考试端」措辞，首页角色入口、英文词典与手册同步当前功能；新增文案守卫接入类型检查，后续新功能发版前自动核对。\n\n**兼容性**\n- 旧题库按是否含章节或设备关联自动归入对应题库；旧试卷、答题记录与考试历史继续可用，历史成绩保持冻结不追溯重算。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-4.0.0+20261225-0541.zip",
-    "size": 15064392,
-    "sha512": "3c18db1d888ac9eb08f38f8155a145d5e740c9a21b6a7e93a610aef5215d8de2d198d29d621c07b0b99afb69a2cf1716901f4d7ac0886dc7a06f641e99301629"
+    "fileName": "EVE-NG-Lab-Exam-Web-4.0.1+20261225-1730.zip",
+    "size": 15064402,
+    "sha512": "618dfcf64c9cb27746fcb4c91254f085d95eda99593a463b8aad90262850d1d679584f86c0e0d3eb3f69d07129d117a1b0f6774192348091d590a8ca01d581fc"
   },
   "keyId": "caigou-2026-12",
-  "signature": "aOTDFME8kDdxA0IN7UV/X4gE3tjiyvdMg43ANLi3dkvkFJY2Lw1XoL8g8UHifxuurd3DW/Ai897a8grkO5IjAg=="
+  "signature": "tDei21Ljj6F7RT/f9MpRWQQhhi6qBt/vESxdE4HDWQVKQ98EYZVFYTJt6wlCLGdU7fKjYXn4BMEc3FI93/WdBQ=="
 }
