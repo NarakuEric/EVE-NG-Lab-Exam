@@ -1,11 +1,11 @@
 {
   "name": "Caigou",
-  "github": "nailuowu",
-  "githubRepo": "nailuowu/EVE-NG-Lab-Exam",
+  "github": "NarakuEric",
+  "githubRepo": "NarakuEric/EVE-NG-Lab-Exam",
   "qq": "1603642770",
   "homepage": "https://www.emulatedlab.com/forum.php",
   "homepageLabel": "EmulatedLab官方论坛",
   "license": "CC BY-NC-SA 4.0",
   "since": 2026,
-  "statement": "EVE-NG Lab Exam 由 Caigou 原创并免费公开源码，采用 CC BY-NC-SA 4.0 许可（禁止商用），唯一官方仓库为 nailuowu/EVE-NG-Lab-Exam。任何第三方 fork、二次分发或改名版本均须保留本署名与许可声明、以相同许可共享，且不得声称为官方发布版；v3.0.0 之前的已发布版本沿用其发布时的 MIT 许可。"
+  "statement": "EVE-NG Lab Exam 由 Caigou 原创并免费公开源码，采用 CC BY-NC-SA 4.0 许可（禁止商用），唯一官方仓库为 NarakuEric/EVE-NG-Lab-Exam。任何第三方 fork、二次分发或改名版本均须保留本署名与许可声明、以相同许可共享，且不得声称为官方发布版；v3.0.0 之前的已发布版本沿用其发布时的 MIT 许可。"
 }
