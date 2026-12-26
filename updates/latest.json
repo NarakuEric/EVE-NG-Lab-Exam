@@ -1,16 +1,16 @@
 {
-  "version": "4.0.2",
-  "buildId": "4.0.2+20261226-1837",
-  "builtAt": "2026-12-26T10:39:36.192Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.2.exe",
-  "size": 92889057,
-  "sha512": "d262cbd603b4740de583648d872bc741e8d8b92892d22eba56c7e05496d68e91028d4b6fcb4d87afce6fed2607a8b493f4acaf44f3ee737414f5ef75ba9b1558",
-  "notes": "**变更**\n- 节点列表、节点悬停信息卡片与设备控制台显示 EVE API 的真实控制台类型（telnet / vnc / rdp / rdp-tls 及其它类型）。\n- 设备控制台按真实控制台类型选择连接通道，图形节点按 VNC / RDP 打开。\n\n**兼容性**\n- 已有 Lab、试卷、答题记录与考试历史保持可用；配置采集仍只处理 telnet 通道的节点。",
+  "version": "4.0.3",
+  "buildId": "4.0.3+20261226-2138",
+  "builtAt": "2026-12-26T13:40:21.529Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.3.exe",
+  "size": 92887019,
+  "sha512": "b962a4dfc60627c85075b43f86d14d89a102a9f56d588fb7442bbf7dcfc475fa1efef7a9467e1521cec46c085db3a7224bfcae06723e2b7b888e9d7418259a2d",
+  "notes": "**变更**\n- 管理端「连接与实验室」的节点操作结果提示独立成行完整显示，不再截断。\n- 批量关机与 Wipe 完成后的提示改为完成时态，与节点实际状态一致。\n\n**兼容性**\n- 节点操作行为与数据格式不变。",
   "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-4.0.2+20261226-1837.zip",
-    "size": 15064535,
-    "sha512": "1ab4f913fbf1cf5a4dde9d3a010f6e367dc9fa34986ae5522fcce2c18e7c51c6b074cd51d2c7f4650c8b0d533dcba1b90748204b7d93435d0a86c118dc3af665"
+    "fileName": "EVE-NG-Lab-Exam-Web-4.0.3+20261226-2138.zip",
+    "size": 15064523,
+    "sha512": "00b0b53fdc59e4c2c406a81761ec55d2a494c3e1df80f42043f7f48ef20a7a6b6be858331ebfee26cce9d0d76adf1af00b14e357102c38a2faf2eb499633ae45"
   },
   "keyId": "caigou-2026-12",
-  "signature": "wbh4bh+AGEilLIJC8AHDk0V7OZJaFZ/p+iRkdEqyGqBmIEtJKqHBjJ9vv2+VlUlW/q3YiNp9YCYaLMAprwrLBQ=="
+  "signature": "BnpjPebQ7yY364Pk3USwfX6NChaEoHNT+R6Vn2UK59FCcBYJc+DLIhNYe8NsJEfag8DPZOY2+4WzkGSmk4MaDA=="
 }
