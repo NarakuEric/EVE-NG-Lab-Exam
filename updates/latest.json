@@ -1,11 +1,11 @@
 {
-  "version": "4.0.6",
-  "buildId": "4.0.6+20261229-0706",
-  "builtAt": "2026-12-28T23:07:13.454Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.6.exe",
-  "size": 92885449,
-  "sha512": "46d65b30e652558c5433841b82d8be4a4c0aa39762875c1d1e7dcd91252eb3395b78435916d805d22fdb50a73c29e552fda589ec483d24d7563fb7a48028527b",
-  "notes": "**变更**\n- 官方更新只发布 Windows exe 安装版，停止发布便携版与 Web 交付包；更新中心与手册同步调整。\n- 交卷 Wipe 按 EVE 实时节点状态确认全部关机后再归档，未收敛时中止交卷并提示重试清理。\n- 结束考试时一并提交待复查标记；最终答案同步失败时保留本机作答镜像并给出提示。\n- 纯设备实操考核在比对就绪状态未确认前禁止进入考试。\n- 移动或删除题目时同步清理答卷中的对应作答与待复查标记。\n\n**兼容性**\n- 已有题库、试卷、答题记录、考试历史与比对规则保持可用；在线更新继续通过已签名清单校验 SHA512。",
+  "version": "4.0.7",
+  "buildId": "4.0.7+20261229-0756",
+  "builtAt": "2026-12-28T23:56:39.717Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.7.exe",
+  "size": 92874670,
+  "sha512": "23f255a61dabe94100d88b08914a594b642cac95e6bf7caf6a971772f472c287610c41c9386d10cc748791859058217a82a3ecafee641b9a47e1a6f73c666323",
+  "notes": "**变更**\n- 「考试历史」新增「一键备份」与「恢复备份」，打包题库、试卷、答题、考试历史、比对规则、参考配置与配置归档；恢复前逐文件校验 SHA256 并自动留存当前数据快照。\n- 「配置比对」新增「自动生成规则」，按参考配置与最近归档批量生成噪声忽略与必须一致的候选规则，预览确认后可追加或替换现有规则并启用比对评分。\n- 判卷报告、考试历史与成绩 PDF 标注考试端标记待复查的题目，可按标记筛选回看作答与判定。\n- 管理端导出成绩 PDF 时附带参考答案行，与考试端权限保持一致。\n\n**兼容性**\n- 已有题库、试卷、答题记录、考试历史与比对规则保持可用；旧历史详情自动补齐标记信息。",
   "keyId": "caigou-2026-12",
-  "signature": "fWOws+WvDxxeG33lQTKSxBZg5rGrpc4ODG0S7dsbjAGUihmOhXuxkS6RJema5Y7DcG8XXl6qsmk8uJ6oEMo0AQ=="
+  "signature": "eoKifHi5oD3fCzzL6noAqCPlnIGRI40trqZkwzRk9bi6TuuIySaoWu+TYUdwOPXMoe3CoVj0mrS5bDyxaOUbAQ=="
 }
