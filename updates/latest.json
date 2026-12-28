@@ -1,16 +1,11 @@
 {
-  "version": "4.0.5",
-  "buildId": "4.0.5+20261226-2203",
-  "builtAt": "2026-12-26T14:05:05.765Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.5.exe",
-  "size": 92881936,
-  "sha512": "34d9756674c0c7aa905f8eacc44fb1eba7f807bba4cc17b50a5bbe7a442df024b694f59fb1982850b4631839adee6720f0f4028dff3fa8669163e4515a3431c9",
-  "notes": "**变更**\n- 清理英文词典中不再使用的节点开机等待旧文案，与状态反馈文案保持一致。\n\n**兼容性**\n- 功能与数据格式不变。",
-  "web": {
-    "fileName": "EVE-NG-Lab-Exam-Web-4.0.5+20261226-2203.zip",
-    "size": 15065306,
-    "sha512": "c0cf88ffd46620a38ed595ac3f392a23fe5dd657ea750efec7ae51d1eb8e0f74befce0a5073fb8923e31d80d24854bc0b8ac287e288f19e3eecacefe01825f78"
-  },
+  "version": "4.0.6",
+  "buildId": "4.0.6+20261229-0706",
+  "builtAt": "2026-12-28T23:07:13.454Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.6.exe",
+  "size": 92885449,
+  "sha512": "46d65b30e652558c5433841b82d8be4a4c0aa39762875c1d1e7dcd91252eb3395b78435916d805d22fdb50a73c29e552fda589ec483d24d7563fb7a48028527b",
+  "notes": "**变更**\n- 官方更新只发布 Windows exe 安装版，停止发布便携版与 Web 交付包；更新中心与手册同步调整。\n- 交卷 Wipe 按 EVE 实时节点状态确认全部关机后再归档，未收敛时中止交卷并提示重试清理。\n- 结束考试时一并提交待复查标记；最终答案同步失败时保留本机作答镜像并给出提示。\n- 纯设备实操考核在比对就绪状态未确认前禁止进入考试。\n- 移动或删除题目时同步清理答卷中的对应作答与待复查标记。\n\n**兼容性**\n- 已有题库、试卷、答题记录、考试历史与比对规则保持可用；在线更新继续通过已签名清单校验 SHA512。",
   "keyId": "caigou-2026-12",
-  "signature": "T7N5W4HSQN1OfFNF+5tfcwtbQAZwhnwA7IOnx9gpXaulVh6Bxs23yRJYxvJp8DwR7Ca68VOQkB6Fg9cnzZT9BA=="
+  "signature": "fWOws+WvDxxeG33lQTKSxBZg5rGrpc4ODG0S7dsbjAGUihmOhXuxkS6RJema5Y7DcG8XXl6qsmk8uJ6oEMo0AQ=="
 }
