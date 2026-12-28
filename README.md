@@ -1,14 +1,14 @@
 # EVE-NG Lab Exam
 
-基于 EVE-NG Pro API 的网络实验考试工作台（Electron 桌面版为主，另提供单机 Web 版）。
+基于 EVE-NG Pro API 的网络实验考试工作台（Windows exe 安装版）。
 
-> **当前版本：v4.0.5**（构建号 `4.0.5+20261226-2203`）· [下载最新版](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.5.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v4.0.5.md)
+> **当前版本：v4.0.6**（构建号 `4.0.6+20261229-0706`）· [下载最新版](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/latest) · [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.6.pdf) · [使用手册 Markdown](EVE-NG-Lab-Exam-使用手册-v4.0.6.md)
 >
 > **原作者：Caigou** · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库 https://github.com/NarakuEric/EVE-NG-Lab-Exam · CC BY-NC-SA 4.0 · 免费公开源码 · **禁止商用**
 > 本项目仅在上述仓库的 Releases 发布；第三方 fork 必须保留署名与许可声明、以相同许可共享，不得声称为官方发布版，也不得用于商业用途。详见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 与 [SECURITY.md](SECURITY.md)。
 
-## 快速开始（Web 版）
+## 本地开发运行
 
 ```bash
 # Node 22
@@ -29,11 +29,11 @@ npm run start:web
 - 环境变量 `PORT` / `HOST` 可改端口与监听地址（默认仅本机 `127.0.0.1:37888`）
 - 存储层为纯 JSON 文件，无原生模块，任意 Node 版本均可直接运行
 
-> 已打包的 Web 交付包无需上述步骤：解压 `dist/EVE-NG-Lab-Exam-Web-<构建号>.zip` 后双击 `start-web.bat` 即可，包内自带生产依赖、独立数据目录与 `assets/eve-icons/` 官方图标（服务端 `iconDirs()` 会按解压根目录查找，也可用 `EVE_LAB_ICONS_DIR` 覆盖）。
+> 以上为本机源码开发方式；官方只发布 Windows exe 安装版，不再发布便携版与 Web 交付包。
 
-> 当前为单机单用户版本，未做多用户账号隔离（EVE 同一用户单点登录，勿共享给局域网多人使用）。
+> 当前为单机单用户版本，未做多用户账号隔离（EVE 同一用户单点登录）。
 >
-> **使用者请看 [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.5.pdf) 或 [Markdown 版](EVE-NG-Lab-Exam-使用手册-v4.0.5.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题，含当前版本界面配图；手册源见 [USER-GUIDE.md](USER-GUIDE.md)，可由 `npm run guide:pdf` 重新生成。
+> **使用者请看 [使用手册 PDF](EVE-NG-Lab-Exam-使用手册-v4.0.6.pdf) 或 [Markdown 版](EVE-NG-Lab-Exam-使用手册-v4.0.6.md)**：安装启动、管理端配置、考试端流程、交卷与判卷、更新与常见问题，含当前版本界面配图；手册源见 [USER-GUIDE.md](USER-GUIDE.md)，可由 `npm run guide:pdf` 重新生成。
 
 ## 功能概览
 
@@ -56,7 +56,7 @@ npm run start:web
 - **从当前 Lab 生成**：调用 EVE-NG 的 `/nodes`、`/networks`、`/topology`（即 EVE 解析 .unl 后的物理拓扑视图），无需上传文件
 - **上传 .unl 生成**：本地读取 .unl/.xml 实验文件（服务端解析，不执行文件内容）
 
-解析与渲染在服务端完成，输出 SVG 底图，包含节点坐标、桥接网络与链路类型图例（**接口名改由悬停节点信息卡片展示**）。节点与网络按 `.unl` 里 `<node icon="...">` / `<network icon="...">` 声明的**图标文件名**加载 EVE-NG 官方图标，以 data URI 内嵌并去重；找不到时才用兜底形状，页面会显示「UNL 图标命中 X/Y」。图标统一放在项目内独立目录 `assets/eve-icons/`（327 个 EVE-NG 官方 SVG/PNG，可直接增删），可用 `EVE_LAB_ICONS_DIR` 覆盖；**桌面版与 Web 交付包都自带该目录**（`scripts/pack-web.mjs` 会把整个目录放进 zip 根目录），缺少时生成的物理拓扑会退回兜底形状。链路样式与配色沿用参考实现（UNL 拓扑工作台）和 EVE-NG Pro 7.4 Web UI 的同一套逻辑：`linkOptions` 合并网络/接口属性、`connectorSpec` 支持 Straight/Bezier/Flowchart/StateMachine、`linkNumber` 解析 width/srcpos/dstpos/labelpos/midpoint 等；颜色取 EVE 主题 `link=#3e7089`（以太网）、`serial=#ffcc00`（Serial/POS）。`topologyLayout()` 按 UNL 原坐标等比放大间距生成紧凑布局；线缆回到中心直连的**直线**形态并沿用 EVE 链路的颜色 / 虚线 / 宽度选项，**共线且区间重叠的链路自动分配不同车道**，整条直线连同端点一起沿法向平移成平行直线束，垫一层半透明深色底描边保证亮黄色 Serial/POS 在浅色网格上可读。**端口类型识别**：
+解析与渲染在服务端完成，输出 SVG 底图，包含节点坐标、桥接网络与链路类型图例（**接口名改由悬停节点信息卡片展示**）。节点与网络按 `.unl` 里 `<node icon="...">` / `<network icon="...">` 声明的**图标文件名**加载 EVE-NG 官方图标，以 data URI 内嵌并去重；找不到时才用兜底形状，页面会显示「UNL 图标命中 X/Y」。图标统一放在项目内独立目录 `assets/eve-icons/`（327 个 EVE-NG 官方 SVG/PNG，可直接增删），可用 `EVE_LAB_ICONS_DIR` 覆盖；**安装包自带该目录**（`package.json` 的 `extraResources`），缺少时生成的物理拓扑会退回兜底形状。链路样式与配色沿用参考实现（UNL 拓扑工作台）和 EVE-NG Pro 7.4 Web UI 的同一套逻辑：`linkOptions` 合并网络/接口属性、`connectorSpec` 支持 Straight/Bezier/Flowchart/StateMachine、`linkNumber` 解析 width/srcpos/dstpos/labelpos/midpoint 等；颜色取 EVE 主题 `link=#3e7089`（以太网）、`serial=#ffcc00`（Serial/POS）。`topologyLayout()` 按 UNL 原坐标等比放大间距生成紧凑布局；线缆回到中心直连的**直线**形态并沿用 EVE 链路的颜色 / 虚线 / 宽度选项，**共线且区间重叠的链路自动分配不同车道**，整条直线连同端点一起沿法向平移成平行直线束，垫一层半透明深色底描边保证亮黄色 Serial/POS 在浅色网格上可读。**端口类型识别**：
 
 | 类型 | UNL 中的连接方式 | 图示 |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ npm run start:web
 - 涉及设备操作时，进入后先选择考试 Lab 与启动配置（记住上次选择；缓存里的配置集若不属于当前 Lab 会自动回退默认），可按需 Wipe/开机全部节点；准备页节点表与管理端一致，镜像列只显示镜像名
 - **考试 Lab 选择**：启动时**先读取 EVE 的 Lab 列表并校验缓存值，再拿校验通过的路径请求配置集与节点快照**，避免用失效路径打到 EVE。缓存值按路径/文件名唯一匹配到列表中的真实 path（忽略前导斜杠、反斜杠与大小写）；匹配不到或存在同名多义时清空并提示重新选择。下拉只渲染列表中的真实 Lab，不再插入重复的「缓存兜底项」；默认只显示文件名、不显示路径，仅当存在同名 Lab 时才附目录加以区分。「↻ 刷新列表」可随时强制重新拉取（`?refresh=1`），连接 EVE 或新建 Lab 后无需重启应用
 - **环境就绪门禁**：只有「Lab 属于已加载的可用列表 + 配置集合法 + 节点快照成功且确实有节点 + 当前无节点操作进行中 + 全部节点均为运行中」才允许点「进入考试」；点击时再读一次 EVE 实时节点状态，列出未开机 / 启动中节点名称与状态并阻止进入。未就绪时底部直接显示具体原因，按钮与美化提示浮层同步禁用/提示。所有节点操作按钮（按所选启动配置重置并开机、全部开机/关机/Wipe、单节点开机/关机/Wipe、配置集下拉、刷新节点状态）共用同一套门禁，并按节点实际状态细化：全部已运行时「全部开机」禁用、全部已停止时「全部关机」禁用。进度、结果与确认文案两端统一，Wipe 明确说明恢复预配并关机
-- **单屏主页 + 双屏工作区全屏锁定**：进入考试后桌面端建立无边框窗口覆盖所有显示器并集（让浮动窗口可跨屏幕拖动），但考试主页（物理拓扑与顶栏）只占主屏矩形，不横跨拼接缝；双屏时「考试内容」「设备控制台」「拓扑图」默认排在副屏，只有一块屏时主页铺满该屏、窗口按单屏位置打开。禁用移动、缩放、最小化与关闭，拦截 ESC / F11 / Alt+F4，隐藏任务栏入口；显示器热插拔自动重算覆盖范围。只有点「结束考试」才解除并恢复主窗口；Web 版降级为浏览器全屏
+- **单屏主页 + 双屏工作区全屏锁定**：进入考试后桌面端建立无边框窗口覆盖所有显示器并集（让浮动窗口可跨屏幕拖动），但考试主页（物理拓扑与顶栏）只占主屏矩形，不横跨拼接缝；双屏时「考试内容」「设备控制台」「拓扑图」默认排在副屏，只有一块屏时主页铺满该屏、窗口按单屏位置打开。禁用移动、缩放、最小化与关闭，拦截 ESC / F11 / Alt+F4，隐藏任务栏入口；显示器热插拔自动重算覆盖范围。只有点「结束考试」才解除并恢复主窗口
 - **内置记事本与计算器**：仅考试端提供，全屏环境下无需切出桌面。记事本支持新建 / 打开 .txt / 保存为 .txt / 字号调节与本机自动暂存；计算器支持四则、括号、百分比、平方根、内存与键盘输入，均为自绘 UI
 - **服务端权威倒计时**：进入考试时服务端按 `examKey` 建立 `startedAt/deadlineAt`，所有窗口（主页/答题/控制台）只读同一个截止时间每秒重算；刷新页面、重开答题窗口、关闭考试窗口、临时退出应用、甚至倒计时已归零都继续按绝对时间倒数，**只有点「结束考试」才终结会话**（`endExamSession` 标记 `endedAt`），之后再次进入才新建计时。超时后服务端拒绝修改答案（仍允许提交交卷）
 - **主页显示物理拓扑**：拓扑图管理的第一张（「考试端默认显示」），恒为物理拓扑；尚未生成时按「未生成 / 未读取到拓扑图 / 逻辑图未导入」显示对应引导，生成后自动带出节点热点
@@ -188,9 +188,9 @@ EVE-NG API 不提供读取 running-config 的接口；采集通过节点 console
 - EVE API：axios + tough-cookie（手动 Cookie 管理，HTTPS 忽略自签证书）
 - 存储：纯 JSON 文件 `data/store.json`（连接配置、站点、拓扑图管理、题库、试卷、答题；拓扑底图存独立二进制文件）+ `data/history/`（考试历史索引与记录、按 examKey 哈希隔离的比对规则与参考配置）
 - PDF：pdfkit（内置 simhei 中文字体回退）
-- 桌面壳（可选）：Electron + electron-vite + electron-builder
+- 桌面壳：Electron + electron-vite + electron-builder
 
-## Electron 桌面版（可选）
+## 安装版构建
 
 ```bash
 # 国内建议设置 electron 镜像
@@ -200,29 +200,19 @@ npm run build        # 构建
 npm run dist:win     # 打包 Windows 安装包
 ```
 
-## 交付形态：为什么不用浏览器扩展
-
-Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0.0.1:37888`，Telnet 代理用原始 TCP 连接 EVE 的 `32768+nodeId`，配置采集/判卷/倒计时/PDF/ZIP 与 `data/store.json` 文件存储都在该进程内。因此它**不能改造成 Chrome 扩展（Manifest V3）**：
-
-- MV3 的后台是按需唤醒的 service worker，不能监听端口、不能作为 HTTP/WebSocket 服务端，也没有 `fs`；`chrome.sockets.tcp`（含 `tcpServer`）属于 2020 年已弃用的 **Chrome Apps** 平台，不是扩展 API，浏览器 WebSocket 也无法承载裸 Telnet 协议。
-- 能跨过这些限制的只有 **Native Messaging**（扩展 ↔ 本机原生程序），但那仍需随机器安装并常驻一个本地进程——等于把现在的 `start-web.bat` 换成更复杂的注册/通信外壳，还多出商店审核与签名成本。
-- 若只想要「点图标打开」的体验，扩展只能当快捷入口（打开 `http://127.0.0.1:37888`），后端一点没少；用浏览器书签或「创建快捷方式／安装为应用」即可得到同样的独立窗口，无需扩展。
-
-所以保留两种形态：需要本地服务与独立窗口、自动更新时用 Electron 桌面版；需要浏览器访问时用 Web 包 + 启动器。
-
 ## 构建与版本
 
 `package.json` 版本号**每次 `npm run release` 按远端最新 Release 自动递增 patch 位**（如 3.4.0 → 3.4.1 → …；大版本里程碑可用 `EVE_LAB_VERSION` 指定），确保 NSIS 覆盖安装时识别为升级而不是"已安装相同版本"。构建号格式 `4.0.0+YYYYMMDD-HHMM`（UTC+8，精确到分钟），用于进一步区分同版本内的多次打包。排查问题前先确认顶栏构建号，避免装到旧包。
 
-- 构建号由根目录 `build-meta.cjs` 生成，两个 Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`（Web 版与桌面壳共用）。顶栏右下角显示 `v4.0.5 · 20261226-2203` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，**桌面版与 Web 版点击都会打开更新中心**；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
-- 打包脚本 `dist` / `dist:win` 串联 `build:info` 写出 `dist/build-info.json`；Web 版 `build:web` 写到 `dist-web/build-info.json`。
+- 构建号由根目录 `build-meta.cjs` 生成，Vite 配置通过 `define` 在编译期注入前端 `__BUILD_META__`。顶栏右下角显示 `v4.0.6 · 20261229-0706` 与状态点，启动后静默检查一次更新；有新版时徽标变蓝并显示「有更新」，点击打开更新中心；悬停看完整构建时间；任意窗口控制台执行 `__BUILD_META__` 也能查。
+- 打包脚本 `dist` / `dist:win` 串联 `build:info` 写出 `dist/build-info.json`。
 - 需要复现或人为指定构建号时设环境变量 `EVE_LAB_BUILD_ID`（注意：手动递增版本仍需走 release，因为它负责 bump version）。
 - 每次交付前在 `CHANGELOG.md` 追加「构建号 + 变更摘要」条目，历史修复链路以 CHANGELOG 为准。
-- `npm run release` 结束时会**只保留最新版本的交付包**：自动清除 `dist/` 中旧版本的便携 exe、Setup exe、blockmap 和 Web zip；`build-info.json`、`builder-debug.yml`、`win-unpacked/` 等非交付文件不受影响。
+- `npm run release` 结束时会**只保留最新版本的 exe 安装版**：自动清除 `dist/` 中旧版本的 Setup exe、blockmap 以及历史便携版 / Web zip；`build-info.json`、`builder-debug.yml`、`win-unpacked/` 等非交付文件不受影响。
 
 ### 界面语言：中文 / English
 
-顶栏右侧有「中文 / EN」切换器，默认中文。选择保存在 localStorage（桌面版为 Electron userData、Web 版为浏览器），并通过 `storage` 事件同步到所有独立窗口；独立窗口标题由主进程 `ui:set-lang` IPC 同步切换。
+顶栏右侧有「中文 / EN」切换器，默认中文。选择保存在 Electron userData 的 localStorage，并通过 `storage` 事件同步到所有独立窗口；独立窗口标题由主进程 `ui:set-lang` IPC 同步切换。
 
 实现上**中文源码是唯一真值**：`lib/i18n-dict.ts` 存英文文案字典与含插值的通配模板，`components/I18nHost.tsx` 在 DOM 层用 MutationObserver + 微任务调度翻译文本节点与 `placeholder` / `title` / `data-hint` / `aria-label` / `alt`，切回中文按缓存精确还原。这样不改动任何业务字符串，「什么情况出现什么文本」的条件文案与禁用原因提示逻辑保持原样；xterm 终端被跳过以免破坏逐字格对齐。新增文案只需在字典里补一条，未收录的中文会原样显示。考试数据（题库、题干、Lab 名称、服务端错误信息）属于用户数据，不参与界面翻译。
 
@@ -232,9 +222,9 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 
 | 途径 | 适用 | 做法 |
 |---|---|---|
-| 在线更新（官方源） | 桌面版 / Web 版 | 检查官方 Release 的 `latest.json` 与仓库分支清单，验签 + 校验 SHA512 后桌面版静默安装；Web 版给下载入口 |
-| 选择本地安装包 | 桌面版受限网络 | 浏览器从官方 Release 页面下载 Setup 后在更新中心选用，按已验签清单的 SHA512 校验再静默安装 |
-| 双击新版 Setup | 手动升级 | NSIS 欢迎页先读注册表 `DisplayVersion`，明确显示「已安装 v4.0.4 → 升级到 v4.0.5」，同版本/降级也各有提示 |
+| 在线更新（官方源） | 安装版 | 检查官方 Release 的 `latest.json` 与仓库分支清单，验签 + 校验 SHA512 后静默安装 |
+| 选择本地安装包 | 受限网络 | 浏览器从官方 Release 页面下载 Setup 后在更新中心选用，按已验签清单的 SHA512 校验再静默安装 |
+| 双击新版 Setup | 手动升级 | NSIS 欢迎页先读注册表 `DisplayVersion`，明确显示「已安装 v4.0.5 → 升级到 v4.0.6」，同版本/降级也各有提示 |
 
 本平台是**模拟考试平台**，不存在离线考场/内网升级场景，因此**不保留本地离线更新渠道**；`updates/` 目录只放发布用的在线清单 `latest.json`。
 
@@ -244,10 +234,10 @@ Web 版本质是**本机 Node 服务 + 浏览器前端**：Fastify 监听 `127.0
 
 ```bash
 npm run release          # 生成 updates/latest.json（在线清单）并自动签名
-npm run publish:token    # 用 fine-grained PAT 推仓库文件 + 建 Release + 上传 4 个资产
+npm run publish:token    # 用 fine-grained PAT 推仓库文件 + 建 Release + 上传 2 个资产（Setup、latest.json）
 ```
 
-`latest.json` 只含版本号、构建号、变更说明与 **Setup / Web zip 的 SHA512 与大小**；实际下载地址由 GitHub API 返回的 assets 动态取得。**清单由原作者 Ed25519 私钥签名**（`scripts/sign-manifest.mjs`，私钥在 `~/eve-lab-exam-signing/`、绝不进仓库，公钥 `signing/public-key.json` 编译期固化进两端）；桌面版只有验签通过且 SHA512 匹配的官方安装包才允许自动安装，未验签清单只给「前往下载」，避免装到冒名分发的版本。更新中心会显示「已验证 / 未验证」状态。外链打开限定在 github.com / githubusercontent.com 与作者主页 emulatedlab.com。
+`latest.json` 只含版本号、构建号、变更说明与 **Setup 安装版的 SHA512 与大小**；实际下载地址由 GitHub API 返回的 assets 动态取得。**清单由原作者 Ed25519 私钥签名**（`scripts/sign-manifest.mjs`，私钥在 `~/eve-lab-exam-signing/`、绝不进仓库，公钥 `signing/public-key.json` 编译期固化）；只有验签通过且 SHA512 匹配的官方安装包才允许自动安装，未验签清单只给「前往下载」，避免装到冒名分发的版本。更新中心会显示「已验证 / 未验证」状态。外链打开限定在 github.com / githubusercontent.com 与作者主页 emulatedlab.com。
 
 **首次发布 Release（让在线更新生效）**：仓库建好并不等于能自动检测更新，需要发布一个带资产的 Release。二选一：
 
@@ -256,11 +246,9 @@ npm run publish:token    # 用 fine-grained PAT 推仓库文件 + 建 Release + 
 npm run publish:token
 ```
 
-- 方式 B：网页打开仓库 → Releases → Create a new release，tag 填 `v<当前版本>`，把 `dist/EVE-NG Lab Exam Setup <版本>.exe`、`dist/EVE-NG Lab Exam <版本>.exe`（便携）、`dist/EVE-NG-Lab-Exam-Web-<构建号>.zip`、`updates/latest.json` 四个文件作为资产上传后发布。
+- 方式 B：网页打开仓库 → Releases → Create a new release，tag 填 `v<当前版本>`，把 `dist/EVE-NG Lab Exam Setup <版本>.exe`、`updates/latest.json` 两个文件作为资产上传后发布。
 
 `latest.json` 必须作为名为 `latest.json` 的 Release asset 上传（应用通过 assets 动态取下载地址与 SHA512）。可选：把 `updates/latest.json` 也提交到仓库 `updates/` 目录，这样即使 Release 尚无资产也能检测版本（下载地址仍指向对应 tag 的 Release）。发布后应用启动会静默检查，顶栏徽标显示「有更新」。
-
-**Web 版为什么不能自动安装**：Web 版本质是本机 Node 服务 + 浏览器页面，没有安装器且程序文件正被占用，不能自己替换自己。更新中心会显示新版本、发布说明和 Web zip 下载入口；解压覆盖后保留 `data/` 与 `update-source.json`，再用 `start-web.bat` 启动，考试数据不会丢失。
 
 **为什么用 GitHub Releases 而不是别的**：
 
@@ -269,11 +257,11 @@ npm run publish:token
 | GitHub Releases + 自有 `latest.json`（当前方案） | 零成本、公开可审计、SHA512 防篡改、支持国内 API 反代，最贴合开源单机模拟考试平台 |
 | `electron-updater` + GitHub provider | 官方现成方案，但要引入依赖与 `publish` 配置、依赖 blockmap/launcher 约定；本项目已自写校验与静默安装，无需再加一层 |
 | 自建更新服务器 | 需要公网服务器、证书与运维，开源免费项目收益不抵成本 |
-| 浏览器扩展 | 上一节已论证：MV3 无法承载 Fastify / WebSocket / 裸 TCP，Native Messaging 仍需本机进程 |
+| 浏览器扩展 | MV3 无法承载本机 Fastify / WebSocket / 裸 TCP 服务 |
 
-**数据不丢失**：安装只替换程序文件，桌面版数据在 `%APPDATA%\eve-ng-lab-exam`，Web 版在解压目录 `data/`，两者互不干扰。
+**数据不丢失**：安装只替换程序文件，数据在 `%APPDATA%\eve-ng-lab-exam`。
 
-### 统一发布（两端分离、同步更新）
+### 统一发布（仅 exe 安装版）
 
 ```bash
 npm run release
@@ -281,17 +269,14 @@ npm run release
 # 或指定精确版本（大版本里程碑）：EVE_LAB_VERSION=3.5.0 npm run release
 ```
 
-一次执行依次完成：类型检查 → Web 前端/服务端构建 → 桌面端 `electron-vite build` → `electron-builder --win` → Web 交付包打包。**构建号只在流程开头生成一次**并通过环境变量传给所有子步骤，因此两端 `build-info.json`、顶栏徽标、交付包文件名完全一致，功能始终同步更新。
+一次执行依次完成：类型检查 → `electron-vite build` → `electron-builder --win`（仅 NSIS）→ 生成并签名 `updates/latest.json` → 清理历史产物与手册生成。**构建号只在流程开头生成一次**，顶栏徽标、交付包文件名与更新清单完全一致。
 
 | 交付物 | 路径 | 运行方式 | 数据目录 |
 |---|---|---|---|
-| 桌面版 | `dist/EVE-NG Lab Exam <版本>.exe`（便携）、`dist/EVE-NG Lab Exam Setup <版本>.exe`（安装） | 双击 | `%APPDATA%\eve-ng-lab-exam\store.json`（Electron `userData`） |
+| exe 安装版 | `dist/EVE-NG Lab Exam Setup <版本>.exe` | 双击安装 | `%APPDATA%\eve-ng-lab-exam\store.json`（Electron `userData`） |
 | 在线更新清单 | `updates/latest.json`（已签名，发布时上传为 Release 同名 asset） | `npm run publish:token` 上传，应用在线检查 / 自动升级 | 同上（不触碰用户数据） |
-| Web 版 | `dist/EVE-NG-Lab-Exam-Web-<构建号>.zip` | 解压后双击 `start-web.bat` | 解压目录内 `data/store.json` |
 
-> **覆盖安装说明**：NSIS 安装包走覆盖升级（版本号递增触发），直接双击新版 Setup 即可；欢迎页由 `build/installer.nsh` 自定义，先读注册表 `DisplayVersion` 显示已装版本，再区分全新安装 / 升级 / 同版本重装 / 降级四种文案。便携版每次是独立文件，替换旧 exe 即可。两种安装方式都不会删除 `%APPDATA%\eve-ng-lab-exam` 下的数据。
-
-**两端数据完全分离**：`start-web.bat` 把 `EVE_LAB_DATA_DIR` 指向解压目录下的 `data/`，不读桌面版 `userData`；换版本、换形态不会串数据。Web zip 自带精简生产依赖（`node_modules/`，不含 devDependencies），解压后约 12 MB 压缩包即可独立运行，无需项目源码、`npm install` 或全局依赖。`npm run pack:web` 可单独重打 Web 包。
+> **覆盖安装说明**：NSIS 安装包走覆盖升级（版本号递增触发），直接双击新版 Setup 即可；欢迎页由 `build/installer.nsh` 自定义，先读注册表 `DisplayVersion` 显示已装版本，再区分全新安装 / 升级 / 同版本重装 / 降级四种文案。安装与更新都不会删除 `%APPDATA%\eve-ng-lab-exam` 下的数据。
 
 ## 界面规范（强制）
 
@@ -332,21 +317,21 @@ src/renderer/src/   React 前端（pages/admin 管理端、pages/exam 考试端�
   components/I18nHost.tsx  DOM 层翻译宿主；LanguageSwitch.tsx 顶栏语言下拉
   components/ui.tsx    统一 UI 组件：Card / Badge / Dropdown / SuggestInput / FloatingWindow / DialogHost
 src/shared/         主进程 / 渲染进程共享类型
-src/web/            Web 版入口（node dist-web/server.cjs）
-scripts/release.mjs 统一发布：bump 版本号 → 一次构建两端 → 产出 updates/latest.json
+src/web/            本地开发版服务端入口（不作为官方交付包）
+scripts/release.mjs 发布安装版：bump 版本号 → electron-builder --win（仅 NSIS）→ 产出并签名 updates/latest.json
 scripts/publish-with-token.mjs 用 PAT 推仓库文件并上传交付包到 GitHub Release（在线更新源）
 scripts/publish-github.mjs 备用：gh CLI 上传交付包到 GitHub Release
 scripts/sign-manifest.mjs 用原作者 Ed25519 私钥给在线清单签名
 signing/public-key.json 官方验签公钥（编译期固化；私钥在项目外的用户目录）
 author.json          原作者身份单一来源（编译期注入 __AUTHOR_INFO__）
 LICENSE / NOTICE / SECURITY.md  CC BY-NC-SA 4.0 非商用许可、署名声明、官方发布防伪说明
-scripts/pack-web.mjs 打独立可分发的 Web zip（含精简生产依赖）
+scripts/pack-web.mjs 备用：本地打包 Web 开发包（不发布）
 scripts/check-ui-style.mjs  UI 规范守卫：禁止原生控件，接入 typecheck
 scripts/gen-icon.mjs 生成 build/icon.ico（与顶栏品牌图标一致）
 build/installer.nsh NSIS 自定义欢迎页：检测已装版本、显示升级文案
 updates/            在线更新清单源文件：latest.json（发布时上传为 Release asset）
 update-source.json  官方 GitHub 更新源配置（编译期固化）
-start-web.bat       Web 版双击启动器（独立数据目录）
+start-web.bat       本地开发版启动器（不作为官方交付包）
 build-meta.cjs      构建号生成 / build-info.json 写出 / 更新源读取
 CHANGELOG.md         按构建号记录的更新日志
 ```
