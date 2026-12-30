@@ -1,11 +1,11 @@
 {
-  "version": "4.0.12",
-  "buildId": "4.0.12+20261231-0101",
-  "builtAt": "2026-12-30T17:01:50.101Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.12.exe",
-  "size": 92865229,
-  "sha512": "61bba680c2d93f1f8654191b375f7839eef201634eb4d77f6a40ed307b736337445aa7eb5d404e31690f02ebd9b36e983a139aff0ad2cc2f8d4c9b65e38b9547",
-  "notes": "**变更**\n- 修复程序安装在非系统盘时应用内升级失败并提示「Failed to uninstall old application files: 2」的问题。\n\n**兼容性**\n- 程序与数据格式不变；题库、站点、试卷与考试记录继续保留。",
+  "version": "4.0.13",
+  "buildId": "4.0.13+20261231-0132",
+  "builtAt": "2026-12-30T17:33:12.035Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.13.exe",
+  "size": 92863636,
+  "sha512": "97f7675c229112bf84b80044faf9d7cdbd8894d358ecd9f47688eed206b8f388601913100fc6f96433e176073724f9b0ebb03b1f4e755d4b8235dffe4f463cdb",
+  "notes": "**变更**\n- 「仅 H5 终端」模式按设备控制台类型分流：telnet 与 VNC 走 EVE 票据通道的原生终端流，RDP 走 guacd 的 Guacamole 通道，修复 telnet 节点连接停留在建立中并超时的问题。\n\n**兼容性**\n- 默认直连模式与已有数据不变。",
   "keyId": "caigou-2026-12",
-  "signature": "TXIzhFJOPUFwnNkw2Ora5bTaqth7BqUn4is5FDinBZPOwk6pCqhlwUJzlxN0dZllr5GEn2sThSWAdS2+mWBBBQ=="
+  "signature": "oopRf1O/aoKT7HR7fqDh1Hssr1eGM8wpQ7Qix9JBi+P9FQQIbRe36aoEOP3zBWn30CYim8MboDBX4Dh/OddUCw=="
 }
