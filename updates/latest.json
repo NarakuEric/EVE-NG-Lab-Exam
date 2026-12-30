@@ -1,11 +1,11 @@
 {
-  "version": "4.0.10",
-  "buildId": "4.0.10+20261229-2256",
-  "builtAt": "2026-12-29T14:56:32.628Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.10.exe",
-  "size": 92869451,
-  "sha512": "ad21eb2f933928552d83ea889cda240313760cd283174af61600fed6525f6ec26bcdbc335aa3265abac2d0564d9c6e87eff2e508896c8f09377088fc85f9543d",
-  "notes": "**变更**\n- 「连接与实验室」的「Lab 节点」卡片内显示当前 Lab 已启动节点占用的 vCPU 与内存配额及进度条，随节点状态定时刷新。\n- 主机资源条定时刷新，CPU / 内存 / 磁盘以进度条显示并保留一位小数，负载偏高时变色提示。\n\n**兼容性**\n- 仅管理端在已连接 EVE-NG Pro 时显示；考试端与数据格式不变。",
+  "version": "4.0.11",
+  "buildId": "4.0.11+20261231-0048",
+  "builtAt": "2026-12-30T16:48:37.903Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.11.exe",
+  "size": 92869462,
+  "sha512": "0ebd632d1bbe3372c6ca4b0b27c17b3666e4437a7a2fd8b5769b3531bb9d488fdc27c780fef44d14d89ea1226f540beb048dc2644c80b0aa444f910a8935e73b",
+  "notes": "**变更**\n- 「EVE-NG 连接设置」新增「控制台模式」：「仅 H5 终端」通过 EVE 控制台票据访问设备，适用于只开放 H5 终端、不开放本地端口的出租服务器与非标准 HTTPS 端口。\n- 「仅 H5 终端」模式下不再向界面下发节点地址与动态端口，自动采集运行配置不可用。\n\n**兼容性**\n- 默认「直连」模式的终端与自动采集行为不变；非标准 API 端口下的 H5 控制台通道已修正。",
   "keyId": "caigou-2026-12",
-  "signature": "eTftHhEqadpianuZGenUdayU/3E1MwXg+ua6J073Z8JLpMlXb0ZC1oi6C1qsENYRvwUdmlyk4tGBLoUH6rY6Cg=="
+  "signature": "S2wtugsMqjt9oP+b2cVmW0XC7x+aZQ33UAYqdC0bdqQn+fKmmXVb3qgYbQK4mZLy3KOfieziOqsHdTgfbu89DA=="
 }
