@@ -1,11 +1,11 @@
 {
-  "version": "4.0.13",
-  "buildId": "4.0.13+20261231-0132",
-  "builtAt": "2026-12-30T17:33:12.035Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.13.exe",
-  "size": 92863636,
-  "sha512": "97f7675c229112bf84b80044faf9d7cdbd8894d358ecd9f47688eed206b8f388601913100fc6f96433e176073724f9b0ebb03b1f4e755d4b8235dffe4f463cdb",
-  "notes": "**变更**\n- 「仅 H5 终端」模式按设备控制台类型分流：telnet 与 VNC 走 EVE 票据通道的原生终端流，RDP 走 guacd 的 Guacamole 通道，修复 telnet 节点连接停留在建立中并超时的问题。\n\n**兼容性**\n- 默认直连模式与已有数据不变。",
+  "version": "4.0.14",
+  "buildId": "4.0.14+20261231-0225",
+  "builtAt": "2026-12-30T18:25:42.381Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.14.exe",
+  "size": 92860845,
+  "sha512": "a75e8db33e53135c12be3d404d5af01a1f4d559c082ef537d2f2cad5ab27dff6a229a03be341474fa3873d15dcdbd3aaf1c64febe01fb74c9692eb5813cebbad",
+  "notes": "**变更**\n- 「仅 H5 终端」模式下的 telnet 控制台按 EVE 7.4 的二进制帧协议收发并回应终端协商，修复连接后显示乱码的问题。\n- 「连接与实验室」的「Lab 节点」卡片显示当前 Lab 运行中节点的实时 CPU 与内存占用，随定时刷新更新。\n\n**兼容性**\n- 默认直连模式与已有数据不变；EVE 7.4 以下版本没有节点遥测时不显示实时占用。",
   "keyId": "caigou-2026-12",
-  "signature": "oopRf1O/aoKT7HR7fqDh1Hssr1eGM8wpQ7Qix9JBi+P9FQQIbRe36aoEOP3zBWn30CYim8MboDBX4Dh/OddUCw=="
+  "signature": "mhc/iQCexzhip27lyaE6brVUpxzASv/1weumAeSSq9pepYjZEI/IJdHqZiUhuef1gXOHZEuHyiCBZfJSIUOtCw=="
 }
