@@ -1,11 +1,11 @@
 {
-  "version": "4.0.11",
-  "buildId": "4.0.11+20261231-0048",
-  "builtAt": "2026-12-30T16:48:37.903Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.11.exe",
-  "size": 92869462,
-  "sha512": "0ebd632d1bbe3372c6ca4b0b27c17b3666e4437a7a2fd8b5769b3531bb9d488fdc27c780fef44d14d89ea1226f540beb048dc2644c80b0aa444f910a8935e73b",
-  "notes": "**变更**\n- 「EVE-NG 连接设置」新增「控制台模式」：「仅 H5 终端」通过 EVE 控制台票据访问设备，适用于只开放 H5 终端、不开放本地端口的出租服务器与非标准 HTTPS 端口。\n- 「仅 H5 终端」模式下不再向界面下发节点地址与动态端口，自动采集运行配置不可用。\n\n**兼容性**\n- 默认「直连」模式的终端与自动采集行为不变；非标准 API 端口下的 H5 控制台通道已修正。",
+  "version": "4.0.12",
+  "buildId": "4.0.12+20261231-0101",
+  "builtAt": "2026-12-30T17:01:50.101Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.12.exe",
+  "size": 92865229,
+  "sha512": "61bba680c2d93f1f8654191b375f7839eef201634eb4d77f6a40ed307b736337445aa7eb5d404e31690f02ebd9b36e983a139aff0ad2cc2f8d4c9b65e38b9547",
+  "notes": "**变更**\n- 修复程序安装在非系统盘时应用内升级失败并提示「Failed to uninstall old application files: 2」的问题。\n\n**兼容性**\n- 程序与数据格式不变；题库、站点、试卷与考试记录继续保留。",
   "keyId": "caigou-2026-12",
-  "signature": "S2wtugsMqjt9oP+b2cVmW0XC7x+aZQ33UAYqdC0bdqQn+fKmmXVb3qgYbQK4mZLy3KOfieziOqsHdTgfbu89DA=="
+  "signature": "TXIzhFJOPUFwnNkw2Ora5bTaqth7BqUn4is5FDinBZPOwk6pCqhlwUJzlxN0dZllr5GEn2sThSWAdS2+mWBBBQ=="
 }
