@@ -1,11 +1,11 @@
 {
-  "version": "4.0.14",
-  "buildId": "4.0.14+20261231-0225",
-  "builtAt": "2026-12-30T18:25:42.381Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.14.exe",
-  "size": 92860845,
-  "sha512": "a75e8db33e53135c12be3d404d5af01a1f4d559c082ef537d2f2cad5ab27dff6a229a03be341474fa3873d15dcdbd3aaf1c64febe01fb74c9692eb5813cebbad",
-  "notes": "**变更**\n- 「仅 H5 终端」模式下的 telnet 控制台按 EVE 7.4 的二进制帧协议收发并回应终端协商，修复连接后显示乱码的问题。\n- 「连接与实验室」的「Lab 节点」卡片显示当前 Lab 运行中节点的实时 CPU 与内存占用，随定时刷新更新。\n\n**兼容性**\n- 默认直连模式与已有数据不变；EVE 7.4 以下版本没有节点遥测时不显示实时占用。",
+  "version": "4.0.15",
+  "buildId": "4.0.15+20261231-2058",
+  "builtAt": "2026-12-31T12:58:57.650Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.15.exe",
+  "size": 92862477,
+  "sha512": "e1752dbd26ed310eab9fb6a36dbe3354cea60dc53a69e3f928937ba8a0448a5d713af48f925dae876eb87f10221aa8f171724c55c9a2bfa80118ae96d69f82b9",
+  "notes": "**变更**\n- 「EVE-NG 连接设置」的「控制台模式」改称「控制台通道」，选项改为「节点端口直连」与「EVE 票据通道」，并在下方按当前选择显示通道说明。\n\n**兼容性**\n- 原有连接配置与行为不变；自动采集运行配置仍仅在「节点端口直连」下可用。",
   "keyId": "caigou-2026-12",
-  "signature": "mhc/iQCexzhip27lyaE6brVUpxzASv/1weumAeSSq9pepYjZEI/IJdHqZiUhuef1gXOHZEuHyiCBZfJSIUOtCw=="
+  "signature": "uUve2azWDoMRcyHfc7lPzVm9eHPqW6qLCLT8ZIXHM1WMlaF42keKx1Q4rycqULIWAEjYmjpep9GktyvjT++PAg=="
 }
