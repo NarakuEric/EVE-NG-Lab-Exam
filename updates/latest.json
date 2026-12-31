@@ -1,11 +1,11 @@
 {
-  "version": "4.0.15",
-  "buildId": "4.0.15+20261231-2058",
-  "builtAt": "2026-12-31T12:58:57.650Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.15.exe",
-  "size": 92862477,
-  "sha512": "e1752dbd26ed310eab9fb6a36dbe3354cea60dc53a69e3f928937ba8a0448a5d713af48f925dae876eb87f10221aa8f171724c55c9a2bfa80118ae96d69f82b9",
-  "notes": "**变更**\n- 「EVE-NG 连接设置」的「控制台模式」改称「控制台通道」，选项改为「节点端口直连」与「EVE 票据通道」，并在下方按当前选择显示通道说明。\n\n**兼容性**\n- 原有连接配置与行为不变；自动采集运行配置仍仅在「节点端口直连」下可用。",
+  "version": "4.0.16",
+  "buildId": "4.0.16+20261231-2108",
+  "builtAt": "2026-12-31T13:08:34.587Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.16.exe",
+  "size": 92862714,
+  "sha512": "fac4cd2ee0ac0ca1ae5fb0491a88f2f7995795d9634f61ccd0ae75b60a1e8c66147453ed4b78ce7e5b9d91ceb21ea45509ba9f1b5c87a0963977eb6ac3c31493",
+  "notes": "**变更**\n- 「EVE-NG 连接设置」的「控制台通道」改称「控制台方式」，选项改为「直连设备端口」与「HTML5 终端」。\n- 选择「HTML5 终端」时显示自动采集运行配置不可用的提示。\n\n**兼容性**\n- 原有连接配置与行为不变；英文界面对应显示「Direct Console」与「HTML5 Console」。",
   "keyId": "caigou-2026-12",
-  "signature": "uUve2azWDoMRcyHfc7lPzVm9eHPqW6qLCLT8ZIXHM1WMlaF42keKx1Q4rycqULIWAEjYmjpep9GktyvjT++PAg=="
+  "signature": "e6mCa4Sj5wjAV32gVCpONMBOD+XbwTHoi1QpZx8jXFHLTAV2UFvAMcRXQO+FKRytmGzEDhYd+eXLAc1uI1VnCQ=="
 }
