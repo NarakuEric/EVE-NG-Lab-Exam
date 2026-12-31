@@ -1,11 +1,11 @@
 {
-  "version": "4.0.16",
-  "buildId": "4.0.16+20261231-2108",
-  "builtAt": "2026-12-31T13:08:34.587Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.16.exe",
-  "size": 92862714,
-  "sha512": "fac4cd2ee0ac0ca1ae5fb0491a88f2f7995795d9634f61ccd0ae75b60a1e8c66147453ed4b78ce7e5b9d91ceb21ea45509ba9f1b5c87a0963977eb6ac3c31493",
-  "notes": "**变更**\n- 「EVE-NG 连接设置」的「控制台通道」改称「控制台方式」，选项改为「直连设备端口」与「HTML5 终端」。\n- 选择「HTML5 终端」时显示自动采集运行配置不可用的提示。\n\n**兼容性**\n- 原有连接配置与行为不变；英文界面对应显示「Direct Console」与「HTML5 Console」。",
+  "version": "4.0.17",
+  "buildId": "4.0.17+20261231-2144",
+  "builtAt": "2026-12-31T13:45:25.142Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.0.17.exe",
+  "size": 92862668,
+  "sha512": "6c1ca30b712b434a8e3e36a3b56dd8815a4a2553d55054b197d2f693bc597549a401198ba47c05a5260fc367631937f54c80031094ca60c9da69b02170b38a1b",
+  "notes": "**变更**\n- 「控制台方式」的两个选项统一显示为 `Direct Console` 与 `HTML5 Console`，不随界面语言切换。\n\n**兼容性**\n- 原有连接配置与行为不变。",
   "keyId": "caigou-2026-12",
-  "signature": "e6mCa4Sj5wjAV32gVCpONMBOD+XbwTHoi1QpZx8jXFHLTAV2UFvAMcRXQO+FKRytmGzEDhYd+eXLAc1uI1VnCQ=="
+  "signature": "9rzOHJkNUtdMO+z6voajR6tz7rwJt8Yj/n2gw4UIlgpMJmJrzMWGEsH86efOAgB17FQ+0Z8GY9L1Je72qkAVAg=="
 }
