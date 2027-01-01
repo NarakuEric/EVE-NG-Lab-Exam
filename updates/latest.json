@@ -1,11 +1,11 @@
 {
-  "version": "4.0.17",
-  "buildId": "4.0.17+20261231-2144",
-  "builtAt": "2026-12-31T13:45:25.142Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.0.17.exe",
-  "size": 92862668,
-  "sha512": "6c1ca30b712b434a8e3e36a3b56dd8815a4a2553d55054b197d2f693bc597549a401198ba47c05a5260fc367631937f54c80031094ca60c9da69b02170b38a1b",
-  "notes": "**变更**\n- 「控制台方式」的两个选项统一显示为 `Direct Console` 与 `HTML5 Console`，不随界面语言切换。\n\n**兼容性**\n- 原有连接配置与行为不变。",
+  "version": "4.1.0",
+  "buildId": "4.1.0+20270102-0749",
+  "builtAt": "2027-01-01T23:51:00.874Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.0.exe",
+  "size": 92752593,
+  "sha512": "223d0fb250f9454c372622eac327f90c7e52f4cc226952944bd9f0249841e7f093086839355df096db7d3fda09f29ba1b0b5ee483ff3451b3a55bd5f350ce171",
+  "notes": "**变更**\r\n- HTML5 终端改善 telnet 协商与连接保活，提升长连接稳定性。\r\n- 设备控制台新增厂商语法高亮、配色与字体设置，支持 Ctrl+Tab / Ctrl+Shift+Tab / Ctrl+1–9 切换标签及拖拽换序。\r\n- 新增应用内只读抓包分析：按节点与接口抓包，支持协议树、显示过滤、追踪流、pcap 导出与考试证据归档；需 EVE 主机已部署 capture-agent。\r\n- 拓扑图管理可导入 EVE 逻辑拓扑图片并自动绑定节点热点；「连接与实验室」新增「一键应用启动配置」。\r\n- 新增「节点速查」与「模板与镜像」窗口：本机记录设备备注、登录凭据与接口 IP，只读浏览 EVE 模板与镜像。\r\n- 浮动窗口记忆上次缩放尺寸；顶栏与考试辅助工具提供「外观设置」。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与连接配置不变；抓包能力依赖 EVE 主机上的 capture-agent 与 Apache 反代。",
   "keyId": "caigou-2026-12",
-  "signature": "9rzOHJkNUtdMO+z6voajR6tz7rwJt8Yj/n2gw4UIlgpMJmJrzMWGEsH86efOAgB17FQ+0Z8GY9L1Je72qkAVAg=="
+  "signature": "6r+6q/9PTpgdxgubx8kfHV0E8MtGxWruW8vgP7JpCcMPUAYCg585FJ+uNYzCT8AaUjuhTg984GBLzneCe7vEDA=="
 }
