@@ -1,11 +1,11 @@
 {
-  "version": "4.1.4",
-  "buildId": "4.1.4+20270102-0924",
-  "builtAt": "2027-01-02T01:24:34.275Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.1.4.exe",
-  "size": 94120323,
-  "sha512": "eeb779352ce891ebff4486c6f61a0d7a7576afbb6780c8879cd49815486d6d38aecfbdd966345c7099dacf35ef0d6876b0ec3913415843ab0a296364c9e37985",
-  "notes": "**变更**\r\n- 物理拓扑改用与 EVE-NG Desktop 相同的拓扑内核实时绘制：支持滚轮缩放、拖拽平移、节点状态着色与接口标签；管理端「拓扑图管理」同步改为实时预览。\r\n- 考试端浮动窗口按适中初始尺寸打开，除计算器固定尺寸外均可自由拉宽、拉高至屏幕边缘。\r\n- 修复考试全屏锁定期间应用内 BPF 语法手册窗口被遮挡的问题，手册窗口始终显示在考试窗口上方。\r\n- 设备控制台标签栏不再显示「标签 · xterm.js」字样。\r\n- 应用图标更新为白底圆角方块 + 蓝色原子轨道。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变；物理拓扑跟随当前 Lab 实时生成，无需再手工生成或上传 .unl 文件。\r\n- 计算器保持固定尺寸，其余浮动窗口的尺寸记忆继续生效。",
+  "version": "4.1.5",
+  "buildId": "4.1.5+20270102-0933",
+  "builtAt": "2027-01-02T01:34:09.410Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.5.exe",
+  "size": 94122284,
+  "sha512": "1d7e43d091e849b350cbcaf5633d410efdc14752a19cd8f76893a180f932d1be02f157b87c4c54d14b996dd3191678b683a53e4248b3b2f1c1332101dbf818fe",
+  "notes": "**变更**\r\n- 修复旧版本安装在非系统盘（如 D:）时，升级安装报「Failed to uninstall old application files」并以退出码 2 中断的问题。\r\n- 升级安装会自动结束仍在运行的旧版本；应用内更新在安装包启动后确保旧进程完全退出。\r\n\r\n**兼容性**\r\n- 原有数据与设置不变；已安装 4.1.3 及更早版本的用户可直接运行 4.1.5 安装包或使用应用内更新完成升级。",
   "keyId": "caigou-2026-12",
-  "signature": "PkiHJaYWN5RZd6bTgjM2qIq+yGm0Vp3JD9/E9trW5tf7wcAS+VYnTumK04pEss7bUGWBsj6J0TII8MR6fbfmDw=="
+  "signature": "swMOJKcc9mox/qu1MpIoff78m8gFlUW2RFv4xF/nrcqCMVQf+7tH7iS2PN/Va1o5ppuOW3xSOB7UTe07+i7IAQ=="
 }
