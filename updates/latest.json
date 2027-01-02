@@ -1,11 +1,11 @@
 {
-  "version": "4.1.3",
-  "buildId": "4.1.3+20270102-0856",
-  "builtAt": "2027-01-02T00:57:10.621Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.1.3.exe",
-  "size": 92756661,
-  "sha512": "2b686b3d830b418ca0b18c8003237199b18caf39a45a972c72586d2308ec066f77bbbcc8ce711b50450e114933bcc677e69c8a5486f5332e233eafe6b064fd2d",
-  "notes": "**变更**\r\n- 修复抓包报文列表的解码错误，协议、源目地址与摘要现按真实报文显示。\r\n- 抓包面板新增「BPF 帮助」，提供常用示例与语法速查，点击即可填入过滤器。\r\n- 「打开 BPF 语法在线手册」在应用内独立窗口显示，不调用系统浏览器。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变；抓包仍为只读，不提供报文重放。",
+  "version": "4.1.4",
+  "buildId": "4.1.4+20270102-0924",
+  "builtAt": "2027-01-02T01:24:34.275Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.4.exe",
+  "size": 94120323,
+  "sha512": "eeb779352ce891ebff4486c6f61a0d7a7576afbb6780c8879cd49815486d6d38aecfbdd966345c7099dacf35ef0d6876b0ec3913415843ab0a296364c9e37985",
+  "notes": "**变更**\r\n- 物理拓扑改用与 EVE-NG Desktop 相同的拓扑内核实时绘制：支持滚轮缩放、拖拽平移、节点状态着色与接口标签；管理端「拓扑图管理」同步改为实时预览。\r\n- 考试端浮动窗口按适中初始尺寸打开，除计算器固定尺寸外均可自由拉宽、拉高至屏幕边缘。\r\n- 修复考试全屏锁定期间应用内 BPF 语法手册窗口被遮挡的问题，手册窗口始终显示在考试窗口上方。\r\n- 设备控制台标签栏不再显示「标签 · xterm.js」字样。\r\n- 应用图标更新为白底圆角方块 + 蓝色原子轨道。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变；物理拓扑跟随当前 Lab 实时生成，无需再手工生成或上传 .unl 文件。\r\n- 计算器保持固定尺寸，其余浮动窗口的尺寸记忆继续生效。",
   "keyId": "caigou-2026-12",
-  "signature": "BVBFiiNpl5QT+UnvuV41PFMQzsUb8G4tETUN5/Fc0wKfiW6A/QatRfJPTrnfIUAxTh+FPoVegoCXtbB8HbdqDg=="
+  "signature": "PkiHJaYWN5RZd6bTgjM2qIq+yGm0Vp3JD9/E9trW5tf7wcAS+VYnTumK04pEss7bUGWBsj6J0TII8MR6fbfmDw=="
 }
