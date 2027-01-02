@@ -1,11 +1,11 @@
 {
-  "version": "4.1.1",
-  "buildId": "4.1.1+20270102-0817",
-  "builtAt": "2027-01-02T00:18:00.771Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.1.1.exe",
-  "size": 92762055,
-  "sha512": "a7f2f1a8f3f3a37ee53a3366f682e6274dacbc1788fb967fa3f89d6046e1e6e7e4f123b6afb1378a995b44c23b48d58491940f6874a54c290aa93bdd94b13a13",
-  "notes": "**变更**\r\n- 修复抓包实时通道地址，应用内抓包可在已部署 capture-agent 的 EVE 主机上正常收发报文。\r\n- 抓包分析仅保留在考试端「辅助工具」；考试端辅助工具为记事本、计算器、抓包分析与外观设置。\r\n- 模板与镜像浏览仅保留在管理员端「连接与实验室」。\r\n- 移除「一键应用启动配置」与「节点速查」。\r\n- 设备控制台标签栏不再显示 noVNC / RFB 字样。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变。",
+  "version": "4.1.2",
+  "buildId": "4.1.2+20270102-0838",
+  "builtAt": "2027-01-02T00:39:16.323Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.2.exe",
+  "size": 92763536,
+  "sha512": "735e008f5d6dc21c5de536c1b9b6ceb3959ef6aa923bdafc0bda303e7f243d145bee786dc29f911fce5b58837c40c268fcad2fa4936da92d20dbf4e8fb3d293b",
+  "notes": "**变更**\r\n- 修复 GitHub API 触发未登录限流时自动更新下载失败的问题：改用与官方资产一致的下载地址构造规则，并补充 CDN 直链回退。\r\n- 抓包接口下拉显示 EVE 真实接口名（如 Gi0/0、eth0、Serial0/0/0），与 EVE-NG Desktop 一致；窗口内不打开任何外部网页。\r\n- 控制台标签快捷键（Ctrl+Tab / Ctrl+Shift+Tab / Ctrl+1–9）改为默认启用，移除外观设置中的开关。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变；自动更新仍只接受已验签官方清单与 SHA512 一致的安装包。",
   "keyId": "caigou-2026-12",
-  "signature": "ahAWmItEV/uOHTKnT7bTr2sB7gCxYGH/LdVAJtbo6wuvGwq5C90e3PSv/mxHI1hM6aZLlC84J4fyvlOFCF4CCA=="
+  "signature": "E1ceaMemUqgbaDwHOplBd9Q9B3rlIQ+JiyTBF/XlHOjGBiEY8QaQ0bQX1y8ScoUUTZLSk29Rh27dZVnbglKZDA=="
 }
