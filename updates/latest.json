@@ -1,11 +1,11 @@
 {
-  "version": "4.1.8",
-  "buildId": "4.1.8+20270102-1009",
-  "builtAt": "2027-01-02T02:10:16.605Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.1.8.exe",
-  "size": 94117425,
-  "sha512": "c9e600cd71dbf59220284e80bbd9d821fa594290639ee570aac591e12a03bf59bf74c0909928f2d327a62144613598879e588003a1b56325f3e5366d9fbdd894",
-  "notes": "**变更**\r\n- 管理员端顶栏恢复「外观设置」入口：由于主题现在作用于整个应用，管理员端与考试端均可直接切换界面与终端主题。\r\n\r\n**兼容性**\r\n- 原有主题、字体偏好与全部考试数据不变。",
+  "version": "4.1.9",
+  "buildId": "4.1.9+20270102-1020",
+  "builtAt": "2027-01-02T02:21:22.955Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.9.exe",
+  "size": 94120225,
+  "sha512": "6534db02f50ad8417e1290873915aaa61ea24173003faa119b2bcd278930b63beeb7bbe980dc5a0760f90b8929f0b2c388fbb0bd79b93c4316b9aa201bc0e41b",
+  "notes": "**变更**\r\n- 重新调整考试端各窗口的默认大小：按所在屏幕比例与内容确定（考试内容、设备控制台、拓扑图、记事本、抓包分析、外观设置各有合适默认宽高），双屏时主工作窗口在副屏平铺，辅助窗口居中错位打开。\r\n- 除计算器保持固定尺寸外，所有窗口均可拖动右下角手柄手动拉宽、拉高（右下角手柄更明显并带提示），调整后的尺寸继续按窗口记忆。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变；已调整过尺寸的窗口继续沿用记忆的宽高。",
   "keyId": "caigou-2026-12",
-  "signature": "enSgblcJzjYNewlQcr0vgCpk89HXC+V8eo+voorSQrjfs4yVM1vJXfdwHhfFUqY0i7laB9bDOcnEpB/9EIEoCw=="
+  "signature": "7fW2kEKQ8+oS22mMY9pF5Xhs3rTRSKUFI0wmLYY6y3zWQZ8lWLQyj3TpnReBZCLNCjKvFI7RkHx7ZRIvHXCJDA=="
 }
