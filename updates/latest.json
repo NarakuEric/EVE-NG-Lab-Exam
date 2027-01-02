@@ -1,11 +1,11 @@
 {
-  "version": "4.1.2",
-  "buildId": "4.1.2+20270102-0838",
-  "builtAt": "2027-01-02T00:39:16.323Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.1.2.exe",
-  "size": 92763536,
-  "sha512": "735e008f5d6dc21c5de536c1b9b6ceb3959ef6aa923bdafc0bda303e7f243d145bee786dc29f911fce5b58837c40c268fcad2fa4936da92d20dbf4e8fb3d293b",
-  "notes": "**变更**\r\n- 修复 GitHub API 触发未登录限流时自动更新下载失败的问题：改用与官方资产一致的下载地址构造规则，并补充 CDN 直链回退。\r\n- 抓包接口下拉显示 EVE 真实接口名（如 Gi0/0、eth0、Serial0/0/0），与 EVE-NG Desktop 一致；窗口内不打开任何外部网页。\r\n- 控制台标签快捷键（Ctrl+Tab / Ctrl+Shift+Tab / Ctrl+1–9）改为默认启用，移除外观设置中的开关。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变；自动更新仍只接受已验签官方清单与 SHA512 一致的安装包。",
+  "version": "4.1.3",
+  "buildId": "4.1.3+20270102-0856",
+  "builtAt": "2027-01-02T00:57:10.621Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.3.exe",
+  "size": 92756661,
+  "sha512": "2b686b3d830b418ca0b18c8003237199b18caf39a45a972c72586d2308ec066f77bbbcc8ce711b50450e114933bcc677e69c8a5486f5332e233eafe6b064fd2d",
+  "notes": "**变更**\r\n- 修复抓包报文列表的解码错误，协议、源目地址与摘要现按真实报文显示。\r\n- 抓包面板新增「BPF 帮助」，提供常用示例与语法速查，点击即可填入过滤器。\r\n- 「打开 BPF 语法在线手册」在应用内独立窗口显示，不调用系统浏览器。\r\n\r\n**兼容性**\r\n- 原有 Lab、试卷、答案、历史与已归档考试证据不变；抓包仍为只读，不提供报文重放。",
   "keyId": "caigou-2026-12",
-  "signature": "E1ceaMemUqgbaDwHOplBd9Q9B3rlIQ+JiyTBF/XlHOjGBiEY8QaQ0bQX1y8ScoUUTZLSk29Rh27dZVnbglKZDA=="
+  "signature": "BVBFiiNpl5QT+UnvuV41PFMQzsUb8G4tETUN5/Fc0wKfiW6A/QatRfJPTrnfIUAxTh+FPoVegoCXtbB8HbdqDg=="
 }
