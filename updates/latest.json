@@ -1,11 +1,11 @@
 {
-  "version": "4.1.5",
-  "buildId": "4.1.5+20270102-0933",
-  "builtAt": "2027-01-02T01:34:09.410Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.1.5.exe",
-  "size": 94122284,
-  "sha512": "1d7e43d091e849b350cbcaf5633d410efdc14752a19cd8f76893a180f932d1be02f157b87c4c54d14b996dd3191678b683a53e4248b3b2f1c1332101dbf818fe",
-  "notes": "**变更**\r\n- 修复旧版本安装在非系统盘（如 D:）时，升级安装报「Failed to uninstall old application files」并以退出码 2 中断的问题。\r\n- 升级安装会自动结束仍在运行的旧版本；应用内更新在安装包启动后确保旧进程完全退出。\r\n\r\n**兼容性**\r\n- 原有数据与设置不变；已安装 4.1.3 及更早版本的用户可直接运行 4.1.5 安装包或使用应用内更新完成升级。",
+  "version": "4.1.6",
+  "buildId": "4.1.6+20270102-0953",
+  "builtAt": "2027-01-02T01:53:38.867Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.6.exe",
+  "size": 94120911,
+  "sha512": "eeb45caf3a743eae495d0e58b50f6859222c13b5178d52f3d3684b3c0b7e53ee90ac5b25e9d96dc4fd35b1375a0ebb9a4e897678d6e14716507fa25d24bff910",
+  "notes": "**变更**\r\n- 重新实现安装前的旧版本处理：安装器启动时直接结束仍在运行的旧版本，再以覆盖方式安装程序文件并重写卸载信息，不再调用旧版本的卸载程序。\r\n- 修复旧版本安装在任意盘符、旧版本已被手动卸载但进程或文件仍有残留时，升级/重装被「Failed to uninstall old application files」或「无法关闭」阻塞的问题。\r\n\r\n**兼容性**\r\n- 用户数据（题库、站点、试卷、答题与考试记录）全部保存在用户数据目录，不受安装与卸载方式影响。\r\n- 已安装或曾尝试安装 4.1.3～4.1.5 的用户均可直接用 4.1.6 安装包覆盖安装。",
   "keyId": "caigou-2026-12",
-  "signature": "swMOJKcc9mox/qu1MpIoff78m8gFlUW2RFv4xF/nrcqCMVQf+7tH7iS2PN/Va1o5ppuOW3xSOB7UTe07+i7IAQ=="
+  "signature": "Ak1Ghe2aXE2Oyk2BjKvUN7k4gWVncJA0eiMc2aFBEPcb5AiUqhLnBj67XfVza7AfR1zWRxDopSYXHF7yqRbHDw=="
 }
