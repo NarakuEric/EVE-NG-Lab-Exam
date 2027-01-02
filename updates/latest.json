@@ -1,11 +1,11 @@
 {
-  "version": "4.1.6",
-  "buildId": "4.1.6+20270102-0953",
-  "builtAt": "2027-01-02T01:53:38.867Z",
-  "fileName": "EVE-NG Lab Exam Setup 4.1.6.exe",
-  "size": 94120911,
-  "sha512": "eeb45caf3a743eae495d0e58b50f6859222c13b5178d52f3d3684b3c0b7e53ee90ac5b25e9d96dc4fd35b1375a0ebb9a4e897678d6e14716507fa25d24bff910",
-  "notes": "**变更**\r\n- 重新实现安装前的旧版本处理：安装器启动时直接结束仍在运行的旧版本，再以覆盖方式安装程序文件并重写卸载信息，不再调用旧版本的卸载程序。\r\n- 修复旧版本安装在任意盘符、旧版本已被手动卸载但进程或文件仍有残留时，升级/重装被「Failed to uninstall old application files」或「无法关闭」阻塞的问题。\r\n\r\n**兼容性**\r\n- 用户数据（题库、站点、试卷、答题与考试记录）全部保存在用户数据目录，不受安装与卸载方式影响。\r\n- 已安装或曾尝试安装 4.1.3～4.1.5 的用户均可直接用 4.1.6 安装包覆盖安装。",
+  "version": "4.1.7",
+  "buildId": "4.1.7+20270102-1002",
+  "builtAt": "2027-01-02T02:03:01.713Z",
+  "fileName": "EVE-NG Lab Exam Setup 4.1.7.exe",
+  "size": 94119943,
+  "sha512": "653bf91a3fac08113afd85a80ae6062520657b33ca4609bda6e13acd9eea883a5349cc5c02c222cc63eeb04902110f8ac586582cb703681c4c7757f481372753",
+  "notes": "**变更**\r\n- 外观设置改为整个应用的界面主题：深海蓝 / 暗夜（深色界面）/ 海盐 / 暖砂，界面背景、卡片、文字、边框、主操作色与物理拓扑画布同步切换，设备终端配色随同一主题同步。\r\n- 管理员端顶栏不再提供「外观设置」入口；外观设置仅在考试端准备页顶栏与考试「辅助工具」中提供。\r\n- 移除终端语法高亮选项，控制台固定自动识别 Cisco / Huawei / H3C / Juniper / Ruijie 等厂商的命令与提示符。\r\n\r\n**兼容性**\r\n- 已有外观偏好（主题、界面字体、终端字体与字号）自动沿用；原有 Lab、试卷、答案、历史与已归档考试证据不变。",
   "keyId": "caigou-2026-12",
-  "signature": "Ak1Ghe2aXE2Oyk2BjKvUN7k4gWVncJA0eiMc2aFBEPcb5AiUqhLnBj67XfVza7AfR1zWRxDopSYXHF7yqRbHDw=="
+  "signature": "NZceNMvzRZ/KaUOnUs7qpHqa11e85POXhHTIRnOHlk2WQQrypqMdTKXZ3ZlNoyYOvzklzUA1JDJoxiKtEgPUDA=="
 }
